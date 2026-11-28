@@ -1,0 +1,178 @@
+---
+// Scheda di una disciplina: /corsi/<slug>. Una pagina per ogni file di src/data/corsi/.
+// Nome gigante, scheda in quattro righe, cosa si studia, programma per livello (<details> nativi),
+// certificazione collegata, precedente e successiva. Chiusura con modulo, argomento già scelto.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Freccia from '../../components/Freccia.astro';
+import Foto from '../../components/Foto.astro';
+import ScalaEsami from '../../components/ScalaEsami.astro';
+import { corsi } from '../../lib/dati';
+import { corsoJsonLd } from '../../lib/strutturati';
+import { strutturaCorsi, inOrdineDiCatalogo, FAMIGLIE_CATALOGO } from '../../lib/struttura-corsi';
+import '../../styles/pagine/scheda.css';
+
+export async function getStaticPaths() {
+  const tutti = inOrdineDiCatalogo(await corsi());
+  return tutti.map((corso, i) => ({
+    params: { disciplina: corso.slug },
+    props: {
+      corso,
+      prima: tutti[(i - 1 + tutti.length) % tutti.length],
+      dopo: tutti[(i + 1) % tutti.length],
+    },
+  }));
+}
+
+const { corso, prima, dopo } = Astro.props;
+const fam = FAMIGLIE_CATALOGO[corso.famiglia];
+const struttura = strutturaCorsi();
+
+// "Cosa si *studia.*" -> parola marcata con il pennarello.
+const marca = (t: string) => t.replace(/\*([^*]+)\*/, '<span class="mk">$1</span>');
+const titoloMaterie = marca(corso.materie_titolo ?? 'Cosa si *studia.*');
+
+// Programma proprio dello strumento, oppure la struttura generale dei corsi, dichiarata tale.
+const proprio = corso.programma.length > 0;
+const livelli = proprio
+  ? corso.programma.map((l) => ({ nome: l.livello, durata: l.durata, testo: l.testo, punti: l.punti, facoltative: [] as string[] }))
+  : struttura.livelli.map((l) => ({ nome: l.nome, durata: l.durata, testo: l.testo, punti: l.lezioni, facoltative: l.facoltative }));
+
+const cert = corso.certificazione;
+const ancora = cert ? (cert.ancora ?? cert.ente.toLowerCase()) : '';
+const NOMI_ENTE = { LCM: 'London College of Music', RGT: 'Registry of Guitar Tutors' } as const;
+
+const righe = corso.scheda ? [
+  { icona: 'users', titolo: 'Per chi è', testo: corso.scheda.per_chi },
+  { icona: 'chart-no-axes-column-increasing', titolo: 'Livelli', testo: corso.scheda.livelli },
+  { icona: 'clock', titolo: 'Modalità', testo: corso.scheda.modalita },
+  { icona: 'award', titolo: 'Passo successivo', testo: corso.scheda.passo_successivo },
+] : [];
+
+const descrizione = corso.descrizione_seo ?? `Corso di ${corso.nome.toLowerCase()} a Latina: lezioni individuali all'Accademia Moderna Musica & Musica.`;
+---
+<Base
+  titolo={`Corso di ${corso.nome.toLowerCase()} a Latina | Accademia Moderna Musica & Musica`}
+  descrizione={descrizione}
+  pagina="scheda"
+  chiusura="modulo"
+  interesse={corso.interesse}
+  occhielloChiusura="Iscrizioni e informazioni"
+  testoChiusura={`Scrivici o chiama: ti aiutiamo a capire da quale livello di ${corso.nome.toLowerCase()} partire.`}
+  jsonld={[corsoJsonLd(Astro.site!, { nome: corso.nome, href: corso.href, descrizione })]}
+>
+<section class="sk-top">
+<div class="w">
+<nav class="bc" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/corsi">Corsi</a><span aria-hidden="true">/</span><span aria-current="page">{corso.nome}</span></nav>
+<p class="sk-fam"><Icon nome={fam.icona} /><a href={`/corsi#fam-${corso.famiglia}`}>{fam.nome}</a><span aria-hidden="true">·</span><span>Lezioni individuali</span></p>
+<h1 class="se sk-h1">{corso.nome}</h1>
+
+<div class="sk-g">
+<div class="sk-a">
+{corso.introduzione && <p class="sk-lead">{corso.introduzione}</p>}
+<div class="sk-cta">
+<a class="b b-k" href="#contatti">Scrivi alla segreteria<Freccia /></a>
+<a class="tl" href="/corsi">Tutti i corsi<Freccia /></a>
+</div>
+<div class:list={['sk-v', corso.foto && 'sk-v-f']} aria-hidden={corso.foto ? undefined : 'true'}>
+<span class="ring"></span>
+{corso.foto
+  ? <span class="sk-v-c"><Foto file={corso.foto.file} alt={corso.foto.alt} larghezze={[360, 560, 760]} sizes="(min-width: 900px) 420px, 80vw" style={corso.foto.posizione ? `object-position: ${corso.foto.posizione}` : undefined} /></span>
+  : <span class="sk-v-c"><Icon nome={fam.icona} /><i class="se">{fam.nome}</i></span>}
+</div>
+</div>
+
+{righe.length > 0 && (
+<dl class="sk-card">
+{righe.map((r) => (
+<div class="sk-row">
+<dt><span class="bd"><Icon nome={r.icona} /></span>{r.titolo}</dt>
+<dd>{r.testo}</dd>
+</div>
+))}
+</dl>
+)}
+</div>
+</div>
+</section>
+
+{corso.materie.length > 0 && (
+<section class="sec sk-mat">
+<div class="w">
+<h2 class="se h2 rv" set:html={titoloMaterie} />
+<ul class:list={['sk-mat-l', corso.materie.length % 3 !== 0 && corso.materie.length <= 4 && 'sk-mat-2']}>
+{corso.materie.map((m) => (
+<li class="rv"><h3 class="se">{m.nome}</h3><p>{m.testo}</p></li>
+))}
+</ul>
+</div>
+</section>
+)}
+
+<section class="sec sk-prog" id="programma">
+<div class="w sk-prog-in">
+<div class="sk-prog-t">
+<h2 class="se h2">Il programma, <span class="mk">livello</span> per livello.</h2>
+{proprio
+  ? <p class="lead">Il percorso di {corso.nome.toLowerCase()} come lo descrive la scuola. Apri un livello per leggerlo.</p>
+  : <p class="lead">Per {corso.nome.toLowerCase()} vale la struttura comune a tutti i corsi dell'Accademia: quattro livelli, dal propedeutico all'avanzato.</p>}
+{!proprio && <a class="tl" href="/corsi#come-funziona">Come funzionano i corsi<Freccia /></a>}
+</div>
+<div class="sk-dt">
+{livelli.map((l, i) => (
+<details class="sk-d" open={i === 0}>
+<summary><span class="se sk-d-n">{l.nome}</span>{l.durata && <span class="sk-d-m"><Icon nome="clock" />{l.durata}</span>}<span class="sk-d-i" aria-hidden="true"><Icon nome="plus" /></span></summary>
+<div class="sk-d-b">
+{l.testo && <p>{l.testo}</p>}
+{(l.punti.length > 0 || l.facoltative.length > 0) && (
+<ul class="ck">
+{l.punti.map((p) => <li><span class="kb"><Icon nome="check" /></span>{p}</li>)}
+{l.facoltative.map((p) => <li class="todo"><span class="kb"><Icon nome="plus" /></span>Facoltativo: {p.charAt(0).toLowerCase() + p.slice(1)}</li>)}
+</ul>
+)}
+</div>
+</details>
+))}
+</div>
+</div>
+</section>
+
+{cert && (
+<section class="sec sk-cert" id="certificazione">
+<div class="w">
+<div class:list={['sk-cert-in', !(cert.diplomi && cert.scala) && 'sk-cert-1']}>
+<div class="sk-cert-t">
+<h2 class="se h2">Certifica il tuo <span class="mk">livello.</span></h2>
+<p class="sk-ente"><b class="se">{cert.ente}</b><span>{NOMI_ENTE[cert.ente]}</span></p>
+<p>{cert.testo}</p>
+{cert.esami.length > 0 && <ul class="sk-es">{cert.esami.map((e) => <li>{e}</li>)}</ul>}
+{cert.secondo && (
+<div class="sk-sec">
+<p class="sk-ente"><b class="se">{cert.secondo.ente}</b><span>{NOMI_ENTE[cert.secondo.ente]}</span></p>
+<p>{cert.secondo.testo}</p>
+{cert.secondo.esami.length > 0 && <ul class="sk-es">{cert.secondo.esami.map((e) => <li>{e}</li>)}</ul>}
+</div>
+)}
+<a class="tl" href={`/certificazioni#${ancora}`}>Come funzionano gli esami {cert.ente}<Freccia /></a>
+</div>
+{cert.diplomi && cert.scala && (
+<div class="sk-cert-s">
+{cert.ente === 'RGT'
+  ? <ScalaEsami sigla="RGT" ente="Registry of Guitar Tutors" lettura="Esame graduato RGT" />
+  : <ScalaEsami />}
+</div>
+)}
+</div>
+</div>
+</section>
+)}
+
+<nav class="sk-nav" aria-label="Altri corsi">
+<div class="w sk-nav-in">
+<a class="sk-n" href={prima.href} rel="prev"><span class="sk-n-l"><Icon nome="arrow-left" />Corso precedente</span><span class="se sk-n-t">{prima.nome}</span></a>
+<a class="sk-n sk-n-d" href={dopo.href} rel="next"><span class="sk-n-l">Corso successivo<Icon nome="arrow-right" /></span><span class="se sk-n-t">{dopo.nome}</span></a>
+</div>
+</nav>
+
+<Fragment slot="titolo-chiusura">Comincia con <span class="mk">{corso.nome.toLowerCase()}.</span></Fragment>
+</Base>

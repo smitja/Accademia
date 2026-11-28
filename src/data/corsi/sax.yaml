@@ -1,0 +1,34 @@
+nome: Sax
+ordine: 14
+famiglia: fiati
+sottotitolo: "Classico e jazz"
+icona: wind
+introduzione: "Per avvicinarti al saxofono a qualsiasi età, o per perfezionarti se suoni già. Il programma è su misura, tra classico e jazz."
+scheda:
+  per_chi: "Tutti, a qualsiasi età. Anche chi suona già e vuole approfondire i diversi stili esecutivi."
+  livelli: "Quattro, come in tutti i corsi: propedeutico, base, intermedio, avanzato."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. La durata si decide con l'insegnante."
+  passo_successivo: "Gli esami del London College of Music, in sede: sassofono classico e jazz."
+materie:
+  - nome: "Tecnica di base"
+    testo: "Impostazione, postura, suono, respirazione, secondo i programmi in uso nei Conservatori."
+  - nome: Lettura
+    testo: "Esercizi scelti in base alle tue esigenze e ai diversi stili musicali."
+  - nome: "Scale e arpeggi"
+    testo: "Maggiori e minori, salti di terza legati e staccati. Per il jazz anche pentatoniche, modali ed esatonali."
+  - nome: Armonia
+    testo: "Accordi, modulazioni e strutture armoniche: le basi per improvvisare."
+  - nome: Repertorio
+    testo: "Brani classici o jazz, secondo il tuo indirizzo."
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Sassofono: gradi"
+    - "Sassofono jazz: gradi"
+    - "Legni: diplomi"
+    - "Diplomi jazz"
+descrizione_seo: "Corso di sax a Latina, a qualsiasi età: tecnica, scale, armonia e repertorio classico o jazz con lezioni individuali. Esami London College of Music."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

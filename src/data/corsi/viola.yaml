@@ -1,0 +1,30 @@
+nome: Viola
+ordine: 7
+famiglia: archi
+sottotitolo: "Tecnica e orchestra"
+icona: music-2
+introduzione: "Tecnica e repertorio per affrontare ogni stile della musica classica, con uno sguardo al moderno."
+scheda:
+  per_chi: "Chi parte da zero e chi suona già. Programma e durata delle lezioni seguono la tua età e le tue esigenze."
+  livelli: "Quattro, come in tutti i corsi: propedeutico, base, intermedio, avanzato."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. Dal primo anno suoni anche in orchestra."
+  passo_successivo: "Gli esami del London College of Music, in sede. L'orchestra ti accompagna fino al diploma."
+materie:
+  - nome: "Tecnica e repertorio"
+    testo: "Le basi indispensabili per affrontare qualsiasi stile della musica classica."
+  - nome: "Materie complementari"
+    testo: "Teoria e armonia, improvvisazione, musica d'insieme."
+  - nome: Programma
+    testo: "Segue quello ministeriale dei Conservatori, con attenzione all'incontro tra classico e moderno."
+  - nome: Orchestra
+    testo: "Entri nell'organico fin dal primo anno e ci resti fino al diploma."
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Viola: gradi"
+    - "Archi: diplomi"
+descrizione_seo: "Corso di viola a Latina: tecnica, repertorio classico e orchestra fin dal primo anno. Lezioni individuali ed esami London College of Music in sede."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

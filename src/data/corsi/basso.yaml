@@ -1,0 +1,35 @@
+nome: Basso
+ordine: 6
+famiglia: corde
+sottotitolo: "Ritmo e armonia"
+icona: guitar
+introduzione: "Sei aree di studio per capire che cosa fa il basso in ogni genere musicale, e farlo bene."
+scheda:
+  per_chi: "Chi parte da zero e chi suona già. Programma e durata delle lezioni seguono la tua età e le tue esigenze."
+  livelli: "Quattro, come in tutti i corsi: propedeutico, base, intermedio, avanzato."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. La durata si decide con l'insegnante."
+  passo_successivo: "Gli esami Registry of Guitar Tutors per basso elettrico: otto gradi e il diploma di insegnamento."
+materie:
+  - nome: Tecnica
+    testo: "Impostazione sullo strumento, velocità, coordinazione, scale."
+  - nome: Armonia
+    testo: "Intervalli, scale maggiori e relative minori, pentatoniche, scala blues, arpeggi."
+  - nome: Lettura
+    testo: "Ritmica, melodica e armonica con sigle. Partiture in vari stili, tempi dispari e dimezzati."
+  - nome: Repertorio
+    testo: "La funzione del basso nei diversi generi, con approfondimenti tecnici e teorici."
+  - nome: Improvvisazione
+    testo: "Modulazione, strutture armoniche, analisi delle trascrizioni dei bassisti più noti."
+  - nome: Composizione
+    testo: "Tutto quello che hai studiato, applicato a brani nuovi."
+certificazione:
+  ente: RGT
+  scala: false
+  testo: "Per il basso elettrico ci sono gli esami del Registry of Guitar Tutors: otto gradi progressivi e il diploma di insegnamento, riconosciuti dalla University of West London."
+  esami:
+    - "Basso elettrico: gradi"
+    - "Basso elettrico: diploma di insegnamento"
+descrizione_seo: "Corso di basso elettrico a Latina: tecnica, armonia, lettura, repertorio e improvvisazione con lezioni individuali. Esami Registry of Guitar Tutors."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

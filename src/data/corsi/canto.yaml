@@ -5,4 +5,58 @@ sottotitolo: "Voce e interpretazione"
 icona: mic-vocal
 in_evidenza: true
 foto: { file: provvisorie/canto.jpg, alt: "Una cantante al microfono", provvisoria: true }
-fonte: https://www.latinamusicaemusica.it/corsi-di-canto
+introduzione: "Corsi individuali su quattro livelli. Dal secondo studi più generi musicali, poi scegli quale approfondire."
+scheda:
+  per_chi: "Chi comincia e chi vuole specializzarsi. Il livello propedeutico è pensato per i principianti."
+  livelli: "Quattro: propedeutico, base, intermedio, avanzato."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. In più, lezioni collettive di teoria ogni due settimane."
+  passo_successivo: "Gli esami del London College of Music, in sede: canto moderno, classico e music theatre."
+materie:
+  - nome: Tecnica
+    testo: "Diaframma e respirazione, apparato vocale, rilassamento del corpo attraverso il respiro, esercizi per sviluppare la voce."
+  - nome: Armonia
+    testo: "Scale maggiori e minori, triadi, solfeggi cantati, intonazione. Nei livelli più avanzati: scala minore armonica e melodica, arpeggi, tensioni."
+  - nome: Repertorio
+    testo: "Venti brani per corso: dodici li sceglie l'insegnante, otto tu. Di ognuno studi testo, pronuncia, respiro, pause e ritmo."
+  - nome: Teoria
+    testo: "Solfeggio, ear training e armonia: alleni l'ascolto e impari la lettura ritmica, in chiave di violino e di basso."
+programma:
+  - livello: Propedeutico
+    durata: "30, 45 o 60 minuti"
+    testo: "Per i principianti: un programma personalizzato che dà le basi per il livello successivo."
+    punti:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio"
+      - "Lezione collettiva di due ore ogni due settimane: teoria, solfeggio, ear training"
+  - livello: Base
+    durata: "45 o 60 minuti"
+    testo: "Studi i diversi generi musicali, poi scegli con l'insegnante quale approfondire."
+    punti:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio"
+      - "Lezione collettiva di due ore ogni due settimane: teoria, solfeggio, ear training"
+      - "Facoltativo: laboratorio collettivo, due ore ogni due settimane"
+  - livello: Intermedio
+    durata: "45 o 60 minuti"
+    testo: "Approfondisci i generi e decidi con l'insegnante quale portare al livello avanzato."
+    punti:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio"
+      - "Lezione collettiva di due ore ogni due settimane: teoria, solfeggio, ear training"
+      - "Facoltativo: laboratorio collettivo, due ore ogni due settimane"
+  - livello: Avanzato
+    durata: "60 minuti"
+    testo: "Scegli il percorso Jazz-Fusion-Latin oppure Pop-Rock-Funk, senza escludere gli altri generi. Il repertorio segue il tuo indirizzo."
+    punti:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio, improvvisazione, composizione"
+      - "Musica d'insieme, due ore ogni due settimane"
+      - "Facoltativi: laboratorio, critica musicale, quattro lezioni l'anno in studio di registrazione"
+certificazione:
+  ente: LCM
+  ancora: canto
+  testo: "Gli allievi di canto possono sostenere gli esami del London College of Music a ogni livello di studio, fin da giovani e senza limite massimo d'età. Otto gradi, poi quattro livelli di diploma: Performance o Insegnamento."
+  esami:
+    - "Canto moderno: gradi e diplomi"
+    - "Canto classico: gradi e diplomi"
+    - "Music theatre: gradi e diplomi"
+descrizione_seo: "Corso di canto a Latina: lezioni individuali di tecnica, armonia e repertorio su quattro livelli. Esami London College of Music senza limiti d'età."
+fonte:
+  - https://www.latinamusicaemusica.it/corsi-di-canto
+  - https://www.latinamusicaemusica.it/corsi-di-canto-riconosciuti-lmc

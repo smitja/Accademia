@@ -1,0 +1,26 @@
+nome: Fisarmonica
+ordine: 16
+famiglia: tastiere
+sottotitolo: "Tecnica e repertorio"
+icona: piano
+introduzione: "Sei aree di studio, dalla tecnica alla composizione, e la fisarmonica dentro generi musicali diversi."
+scheda:
+  per_chi: "Chi parte da zero e chi suona già. Programma e durata delle lezioni seguono la tua età e le tue esigenze."
+  livelli: "Quattro, come in tutti i corsi: propedeutico, base, intermedio, avanzato."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. La durata si decide con l'insegnante."
+  passo_successivo: "Dal corso base puoi aggiungere i laboratori facoltativi. Al livello avanzato suoni in musica d'insieme."
+materie:
+  - nome: Tecnica
+    testo: "Indipendenza e coordinazione di mani e dita, studio di tutte le scale."
+  - nome: Lettura
+    testo: "Nomenclatura italiana e anglosassone, lettura ritmica, armonica e melodica."
+  - nome: Armonia
+    testo: "Metti in pratica la teoria suonando accordi dalla quinta alla tredicesima."
+  - nome: Repertorio
+    testo: "La funzione della fisarmonica nei diversi generi musicali."
+  - nome: Improvvisazione
+    testo: "Fino a un livello medio di difficoltà."
+  - nome: Composizione
+    testo: "La tua creatività messa a confronto con tutto quello che hai imparato."
+descrizione_seo: "Corso di fisarmonica a Latina: tecnica, lettura, armonia, repertorio, improvvisazione e composizione. Lezioni individuali su quattro livelli."
+fonte: https://www.latinamusicaemusica.it/strumenti-musicali

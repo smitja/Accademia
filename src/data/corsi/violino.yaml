@@ -1,0 +1,31 @@
+nome: Violino
+ordine: 5
+famiglia: archi
+sottotitolo: "Repertorio classico"
+icona: music-2
+foto: { file: archivio/archivio-126.jpg, alt: "Una violinista suona in piedi sul palco, davanti al leggio", posizione: "50% 26%" }
+introduzione: "Una formazione di base in tre livelli, costruita su scale, studi e repertorio classico."
+scheda:
+  per_chi: "Chi parte da zero e chi suona già. Programma e durata delle lezioni seguono la tua età e le tue esigenze."
+  livelli: "Tre livelli di formazione di base, in otto anni complessivi. Un livello si può completare anche in un anno, oppure ripetere."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. La durata si decide con l'insegnante."
+  passo_successivo: "Gli esami del London College of Music, in sede: gradi di violino e diplomi per gli archi."
+programma:
+  - livello: "I primi anni"
+    testo: "Il programma previsto all'inizio del percorso."
+    punti:
+      - "Scale e arpeggi fino alla terza posizione, con colpi d'arco diversi"
+      - "Studi fino alla terza posizione, con cambi di posizione"
+      - "Corde doppie"
+      - "Brani del repertorio classico per violino, con accompagnamento al pianoforte"
+      - "Lettura a prima vista e basi teoriche"
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Violino: gradi"
+    - "Archi: diplomi"
+descrizione_seo: "Corso di violino a Latina: formazione di base in tre livelli, scale, studi e repertorio classico. Lezioni individuali ed esami London College of Music."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

@@ -1,0 +1,30 @@
+nome: Contrabbasso
+ordine: 9
+famiglia: archi
+sottotitolo: "Suono, intonazione, ritmo"
+icona: music-2
+introduzione: "Una preparazione teorica e pratica completa. Prima di tutto: qualità del suono, intonazione, senso ritmico."
+scheda:
+  per_chi: "Chi comincia parte dal corso base. Chi è a un livello superiore approfondisce tastiera e stili."
+  livelli: "Corso base per principianti e livello superiore."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. Dal primo anno suoni anche in orchestra."
+  passo_successivo: "Gli esami del London College of Music, in sede. L'orchestra ti accompagna fino al diploma."
+programma:
+  - livello: "Corso base"
+    testo: "Per principianti: conoscenza del contrabbasso e una buona tecnica di base."
+    punti:
+      - "Impostazione della mano sinistra e della mano destra"
+      - "Qualità del suono"
+      - "Intonazione e senso ritmico"
+  - livello: "Livello superiore"
+    testo: "Studi la seconda parte della tastiera e approfondisci gli elementi caratteristici di diversi stili musicali."
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Contrabbasso: gradi"
+    - "Archi: diplomi"
+descrizione_seo: "Corso di contrabbasso a Latina: corso base e livello superiore, orchestra dal primo anno. Lezioni individuali ed esami London College of Music."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

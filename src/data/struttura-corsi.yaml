@@ -1,0 +1,49 @@
+# Struttura generale dei corsi di strumento e di canto: i quattro livelli e le materie complementari.
+# Compare in /corsi#come-funziona e nelle schede degli strumenti che non hanno un programma proprio.
+# "minuti": durate possibili della lezione individuale settimanale.
+livelli:
+  - nome: Propedeutico
+    minuti: [30, 45, 60]
+    testo: "Per chi comincia: un programma su misura che prepara al corso base."
+    lezioni:
+      - "Lezione individuale ogni settimana: tecnica, armonia, repertorio"
+      - "Lezione collettiva di due ore ogni due settimane: teoria, solfeggio, ear training"
+  - nome: Base
+    minuti: [45, 60]
+    testo: "Studi i diversi generi musicali, poi scegli con l'insegnante quale approfondire."
+    lezioni:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio"
+      - "Lezione collettiva di due ore ogni due settimane: teoria, solfeggio, ear training"
+    facoltative:
+      - "Laboratorio collettivo, due ore ogni due settimane"
+  - nome: Intermedio
+    minuti: [45, 60]
+    testo: "Approfondisci i generi e decidi con l'insegnante quale portare al livello avanzato."
+    lezioni:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio"
+      - "Lezione collettiva di due ore ogni due settimane: teoria, solfeggio, ear training"
+    facoltative:
+      - "Laboratorio collettivo, due ore ogni due settimane"
+  - nome: Avanzato
+    minuti: [60]
+    testo: "Scegli il percorso Jazz-Fusion-Latin oppure Pop-Rock-Funk, senza escludere gli altri generi."
+    lezioni:
+      - "Lezione individuale ogni settimana: tecnica, armonia, lettura, repertorio, improvvisazione, composizione"
+      - "Musica d'insieme, due ore ogni due settimane"
+    facoltative:
+      - "Laboratorio e critica musicale, due ore ogni due settimane"
+      - "Quattro lezioni l'anno in studio di registrazione"
+materie:
+  sempre: [Tecnica, Armonia, Lettura, Repertorio, Improvvisazione, Composizione]
+  facoltative:
+    - "Musica d'insieme"
+    - "Strumento complementare"
+    - Laboratorio
+    - Coro
+    - "Armonia e arrangiamento"
+    - "Critica musicale"
+    - "Teoria, solfeggio, ear training"
+    - Inglese
+    - "Studio di registrazione"
+  nota: "Nei due livelli più avanzati puoi scegliere l'insegnante con cui studiare e concordare un programma personalizzato."
+fonte: https://www.latinamusicaemusica.it/corsi-musicali

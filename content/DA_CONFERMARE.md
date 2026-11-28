@@ -73,6 +73,7 @@ Quando la scuola fornisce il dato: sostituire il segnaposto nel file indicato e 
 | `[NOMI DEI QUATTRO LIVELLI DI DIPLOMA: da confermare con la scuola]` | /certificazioni | Livelli LCM |
 | `[DATE DELLE SESSIONI D'ESAME: da confermare con la scuola]` | /certificazioni | Livelli LCM |
 | `[FOTO DELLA SEDE E DELLE AULE: da ricevere dalla scuola]` | /la-scuola | Foto provvisorie generate |
+| `[FASCE D'ETÀ PER DISCIPLINA: da confermare con la scuola]` | /corsi | Fasce d'età per disciplina |
 
 ## Punti aggiunti in fase di progetto
 

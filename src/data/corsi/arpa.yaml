@@ -1,0 +1,27 @@
+nome: Arpa
+ordine: 11
+famiglia: corde
+sottotitolo: "Celtica e classica"
+icona: guitar
+introduzione: "Celtica o classica: scegli secondo le tue inclinazioni."
+scheda:
+  per_chi: "Chi comincia e chi ama la musica popolare può partire dall'arpa celtica. In alternativa, l'arpa classica."
+  livelli: "Quattro, come in tutti i corsi: propedeutico, base, intermedio, avanzato."
+  modalita: "Lezioni individuali di 45 minuti. In più, suoni in orchestra."
+  passo_successivo: "Gli esami del London College of Music, in sede: gradi e diplomi di arpa. L'orchestra ti accompagna fino al diploma."
+materie:
+  - nome: "Due strade"
+    testo: "Arpa celtica, consigliata ai principianti e a chi ama la musica popolare, oppure arpa classica."
+  - nome: "Tecnica e repertorio"
+    testo: "Lezione dopo lezione approfondisci la tecnica e costruisci il tuo repertorio."
+  - nome: Orchestra
+    testo: "Entri a far parte dell'orchestra, fino al conseguimento del diploma."
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Arpa: gradi e diplomi"
+descrizione_seo: "Corso di arpa celtica e classica a Latina: lezioni individuali di 45 minuti, tecnica, repertorio e orchestra. Esami London College of Music."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

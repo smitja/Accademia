@@ -5,4 +5,35 @@ sottotitolo: "Ritmo e performance"
 icona: drum
 in_evidenza: true
 foto: { file: provvisorie/batteria.jpg, alt: "Una bacchetta colpisce il piatto di una batteria", provvisoria: true }
-fonte: https://www.latinamusicaemusica.it/strumenti-musicali
+introduzione: "Dall'impugnatura delle bacchette al fraseggio jazz: prima le basi, poi gli stili."
+scheda:
+  per_chi: "Chi comincia parte dal corso base, che dà impostazione e lettura per accedere al corso ordinario."
+  livelli: "Corso base e corso ordinario, poi la tecnica jazzistica."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. La durata si decide con l'insegnante."
+  passo_successivo: "Gli esami del London College of Music, in sede: batteria e percussioni."
+programma:
+  - livello: "Corso base"
+    testo: "Impostazione tecnica e lettura, per accedere al corso ordinario."
+    punti:
+      - "Impugnatura delle bacchette"
+      - "Posizione corretta dei piedi sui pedali"
+      - "I quattro colpi fondamentali del fraseggio moderno"
+  - livello: "Corso ordinario"
+    testo: "Rudimenti, stili e lettura: l'obiettivo è suonare presto insieme agli altri."
+    punti:
+      - "Rudimenti tradizionali applicati al drum set"
+      - "Tecnica, analisi e pratica di diversi stili musicali"
+      - "Teoria e lettura per la musica d'insieme"
+  - livello: "Tecnica jazzistica"
+    testo: "Studi avanzati di indipendenza per costruire il fraseggio jazz."
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Batteria: gradi"
+    - "Percussioni: gradi e diplomi"
+    - "Rullante, timpano, percussioni a suono determinato: gradi"
+descrizione_seo: "Corso di batteria a Latina: corso base, corso ordinario e tecnica jazzistica con lezioni individuali. Esami London College of Music in sede."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt

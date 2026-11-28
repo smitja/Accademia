@@ -1,0 +1,188 @@
+---
+// Catalogo di tutte le discipline, per famiglia di strumento, con filtri per strumento ed età.
+// Senza JS si vede tutto il catalogo e i filtri di famiglia sono ancore; con JS filtrano (src/scripts/filtro-corsi.js).
+// Sotto, #come-funziona: i quattro livelli e le materie complementari (src/data/struttura-corsi.yaml).
+import Base from '../../layouts/Base.astro';
+import CardCorso from '../../components/CardCorso.astro';
+import RigaCorso from '../../components/RigaCorso.astro';
+import Icon from '../../components/Icon.astro';
+import Freccia from '../../components/Freccia.astro';
+import { corsi } from '../../lib/dati';
+import { strutturaCorsi, inOrdineDiCatalogo, FAMIGLIE_CATALOGO } from '../../lib/struttura-corsi';
+import { FAMIGLIE, ETA } from '../../schemi/corsi';
+import '../../styles/pagine/corsi.css';
+
+const tutti = inOrdineDiCatalogo(await corsi());
+const famiglie = FAMIGLIE.map((id) => {
+  const lista = tutti.filter((c) => c.famiglia === id);
+  return { id, ...FAMIGLIE_CATALOGO[id], conFoto: lista.filter((c) => c.foto), senzaFoto: lista.filter((c) => !c.foto), n: lista.length };
+}).filter((f) => f.n > 0);
+
+// La propedeutica per bambini non ha una scheda: porta al percorso bambini.
+const propedeutica = {
+  nome: 'Propedeutica musicale',
+  sottotitolo: 'Per i bambini, prima dello strumento',
+  icona: 'shapes',
+  href: '/percorsi#bambini',
+  eta: ['bambini'],
+};
+const totale = tutti.length + 1;
+const strumenti = tutti.filter((c) => c.famiglia !== 'voce').length;
+const struttura = strutturaCorsi();
+const quanti = (n: number) => `${n} ${n === 1 ? 'corso' : 'corsi'}`;
+const ETICHETTE_ETA: Record<(typeof ETA)[number], string> = { bambini: 'Bambini', ragazzi: 'Ragazzi', adulti: 'Adulti' };
+---
+<Base
+  titolo="Corsi di strumento e canto a Latina | Accademia Moderna Musica &amp; Musica"
+  descrizione={`Tutti i corsi dell'Accademia: ${strumenti} strumenti, canto e propedeutica. Lezioni individuali su quattro livelli, per bambini, ragazzi e adulti.`}
+  pagina="corsi"
+  chiusura="compatta"
+  occhielloChiusura="Orientamento e iscrizioni"
+  testoChiusura="La segreteria ti aiuta a scegliere lo strumento e il livello da cui partire."
+>
+<section class="co-top">
+<span class="blob co-top-b" aria-hidden="true"></span>
+<div class="w co-top-in">
+<div class="co-top-t">
+<nav class="bc" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Corsi</span></nav>
+<h1 class="se h1">Trova il tuo <span class="mk">strumento.</span></h1>
+<p class="lead">Lezioni individuali di 30, 45 o 60 minuti, su un programma deciso dopo un primo incontro con te. Dalle prime note alla specializzazione.</p>
+</div>
+<p class="co-num"><span class="ring" aria-hidden="true"></span><b class="se">{totale}</b><span>corsi: {strumenti} strumenti, canto e propedeutica</span></p>
+</div>
+</section>
+
+<section class="co-cat" id="catalogo" data-catalogo aria-label="Catalogo dei corsi">
+<div class="co-f">
+<div class="w co-f-in">
+<div class="co-fg" role="group" aria-label="Filtra per strumento">
+<span class="co-fe" aria-hidden="true">Strumento</span>
+<div class="co-ps">
+<a class="co-p" href="#catalogo" data-f="famiglia" data-v="" data-nome="">Tutti</a>
+{famiglie.map((f) => <a class="co-p" href={`#fam-${f.id}`} data-f="famiglia" data-v={f.id} data-nome={f.nome.toLowerCase()}>{f.nome}</a>)}
+</div>
+</div>
+<div class="co-fg" role="group" aria-label="Filtra per età" data-solo-js hidden>
+<span class="co-fe" aria-hidden="true">Età</span>
+<div class="co-ps">
+<button class="co-p" type="button" data-f="eta" data-v="" data-nome="" aria-pressed="true">Tutte</button>
+{ETA.map((e) => <button class="co-p" type="button" data-f="eta" data-v={e} data-nome={`per ${e}`} aria-pressed="false">{ETICHETTE_ETA[e]}</button>)}
+</div>
+</div>
+</div>
+</div>
+
+<div class="w">
+<div class="co-st">
+<p class="co-n" role="status" aria-live="polite" data-conta data-totale={totale}>{quanti(totale)}</p>
+<button class="tl co-az hid" type="button" data-azzera>Azzera i filtri</button>
+<p class="da-conf co-nota" data-solo-js hidden>[FASCE D'ETÀ PER DISCIPLINA: da confermare con la scuola]</p>
+</div>
+
+<div class="co-lista" data-lista>
+{famiglie.map((f) => (
+<section class="co-fam" id={`fam-${f.id}`} data-famiglia={f.id} aria-labelledby={`t-${f.id}`}>
+<header class="co-fh">
+<h2 class="se co-ft" id={`t-${f.id}`}>{f.nome}</h2>
+<p class="co-fc" data-nf>{quanti(f.n)}</p>
+</header>
+<div class:list={['co-fl', f.conFoto.length === 0 && 'co-fl-r']}>
+{f.conFoto.length > 0 && (
+<div class="co-cards">
+{f.conFoto.map((c) => <div class="co-c" data-corso={c.slug} data-eta={c.eta.join(' ')}><CardCorso corso={{ ...c, icona: f.icona }} class="" sizes="(min-width: 900px) 280px, 60vw" /></div>)}
+</div>
+)}
+<div class="co-side">
+{f.senzaFoto.length < 2 && f.conFoto.slice(0, 1).map((c) => c.introduzione && (
+<div class="co-q" data-con={c.slug}>
+<p>{c.introduzione}</p>
+<a class="tl" href={c.href}>Il corso di {c.nome.toLowerCase()}<Freccia /></a>
+</div>
+))}
+{f.senzaFoto.length > 0 && (
+<ul class="co-rows">
+{f.senzaFoto.map((c) => <li data-corso={c.slug} data-eta={c.eta.join(' ')}><RigaCorso corso={{ ...c, icona: f.icona }} /></li>)}
+</ul>
+)}
+</div>
+</div>
+</section>
+))}
+<section class="co-fam" id="fam-propedeutica" data-famiglia="propedeutica" aria-labelledby="t-propedeutica">
+<header class="co-fh">
+<h2 class="se co-ft" id="t-propedeutica">Primi passi</h2>
+<p class="co-fc" data-nf>{quanti(1)}</p>
+</header>
+<div class="co-fl co-fl-r">
+<div class="co-side">
+<ul class="co-rows">
+<li data-corso="propedeutica" data-eta={propedeutica.eta.join(' ')}><RigaCorso corso={propedeutica} /></li>
+</ul>
+<div class="co-q co-q-p" data-con="propedeutica">
+<p>Gioco, ascolto e ritmo: così i più piccoli si avvicinano alla musica, prima di scegliere uno strumento.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<div class="co-vuoto hid" data-vuoto>
+<span class="bd" aria-hidden="true"><Icon nome="search-x" /></span>
+<h2 class="se">Nessun corso con questi filtri.</h2>
+<p>Prova a toglierne uno, oppure chiama la segreteria: ti consigliamo noi da dove partire.</p>
+<button class="b b-o" type="button" data-azzera>Azzera i filtri</button>
+</div>
+</div>
+</section>
+
+<section class="sec co-come" id="come-funziona">
+<div class="w">
+<div class="co-come-t">
+<p class="ey">Come funziona</p>
+<h2 class="se h2 rv">Quattro livelli, un solo <span class="mk">percorso.</span></h2>
+<p class="lead rv">I corsi sono organizzati in quattro livelli di studio. Dal secondo studi più generi musicali, poi scegli quale approfondire. La durata della lezione si decide con l'insegnante.</p>
+</div>
+
+<ol class="co-liv">
+{struttura.livelli.map((l) => (
+<li class="co-l rv">
+<p class="co-l-d"><b class="se">{l.minuti.join(' · ')}</b><span>minuti</span></p>
+<div class="co-l-b">
+<h3 class="se">{l.nome}</h3>
+<p>{l.testo}</p>
+<ul class="co-l-u">
+{l.lezioni.map((x) => <li><span class="kb"><Icon nome="check" /></span>{x}</li>)}
+{l.facoltative.map((x) => <li class="co-l-f"><span class="kb"><Icon nome="plus" /></span><span><i>Facoltativo.</i> {x}</span></li>)}
+</ul>
+</div>
+</li>
+))}
+</ol>
+
+<div class="co-mat rv">
+<span class="amp" aria-hidden="true">&amp;</span>
+<div class="co-mat-t">
+<h3 class="se">Materie complementari.</h3>
+<p>In tutti i corsi studi {struttura.materie.sempre.slice(0, -1).join(', ').toLowerCase()} e {struttura.materie.sempre.at(-1)!.toLowerCase()}. Accanto allo strumento puoi aggiungere le materie facoltative.</p>
+{struttura.materie.nota && <p class="co-mat-n">{struttura.materie.nota}</p>}
+</div>
+<div class="co-mat-l">
+<p class="sub" id="mat-s">In ogni corso</p>
+<ul class="co-chips" aria-labelledby="mat-s">{struttura.materie.sempre.map((m) => <li class="co-ch k">{m}</li>)}</ul>
+<p class="sub" id="mat-f">Facoltative</p>
+<ul class="co-chips" aria-labelledby="mat-f">{struttura.materie.facoltative.map((m) => <li class="co-ch">{m}</li>)}</ul>
+</div>
+</div>
+
+<div class="co-poi">
+<a class="tl" href="/percorsi">Parti dall'età: i percorsi<Freccia /></a>
+<a class="tl" href="/certificazioni">Esami e certificazioni<Freccia /></a>
+</div>
+</div>
+</section>
+
+<script>
+  import '../../scripts/filtro-corsi.js';
+</script>
+<Fragment slot="titolo-chiusura">Non sai quale <span class="mk">scegliere?</span></Fragment>
+</Base>

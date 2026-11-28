@@ -1,0 +1,13 @@
+---
+// Riga del catalogo /corsi per una disciplina senza foto: cerchio celeste con icona, nome, sottotitolo.
+// Per le discipline con foto si usa CardCorso.
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+
+interface Props {
+  corso: { nome: string; href: string; sottotitolo: string; icona: string };
+  class?: string;
+}
+const { corso, class: classe } = Astro.props;
+---
+<a class:list={['co-r', classe]} href={corso.href}><span class="bd"><Icon nome={corso.icona} /></span><span class="co-r-t"><span class="co-r-n">{corso.nome}</span><span class="co-r-s">{corso.sottotitolo}</span></span><Freccia /></a>

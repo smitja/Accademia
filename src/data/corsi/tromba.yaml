@@ -1,0 +1,44 @@
+nome: Tromba
+ordine: 15
+famiglia: fiati
+sottotitolo: "Dal suono all'improvvisazione"
+icona: wind
+introduzione: "Tre corsi: dall'imboccatura e dal primo suono fino alla lettura swing e all'improvvisazione."
+scheda:
+  per_chi: "Chi parte da zero e chi suona già. Programma e durata delle lezioni seguono la tua età e le tue esigenze."
+  livelli: "Tre corsi: base, intermedio, avanzato."
+  modalita: "Lezione individuale ogni settimana, di 30, 45 o 60 minuti. La durata si decide con l'insegnante."
+  passo_successivo: "Gli esami del London College of Music, in sede: tromba, tromba jazz e diplomi per gli ottoni."
+programma:
+  - livello: "Corso base"
+    punti:
+      - "Impostazione: posizione del corpo, presa dello strumento, imboccatura"
+      - "Respirazione e attacco"
+      - "Prime nozioni di musica"
+      - "Le sette posizioni della tromba"
+      - "Produzione del suono, esercizi a squillo"
+  - livello: "Corso intermedio"
+    punti:
+      - "Sviluppo dell'imboccatura, staccato e legato"
+      - "Tutte le scale maggiori e minori, con i relativi modi"
+      - "Lettura classica e jazz"
+      - "Primo approccio all'improvvisazione jazz"
+      - "Flessibilità del labbro"
+      - "Armonizzazione a quadriadi di alcune scale maggiori"
+  - livello: "Corso avanzato"
+    punti:
+      - "Approfondimento di tutte le scale"
+      - "Lettura di tecnica e di assoli"
+      - "Lettura swing di livello medio"
+      - "Improvvisazione"
+certificazione:
+  ente: LCM
+  testo: "Puoi certificare il tuo livello con gli esami del London College of Music: otto gradi progressivi, poi i diplomi. I titoli sono riconosciuti dalla University of West London."
+  esami:
+    - "Tromba, cornetta, flicorno: gradi"
+    - "Tromba jazz: gradi"
+    - "Ottoni: diplomi"
+descrizione_seo: "Corso di tromba a Latina: tre corsi da base ad avanzato, imboccatura, scale, lettura jazz e improvvisazione. Esami London College of Music."
+fonte:
+  - https://www.latinamusicaemusica.it/strumenti-musicali
+  - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
