@@ -4,7 +4,15 @@
 // quindi è leggibile anche da tastiera; senza JS resta il titolo generale.
 import { certificazioni } from '../lib/dati';
 
-const { scala } = await certificazioni();
+// sigla, ente, lettura: per mostrare la scala di un altro ente (per esempio RGT) con gli stessi otto gradi.
+interface Props { sigla?: string; ente?: string; lettura?: string }
+const dati = (await certificazioni()).scala;
+const scala = {
+  ...dati,
+  sigla: Astro.props.sigla ?? dati.sigla,
+  ente: Astro.props.ente ?? dati.ente,
+  lettura_grado: Astro.props.lettura ?? dati.lettura_grado,
+};
 const gradi = Array.from({ length: scala.gradi }, (_, i) => i + 1);
 // Altezze dal 25% all'88%, come nella homepage approvata.
 const altezza = (n: number) => 25 + ((88 - 25) / (scala.gradi - 1)) * (n - 1);

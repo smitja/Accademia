@@ -12,6 +12,6 @@ Generato da `npm run confronta`. Orologio fermo a lunedì 30 novembre 2026, ore 
 | calmo | 1440 | 5333 / 5333 | 0.056% | 0.000% | 0 |
 | animato | 390 | 900 / 900 | 0.015% | 0.000% | n/d |
 | animato | 768 | 900 / 900 | 0.012% | 0.000% | n/d |
-| animato | 1440 | 900 / 900 | 0.047% | 0.000% | n/d |
+| animato | 1440 | 900 / 900 | 0.043% | 0.000% | n/d |
 
 Immagini affiancate e mappe delle differenze in `verifiche/confronto/` (non versionate).

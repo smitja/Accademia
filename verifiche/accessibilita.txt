@@ -1,0 +1,16 @@
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 1 di 8" 18x42
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 2 di 8" 18x57
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 3 di 8" 18x72
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 4 di 8" 18x87
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 5 di 8" 18x102
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 6 di 8" 18x118
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 7 di 8" 18x133
+/ @390  [bersaglio < 44px] button.bar-g.gr "Livello 8 di 8" 18x148
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 1 di 8" 22x57
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 2 di 8" 22x78
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 3 di 8" 22x98
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 4 di 8" 22x119
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 5 di 8" 22x139
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 6 di 8" 22x160
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 7 di 8" 22x180
+/ @1440  [bersaglio < 44px] button.bar-g.gr "Livello 8 di 8" 22x201

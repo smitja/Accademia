@@ -11,7 +11,8 @@
     "redirect": "node scripts/genera-redirect.mjs",
     "confronta": "node scripts/confronta-homepage.mjs",
     "screenshot": "node scripts/screenshot.mjs",
-    "controlli": "node scripts/controlli.mjs"
+    "controlli": "node scripts/controlli.mjs",
+    "accessibilita": "node scripts/accessibilita.mjs"
   },
   "repository": {
     "type": "git",
@@ -36,5 +37,8 @@
     "pngjs": "^7.0.0"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  }
 }

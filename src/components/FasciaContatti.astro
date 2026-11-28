@@ -22,7 +22,7 @@ const {
 const c = await contatti();
 ---
 {variante === 'modulo' ? (
-<section class="w g sec" style="position: relative">
+<section class="w g sec" style="position: relative" aria-label="Contatti">
 <div style="grid-column: span 6">
 <p class="ey">{occhiello}</p>
 <h2 class="se rv"><slot>La tua prossima nota <span class="mk">inizia qui.</span></slot></h2>
@@ -42,7 +42,7 @@ const c = await contatti();
 </div>
 </section>
 ) : (
-<section class="w sec fc">
+<section class="w sec fc" aria-label="Contatti">
 <div class="fc-t">
 <p class="ey">{occhiello}</p>
 <h2 class="se rv"><slot>La tua prossima nota <span class="mk">inizia qui.</span></slot></h2>
