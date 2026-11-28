@@ -66,6 +66,10 @@ Quando la scuola fornisce il dato: sostituire il segnaposto nel file indicato e 
 | `[PROFILI E RITRATTI DEI DOCENTI: da ricevere dalla scuola]` | homepage, /la-scuola | Profili e ritratti dei docenti |
 | `[INFORMATIVA PRIVACY DEL MODULO: da collegare]` | `src/components/ModuloContatti.astro` | Informativa privacy del modulo |
 | `[INDIRIZZO DELLA SECONDA SEDE]` | `src/data/contatti.yaml` | Indirizzo della seconda sede |
+| `[FASCIA D'ETÀ DEL PERCORSO RAGAZZI: da confermare con la scuola]` | `src/data/percorsi.yaml`, /percorsi | Fasce d'età per disciplina |
+| `[PREZZI E QUOTA DI ISCRIZIONE: da confermare con la scuola]` | /percorsi | Prezzi e lezione di prova |
+| `[LEZIONE DI PROVA: da confermare con la scuola]` | /percorsi | Prezzi e lezione di prova |
+| `[ORARI DEI CORSI: da confermare con la scuola]` | /percorsi | Orari dei corsi |
 
 ## Punti aggiunti in fase di progetto
 
