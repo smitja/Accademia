@@ -13,3 +13,218 @@ scala:
     asse: "Performance, Teaching"
     lettura: "Performance e Teaching, University of West London"
 fonte: https://www.latinamusicaemusica.it/certificazioni
+
+# ---------------------------------------------------------------------------
+# Pagina /certificazioni. Tutto quello che segue è usato solo lì.
+# Fonti: /certificazioni, /riconoscimento-lcm-e-rgt, /corsi-di-canto-riconosciuti-lmc,
+# /accademia-musica e la home del sito attuale.
+# ---------------------------------------------------------------------------
+
+# Scala estesa (gli otto gradi e i quattro livelli di diploma): testi del pannello di lettura.
+scala_estesa:
+  invito:
+    titolo: "Otto gradi, quattro diplomi"
+    testo: "Scegli una barra della scala: ti diciamo a che punto sei e cosa viene dopo."
+  grado:
+    con_chi: "LCM per strumenti, canto e teoria. RGT per chitarre e basso."
+    esame: "In sede, in via Pio VI 20. Titolo rilasciato dalla University of West London."
+  diploma:
+    percorsi: "Performance o Insegnamento: scegli tu."
+    esame: "In sede, in via Pio VI 20. Titolo rilasciato dalla University of West London."
+    fine: "È l'ultimo livello della scala."
+  fonte: https://www.latinamusicaemusica.it/certificazioni
+
+# I due enti d'esame. "righe" sono le due righe della sigla composta con la tipografia.
+enti:
+  - sigla: LCM
+    id: lcm
+    nome: "London College of Music Examinations"
+    righe: ["London College", "of Music"]
+    testo: "Esami di strumento, canto e teoria per allievi di ogni livello di preparazione. I diplomi LCM esistono dal 1887."
+    punti:
+      - "Pianoforte, tastiere e organo"
+      - "Batteria e percussioni"
+      - "Archi e arpa"
+      - "Strumenti a fiato"
+      - "Canto classico, moderno, music theatre"
+      - "Teoria e composizione"
+    fonte:
+      - https://www.latinamusicaemusica.it/accademia-musica
+      - https://www.latinamusicaemusica.it/certificazioni
+      - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - sigla: RGT
+    id: rgt
+    nome: "Registry of Guitar Tutors"
+    righe: ["Registry of", "Guitar Tutors"]
+    testo: "Organizzazione mondiale di insegnanti di chitarra. Collabora con il London College of Music per gli esami accreditati di chitarra e basso."
+    punti:
+      - "Chitarra elettrica"
+      - "Chitarra rock"
+      - "Chitarra acustica"
+      - "Chitarra jazz"
+      - "Chitarra classica"
+      - "Basso elettrico"
+      - "Ukulele"
+    fonte:
+      - https://www.latinamusicaemusica.it/accademia-musica
+      - https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+
+# L'università che rilascia e convalida i titoli dei due enti.
+universita:
+  nome: "University of West London"
+  testo: "Rilascia e convalida attestati e diplomi di entrambi gli enti."
+  smarrimento: "Se smarrisci il titolo, puoi rivolgerti all'università e chiederne una copia."
+  fonte: https://www.latinamusicaemusica.it/certificazioni
+
+# Come si svolge l'esame. "icona" è un nome Lucide.
+# Un punto con "segnaposto: true" è un dato da confermare con la scuola.
+esame:
+  punti:
+    - icona: map-pin
+      titolo: "In sede, a Latina"
+      testo: "Sostieni l'esame in via Pio VI 20, nella sede dell'Accademia."
+    - icona: award
+      titolo: "Amministrato da LCM Examinations"
+      testo: "Gli esami sono amministrati dal London College of Music Examinations."
+    - icona: university
+      titolo: "Titolo della University of West London"
+      testo: "Attestati e diplomi sono rilasciati e convalidati dall'università."
+    - icona: globe
+      titolo: "Nel quadro europeo delle qualifiche"
+      testo: "Gradi e diplomi sono inseriti nell'EQF. La posizione di ogni titolo si consulta sul sito Registry of Regulated Qualifications, scegliendo la qualifica che ti interessa."
+    - icona: file-search
+      titolo: "Se smarrisci il titolo"
+      testo: "Ti rivolgi alla University of West London e ne chiedi una copia."
+    - icona: calendar
+      titolo: "Quando si sostiene"
+      testo: "[DATE DELLE SESSIONI D'ESAME: da confermare con la scuola]"
+      segnaposto: true
+  fonte:
+    - https://www.latinamusicaemusica.it/certificazioni
+    - https://www.latinamusicaemusica.it/
+
+# Diplomi: quattro livelli su due percorsi. Il sito attuale non riporta i nomi dei livelli.
+livelli_diploma:
+  - nome: "Primo livello"
+  - nome: "Secondo livello"
+  - nome: "Terzo livello"
+  - nome: "Quarto livello"
+nomi_livelli_diploma: "[NOMI DEI QUATTRO LIVELLI DI DIPLOMA: da confermare con la scuola]"
+percorsi_diploma:
+  - nome: "Performance"
+  - nome: "Insegnamento"
+
+# Il titolo rilasciato dall'Accademia, distinto dai diplomi LCM e RGT.
+diploma_accademia:
+  titolo: "Diploma di Strumento o di Canto"
+  testo: "Lo consegui quando completi il livello avanzato dei corsi di strumento o di canto. Certifica le conoscenze acquisite negli anni di studio."
+  riconoscimento: "Lo rilascia l'Accademia, riconosciuta dal Comune e dalla Provincia di Latina come «Istituto di particolare valore artistico e culturale» (Prot. n. 98 del 19/11/2002)."
+  fonte:
+    - https://www.latinamusicaemusica.it/certificazioni
+    - https://www.latinamusicaemusica.it/
+
+# Esami per area strumentale.
+#   strumenti  tutti gli esami che il sito attuale elenca per l'area
+#   programmi  SOLO i PDF che rispondevano il 28/11/2026 (verifica in content/link-esami.md)
+#     esame     a quale voce di "strumenti" si riferisce (se manca, vale per tutta l'area)
+#     livello   gradi | diplomi | entrambi
+#     anno      anno scritto nel nome del file, quando c'è
+#     caricato  anno della cartella di caricamento sul sito, quando l'anno non è nel nome
+# I file sono in gran parte del 2012-2016: la pagina non li presenta come programmi in vigore.
+avviso_programmi: "Questi PDF arrivano dal sito attuale e sono in gran parte del 2012-2016. Usali per farti un'idea di come è fatto un esame: il programma in vigore chiedilo in segreteria."
+esami:
+  - area: "Pianoforte, tastiere e organo"
+    id: tastiere
+    icona: piano
+    ente: LCM
+    strumenti: ["Pianoforte classico", "Piano jazz", "Tastiera elettronica", "Organo elettronico", "Organo a canne"]
+    programmi:
+      - { esame: "Piano jazz", livello: gradi, etichetta: "Compendio", anno: "2012", url: "https://esamilcm.it/wp-content/uploads/2014/04/jazz_grades_syllabus_2012.pdf" }
+      - { esame: "Piano jazz", livello: diplomi, etichetta: "Diplomi jazz", anno: "2011", url: "https://esamilcm.it/wp-content/uploads/2015/08/jazz_dips_2011.pdf" }
+      - { esame: "Tastiera elettronica", livello: gradi, etichetta: "Programma", caricato: "2014", url: "https://esamilcm.it/wp-content/uploads/2014/04/elec_keyboard_grades_web_version.pdf" }
+      - { esame: "Organo elettronico", livello: gradi, etichetta: "Programma", anno: "2013", url: "https://esamilcm.it/wp-content/uploads/2014/04/electronic_organ_2013.pdf" }
+      - { esame: "Organo a canne", livello: diplomi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Organ-Diplomas-Repertoire-List.pdf" }
+      - { livello: gradi, etichetta: "Compendio generale dei gradi", caricato: "2014", url: "https://esamilcm.it/wp-content/uploads/2014/04/music_grades_syllabus.pdf" }
+    fonte: https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - area: "Batteria e percussioni"
+    id: percussioni
+    icona: drum
+    ente: LCM
+    strumenti: ["Batteria", "Percussioni", "Rullante", "Timpano", "Percussioni a suono determinato"]
+    programmi:
+      - { esame: "Batteria", livello: gradi, etichetta: "Programma", anno: "2022", url: "https://esamilcm.it/wp-content/uploads/2022/03/drum-kit-syllabus-2022-final.pdf" }
+      - { esame: "Percussioni", livello: diplomi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Percussion-Diplomas-Repertoire-List.pdf" }
+      - { esame: "Rullante", livello: gradi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Snare-Drum-Grades-Repertoire-List.pdf" }
+      - { esame: "Timpano", livello: gradi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Timpani-Grades-Repertoire-List.pdf" }
+      - { esame: "Percussioni a suono determinato", livello: gradi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Tuned-Percussion-Grades-Repertoire-List.pdf" }
+      - { livello: gradi, etichetta: "Compendio generale dei gradi", caricato: "2014", url: "https://esamilcm.it/wp-content/uploads/2014/04/music_grades_syllabus.pdf" }
+    fonte: https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - area: "Chitarre, basso e ukulele"
+    id: chitarre
+    icona: guitar
+    ente: RGT
+    strumenti: ["Chitarra elettrica", "Chitarra acustica", "Chitarra rock", "Chitarra jazz", "Chitarra classica", "Basso elettrico", "Ukulele"]
+    nota: "Sul sito attuale la chitarra classica compare tra gli esami LCM; le altre voci sono esami RGT."
+    programmi:
+      - { esame: "Chitarra elettrica", livello: gradi, etichetta: "Programma d'esame", anno: "2013", url: "https://esamilcm.it/wp-content/uploads/2015/01/Electric-Guitar-Exam-Info-Booklet-2013_web.pdf" }
+      - { esame: "Chitarra elettrica", livello: gradi, etichetta: "Struttura del programma", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/electric_bass_guitar_syllabus.pdf" }
+      - { esame: "Chitarra elettrica", livello: diplomi, etichetta: "Insegnamento", anno: "2009", url: "https://esamilcm.it/wp-content/uploads/2015/01/EG_Teaching_Diplomas_Booklet_Ed2_2009_web.pdf" }
+      - { esame: "Chitarra elettrica", livello: diplomi, etichetta: "Struttura del programma", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/RGT_ElectricGuitarTeachingDiplomas.pdf" }
+      - { esame: "Chitarra acustica", livello: gradi, etichetta: "Programma d'esame", anno: "2007", url: "https://esamilcm.it/wp-content/uploads/2015/01/Acoustic_Booklet_2007_low_res.pdf" }
+      - { esame: "Chitarra acustica", livello: gradi, etichetta: "Programma in italiano", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/09/traduzioni-RGT-ACUSTICA.pdf" }
+      - { esame: "Chitarra acustica", livello: diplomi, etichetta: "Performance", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/09/www.esamilcm.itdip-acu-gui.pdf" }
+      - { esame: "Chitarra acustica", livello: diplomi, etichetta: "Insegnamento", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/RGT_AcousticGuitarTeachingDiplomas.pdf" }
+      - { esame: "Chitarra rock", livello: gradi, etichetta: "Programma d'esame", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/Rock-Guitar-Booklet.pdf" }
+      - { esame: "Chitarra rock", livello: gradi, etichetta: "Struttura del programma", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/rock_guitar_syllabus.pdf" }
+      - { esame: "Basso elettrico", livello: gradi, etichetta: "Programma d'esame", anno: "2013", url: "https://esamilcm.it/wp-content/uploads/2015/01/Bass-Guitar-Exam-Info-Booklet-2013_web.pdf" }
+      - { esame: "Ukulele", livello: gradi, etichetta: "Programma d'esame", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/Ukulele-Booklet-Web.pdf" }
+      - { esame: "Ukulele", livello: gradi, etichetta: "Struttura del programma", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/01/Ukulele-Syllabus.pdf" }
+    fonte: https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - area: "Archi e arpa"
+    id: archi
+    icona: music
+    ente: LCM
+    strumenti: ["Violino", "Viola", "Violoncello", "Contrabbasso", "Arpa"]
+    programmi:
+      - { esame: "Violino", livello: gradi, etichetta: "Repertorio", anno: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/09/Violin-Repertoire-List-rev-Jan-2015.pdf" }
+      - { esame: "Arpa", livello: diplomi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Harp-Diplomas-Repertoire-List.pdf" }
+    fonte: https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - area: "Strumenti a fiato"
+    id: fiati
+    icona: music-2
+    ente: LCM
+    strumenti: ["Clarinetto", "Clarinetto jazz", "Flauto", "Flauto jazz", "Flauto dolce", "Sassofono", "Sassofono jazz", "Oboe", "Fagotto", "Tromba, cornetta, flicorno", "Tromba jazz", "Trombone", "Trombone jazz", "Corno francese", "Baritono, eufonio", "Tuba"]
+    programmi:
+      - { esame: "Clarinetto", livello: gradi, etichetta: "Repertorio", anno: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/09/Clarinet-Repertoire-List-rev-Jan-2015.pdf" }
+      - { esame: "Sassofono jazz", livello: gradi, etichetta: "Repertorio", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Jazz-Saxophone-Grades-Repertoire-List.pdf" }
+      - { esame: "Tromba jazz", livello: gradi, etichetta: "Repertorio", anno: "2016", url: "https://esamilcm.it/wp-content/uploads/2016/09/jazz_trumpet_rep_list_2016_0.pdf" }
+      - { esame: "Trombone", livello: gradi, etichetta: "Repertorio", anno: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/09/Trombone-Repertoire-List-rev-Jan-2015.pdf" }
+      - { esame: "Tuba", livello: gradi, etichetta: "Repertorio", anno: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/09/Tuba-Repertoire-List-rev-Jan-2015.pdf" }
+      - { livello: diplomi, etichetta: "Diplomi jazz", anno: "2011", url: "https://esamilcm.it/wp-content/uploads/2015/08/jazz_dips_2011.pdf" }
+    fonte: https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - area: "Teoria e composizione"
+    id: teoria
+    icona: file-text
+    ente: LCM
+    strumenti: ["Teoria tradizionale", "Teoria moderna", "Composizione"]
+    programmi:
+      - { esame: "Teoria tradizionale", livello: entrambi, etichetta: "Compendio", caricato: "2015", url: "https://esamilcm.it/wp-content/uploads/2015/11/Music-Literacy-Syllabus.pdf" }
+      - { esame: "Teoria moderna", livello: gradi, etichetta: "Libretto informativo", caricato: "2012", url: "https://esamilcm.it/wp-content/uploads/2012/03/Esami-LCM-Popular-Music-Theory-Information-Booklet.pdf" }
+      - { esame: "Composizione", livello: entrambi, etichetta: "Programma", caricato: "2013", url: "https://esamilcm.it/wp-content/uploads/2013/01/Esami-LCM-Composizione.pdf" }
+    fonte: https://www.latinamusicaemusica.it/riconoscimento-lcm-e-rgt
+  - area: "Canto"
+    id: canto
+    icona: mic-vocal
+    ente: LCM
+    strumenti: ["Canto classico", "Canto moderno", "Music theatre"]
+    programmi:
+      - { esame: "Canto classico", livello: gradi, etichetta: "Repertorio", caricato: "2021", url: "https://esamilcm.it/wp-content/uploads/2021/02/classical-singing-repertoire-list.pdf" }
+      - { esame: "Canto classico", livello: diplomi, etichetta: "Repertorio", caricato: "2019", url: "https://esamilcm.it/wp-content/uploads/2019/10/classical-singing-diplomas-repertoire-list.pdf" }
+      - { esame: "Music theatre", livello: entrambi, etichetta: "Programma", anno: "2019-2021", url: "https://esamilcm.it/wp-content/uploads/2018/11/music-theatre-syllabus-2019-2021.pdf" }
+      - { livello: gradi, etichetta: "Compendio generale dei gradi", caricato: "2014", url: "https://esamilcm.it/wp-content/uploads/2014/04/music_grades_syllabus.pdf" }
+    fonte: https://www.latinamusicaemusica.it/corsi-di-canto-riconosciuti-lmc
+
+# Canto: testo della sezione dedicata.
+canto:
+  testo: "Chi studia canto può sostenere gli esami LCM a ogni livello di studio, fin da giovane e senza limiti massimi di età: otto gradi, poi i diplomi sul percorso Performance o Insegnamento."
+  fonte: https://www.latinamusicaemusica.it/corsi-di-canto-riconosciuti-lmc

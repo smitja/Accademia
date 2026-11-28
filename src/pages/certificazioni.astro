@@ -1,0 +1,232 @@
+---
+// Certificazioni: vista unica di enti, livelli, esami e diplomi. La scala degli esami è il centro della pagina.
+// Unisce le vecchie /certificazioni, /riconoscimento-lcm-e-rgt e la parte LCM di /corsi-di-canto-riconosciuti-lmc.
+// Ancore che le altre pagine usano: #scala #lcm #rgt #diplomi #esami #canto.
+import Base from '../layouts/Base.astro';
+import ScalaEstesa from '../components/ScalaEstesa.astro';
+import Icon from '../components/Icon.astro';
+import Freccia from '../components/Freccia.astro';
+import Foto from '../components/Foto.astro';
+import { certificazioni, contatti } from '../lib/dati';
+import '../styles/pagine/certificazioni.css';
+
+const dati = await certificazioni();
+const c = await contatti();
+const { enti, universita, esame, livelli_diploma: livelli, percorsi_diploma: percorsi, diploma_accademia: accademia } = dati;
+
+type Programma = (typeof dati.esami)[number]['programmi'][number];
+const di = (p: Programma, livello: 'gradi' | 'diplomi') => p.livello === livello;
+// Ogni area: una riga per ogni esame che ha almeno un PDF; gli altri esami finiscono in "senza".
+const aree = dati.esami.map((a) => {
+  const righe = a.strumenti.map((s) => {
+    const suoi = a.programmi.filter((p) => p.esame === s);
+    return {
+      esame: s,
+      gradi: suoi.filter((p) => di(p, 'gradi')),
+      diplomi: suoi.filter((p) => di(p, 'diplomi')),
+      entrambi: suoi.filter((p) => p.livello === 'entrambi'),
+      quanti: suoi.length,
+    };
+  });
+  return {
+    ...a,
+    righe: righe.filter((r) => r.quanti),
+    senza: righe.filter((r) => !r.quanti).map((r) => r.esame),
+    generali: a.programmi.filter((p) => !p.esame),
+  };
+});
+const areeStrumenti = aree.filter((a) => a.id !== 'canto');
+const canto = aree.find((a) => a.id === 'canto')!;
+const cantoRighe = canto.strumenti.map((s) => ({ esame: s, programmi: canto.programmi.filter((p) => p.esame === s) }));
+const quando = (p: Programma) => (p.anno ? `edizione ${p.anno}` : p.caricato ? `online dal ${p.caricato}` : '');
+const contaEsami = (n: number) => (n === 1 ? '1 esame' : `${n} esami`);
+---
+<Base
+  titolo="Certificazioni LCM e RGT a Latina: gradi, diplomi ed esami | Accademia Moderna Musica &amp; Musica"
+  descrizione="Otto gradi e quattro livelli di diploma London College of Music e Registry of Guitar Tutors. Esami in sede a Latina, titoli della University of West London."
+  pagina="certificazioni"
+  chiusura="compatta"
+  interesse="Certificazioni"
+  occhielloChiusura="Esami e certificazioni"
+  testoChiusura="Chiama la segreteria: ti diciamo da quale grado partire e come ci si prepara all'esame."
+>
+
+<section class="sec ce-hero">
+<span class="ring px" aria-hidden="true"></span>
+<div class="w">
+<ScalaEstesa>
+<p class="ey ld">Certificazioni internazionali</p>
+<h1 class="se h1"><span class="hl"><span>Dal primo grado</span></span><span class="hl"><span>al <span class="mk">diploma.</span></span></span></h1>
+<p class="lead ld d1">Otto gradi, poi quattro livelli di diploma. Esami in sede a Latina, titoli della University of West London.</p>
+</ScalaEstesa>
+</div>
+</section>
+
+<section class="sec ce-enti" aria-labelledby="ce-t-enti">
+<div class="w">
+<h2 class="se h2 rv" id="ce-t-enti">Due enti, una sola <span class="mk">università.</span></h2>
+<p class="lead rv">Gli esami fanno capo a due enti che lavorano insieme. Qualunque strada tu scelga, il titolo porta la stessa firma.</p>
+<div class="ce-eg">
+{enti.map((e) => (
+<article class="ce-en rv" id={e.id}>
+<div class="lk"><b>{e.sigla}</b><i aria-hidden="true"></i><span>{(e.righe ?? [e.nome]).map((r, i) => <>{i > 0 && <br />}{r}</>)}</span></div>
+<h3 class="se">{e.nome}</h3>
+<p>{e.testo}</p>
+<ul class="ce-tg" aria-label={`Esami ${e.sigla}`}>{e.punti.map((p) => <li>{p}</li>)}</ul>
+<a class="tl" href="#esami">Programmi {e.sigla}<Freccia /></a>
+</article>
+))}
+{universita && (
+<div class="ce-un rv">
+<span class="bd"><Icon nome="university" /></span>
+<p class="ce-un-n se">{universita.nome}</p>
+<p class="ce-un-t">{universita.testo} {universita.smarrimento}</p>
+</div>
+)}
+</div>
+</div>
+</section>
+
+<section class="sec ce-s0 ce-es" id="esame" aria-labelledby="ce-t-esame">
+<div class="w g">
+<div class="ce-es-t">
+<h2 class="se h2 rv" id="ce-t-esame">L'esame si fa <span class="mk">qui.</span></h2>
+<p class="lead rv">L'Accademia è l'unico istituto della provincia di Latina accreditato per preparare a queste certificazioni, con gli esami in sede.</p>
+<div class="ce-ci rv">
+<span class="ring" aria-hidden="true"></span>
+<Icon nome="map-pin" />
+<p class="se">{c.sede.via}</p>
+<p>{c.sede.cap} {c.sede.citta}</p>
+<a class="tl" href="/la-scuola#sede">La sede<Freccia /></a>
+</div>
+</div>
+{esame && (
+<dl class="ce-fa">
+{esame.punti.map((p) => (
+<div class="ce-f rv">
+<span class="bd"><Icon nome={p.icona} /></span>
+<dt>{p.titolo}</dt>
+<dd>{p.segnaposto ? <span class="da-conf">{p.testo}</span> : p.testo}</dd>
+</div>
+))}
+</dl>
+)}
+</div>
+</section>
+
+<section class="sec ce-s0 ce-dp" id="diplomi" aria-labelledby="ce-t-diplomi">
+<div class="w g">
+<div class="ce-dp-t">
+<h2 class="se h2 rv" id="ce-t-diplomi">Dopo l'ottavo grado, i <span class="mk">diplomi.</span></h2>
+<p class="lead rv">Quattro livelli su due percorsi. Scegli tu se proseguire con Performance o con Insegnamento.</p>
+<table class="ce-tr rv">
+<caption class="vh">I quattro livelli di diploma sui due percorsi</caption>
+<thead>
+<tr><th scope="col"><span class="vh">Percorso</span></th>{livelli.map((l, i) => <th scope="col"><span aria-hidden="true">{i + 1}°</span><span class="vh">{l.nome}</span></th>)}</tr>
+</thead>
+<tbody>
+{percorsi.map((p, r) => (
+<tr class:list={[r === 1 && 'ce-tr-i']}>
+<th scope="row">{p.nome}</th>
+{livelli.map((l, i) => <td><i aria-hidden="true" style={`--h: ${60 + (40 / Math.max(livelli.length - 1, 1)) * i}`}></i><span class="vh">Diploma di {l.nome.toLowerCase()}, {p.nome}</span></td>)}
+</tr>
+))}
+</tbody>
+</table>
+{dati.nomi_livelli_diploma && <p class="da-conf">{dati.nomi_livelli_diploma}</p>}
+</div>
+{accademia && (
+<aside class="bx s ce-da rv" aria-labelledby="ce-t-acc">
+<span class="amp" aria-hidden="true">&amp;</span>
+<p class="sub">Il titolo dell'Accademia</p>
+<h3 class="se" id="ce-t-acc">{accademia.titolo}</h3>
+<p>{accademia.testo}</p>
+<p>{accademia.riconoscimento}</p>
+<a class="tl" href="/corsi#come-funziona">Come sono fatti i corsi<Freccia /></a>
+</aside>
+)}
+</div>
+</section>
+
+<section class="sec ce-ex" id="esami" aria-labelledby="ce-t-esami">
+<div class="w g">
+<div class="ce-ex-t">
+<h2 class="se h2 rv" id="ce-t-esami">Gli esami, area per <span class="mk">area.</span></h2>
+<p class="lead rv">Apri la tua area: trovi gli esami previsti e, dove ci sono ancora, i PDF dei programmi.</p>
+{dati.avviso_programmi && <p class="ce-av rv"><Icon nome="clock" /><span>{dati.avviso_programmi}</span></p>}
+</div>
+<div class="ce-aree">
+{areeStrumenti.map((a, i) => (
+<details class="ce-ar" name="ce-aree" open={i === 0}>
+<summary>
+<span class="bd"><Icon nome={a.icona ?? 'music'} /></span>
+<span class="ce-ar-n"><b class="se">{a.area}</b><small>{a.ente} · {contaEsami(a.strumenti.length)}</small></span>
+<Icon nome="chevron-down" class="ce-cv" />
+</summary>
+<div class="ce-ar-c">
+{a.righe.length > 0 && (
+<table class="ce-tb">
+<caption class="vh">Programmi d'esame, {a.area}</caption>
+<thead><tr><th scope="col">Esame</th><th scope="col">Gradi</th><th scope="col">Diplomi</th></tr></thead>
+<tbody>
+{a.righe.map((r) => (
+<tr>
+<th scope="row">{r.esame}</th>
+{r.entrambi.length > 0 && r.gradi.length + r.diplomi.length === 0
+  ? <td colspan="2" data-l="Gradi e diplomi">{r.entrambi.map((p) => <a class="ce-pdf" href={p.url} target="_blank" rel="noopener"><Icon nome="file-text" /><span><b>{p.etichetta}, gradi e diplomi</b><small>PDF, {quando(p)}</small></span><span class="vh">, si apre in una nuova scheda</span></a>)}</td>
+  : [r.gradi, r.diplomi].map((lista, k) => (
+    <td data-l={k ? 'Diplomi' : 'Gradi'}>{lista.length
+      ? lista.map((p) => <a class="ce-pdf" href={p.url} target="_blank" rel="noopener"><Icon nome="file-text" /><span><b>{p.etichetta}</b><small>PDF, {quando(p)}</small></span><span class="vh">, si apre in una nuova scheda</span></a>)
+      : <span class="ce-no">Nessun PDF</span>}</td>
+  ))}
+</tr>
+))}
+</tbody>
+</table>
+)}
+{a.generali.length > 0 && (
+<p class="ce-ar-x"><b>Per tutta l'area</b>{a.generali.map((p) => <a class="ce-pdf" href={p.url} target="_blank" rel="noopener"><Icon nome="file-text" /><span><b>{p.etichetta}</b><small>PDF, {quando(p)}</small></span><span class="vh">, si apre in una nuova scheda</span></a>)}</p>
+)}
+{a.senza.length > 0 && <p class="ce-ar-s"><b>Programma in segreteria</b>{a.senza.join(' · ')}</p>}
+{a.nota && <p class="ce-ar-s">{a.nota}</p>}
+</div>
+</details>
+))}
+<a class="ce-ar ce-ar-l" href="#canto">
+<span class="bd"><Icon nome={canto.icona ?? 'mic-vocal'} /></span>
+<span class="ce-ar-n"><b class="se">{canto.area}</b><small>{canto.ente} · {contaEsami(canto.strumenti.length)}, qui sotto</small></span>
+<Icon nome="arrow-down" class="ce-cv" />
+</a>
+</div>
+</div>
+</section>
+
+<section class="sec ce-ca" id="canto" aria-labelledby="ce-t-canto">
+<div class="w g">
+<figure class="ce-ca-f rv">
+<span class="ring px" aria-hidden="true"></span>
+<div class="ce-ca-c"><Foto file="archivio/archivio-127.jpg" alt="Un allievo canta al microfono sul palco, davanti alla batteria e allo schermo con il marchio dell'Accademia" larghezze={[360, 560, 760]} sizes="(min-width: 900px) 420px, 80vw" /></div>
+<figcaption class="cap">Un saggio degli allievi. Archivio dell'Accademia.</figcaption>
+</figure>
+<div class="ce-ca-t">
+<h2 class="se h2 rv" id="ce-t-canto">Tre esami per la <span class="mk">voce.</span></h2>
+{dati.canto && <p class="lead rv">{dati.canto.testo}</p>}
+<ul class="ce-vo">
+{cantoRighe.map((r) => (
+<li class="rv">
+<strong class="se">{r.esame}</strong>
+<span class="ce-vo-l">
+{r.programmi.length
+  ? r.programmi.map((p) => <a class="ce-pdf" href={p.url} target="_blank" rel="noopener"><Icon nome="file-text" /><span><b>{p.etichetta}{p.livello === 'entrambi' ? ', gradi e diplomi' : p.livello === 'gradi' ? ', gradi' : ', diplomi'}</b><small>PDF, {quando(p)}</small></span><span class="vh">, si apre in una nuova scheda</span></a>)
+  : <span class="ce-no">Programma in segreteria</span>}
+</span>
+</li>
+))}
+</ul>
+<a class="b b-k" href="/corsi/canto">Il corso di canto<Freccia /></a>
+</div>
+</div>
+</section>
+
+<Fragment slot="titolo-chiusura">Il tuo esame, <span class="mk">a due passi.</span></Fragment>
+</Base>

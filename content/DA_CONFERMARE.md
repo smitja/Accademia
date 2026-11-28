@@ -70,6 +70,8 @@ Quando la scuola fornisce il dato: sostituire il segnaposto nel file indicato e 
 | `[PREZZI E QUOTA DI ISCRIZIONE: da confermare con la scuola]` | /percorsi | Prezzi e lezione di prova |
 | `[LEZIONE DI PROVA: da confermare con la scuola]` | /percorsi | Prezzi e lezione di prova |
 | `[ORARI DEI CORSI: da confermare con la scuola]` | /percorsi | Orari dei corsi |
+| `[NOMI DEI QUATTRO LIVELLI DI DIPLOMA: da confermare con la scuola]` | /certificazioni | Livelli LCM |
+| `[DATE DELLE SESSIONI D'ESAME: da confermare con la scuola]` | /certificazioni | Livelli LCM |
 
 ## Punti aggiunti in fase di progetto
 

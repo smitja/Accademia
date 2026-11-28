@@ -1,0 +1,84 @@
+---
+// Scala estesa di /certificazioni: gli otto gradi e i quattro livelli di diploma sui due percorsi.
+// Funziona senza JS: ogni barra è l'etichetta di un pulsante di opzione (radio) e il pannello
+// del livello scelto si mostra con :has() nel CSS. Da tastiera: Tab entra nella scala, le frecce
+// passano da un livello all'altro. Dove :has() manca, tutti i pannelli restano elencati.
+// Lo slot è il blocco di testo (occhiello, H1, lead) che su desktop occupa il vuoto sopra i primi gradi.
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+import { certificazioni } from '../lib/dati';
+
+const dati = await certificazioni();
+const testi = dati.scala_estesa!;
+const gradi = dati.scala.gradi;
+const diplomi = dati.livelli_diploma;
+const percorsi = dati.percorsi_diploma.map((p) => p.nome);
+const ORDINALI = ['Primo', 'Secondo', 'Terzo', 'Quarto', 'Quinto', 'Sesto', 'Settimo', 'Ottavo'];
+const parola = (n: number) => ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto'][n] ?? String(n);
+
+// Altezze (in centesimi dell'altezza della scala): i gradi salgono dal 10 al 45, i diplomi dal 60 al 100.
+// Su desktop il testo dello slot occupa il vuoto in alto a sinistra, sopra i gradi.
+const hGrado = (n: number) => 10 + (35 / (gradi - 1)) * (n - 1);
+const hDiploma = (m: number) => 60 + (40 / (diplomi.length - 1)) * (m - 1);
+
+const livelli = [
+  ...Array.from({ length: gradi }, (_, i) => ({
+    n: i + 1, tipo: 'g', asse: String(i + 1), h: hGrado(i + 1),
+    nome: `Grado ${i + 1}`,
+    sotto: `${ORDINALI[i]} di ${parola(gradi)} gradi`,
+    voce: `Grado ${i + 1} di ${gradi}`,
+  })),
+  ...diplomi.map((_, i) => ({
+    n: gradi + i + 1, tipo: 'd', asse: String(i + 1), h: hDiploma(i + 1),
+    nome: `Diploma, livello ${i + 1}`,
+    sotto: `${ORDINALI[i]} di ${parola(diplomi.length)} livelli`,
+    voce: `Diploma, livello ${i + 1} di ${diplomi.length}: ${percorsi.join(' o ')}`,
+  })),
+];
+const colonna = (l: (typeof livelli)[number]) => (l.tipo === 'g' ? l.n : l.n + 1);
+---
+<div class="ce-sc" id="scala">
+<div class="ce-tx"><slot /></div>
+
+<div class="ce-ch" role="radiogroup" aria-label={`Scala degli esami: ${parola(gradi)} gradi e ${parola(diplomi.length)} livelli di diploma`}>
+{livelli.map((l, i) => {
+  const prima = livelli[i - 1], dopo = livelli[i + 1];
+  return (
+  <div class:list={['ce-lv', l.tipo]}>
+  <label class="ce-b" style={`grid-column: ${colonna(l)}; --h: ${l.h.toFixed(2)}; --i: ${i}`}>
+  <input class="vh" type="radio" name="ce-livello" id={`ce-l${l.n}`} aria-label={l.voce} aria-describedby={`ce-p${l.n}`} />
+  <span class="ce-area" aria-hidden="true">
+  {l.tipo === 'g' ? <span class="ce-col"></span> : <span class="ce-col"><i></i><i class="ce-ht"></i></span>}
+  </span>
+  <span class="ce-n" aria-hidden="true">{l.asse}</span>
+  </label>
+  <div class="ce-p" id={`ce-p${l.n}`}>
+  <p class="ce-pt"><b>{l.nome}</b><span>{l.sotto}</span></p>
+  {l.tipo === 'g'
+    ? <p class="ce-pc"><b>Con chi</b>{testi.grado.con_chi}</p>
+    : <p class="ce-pc"><b>Percorso</b>{testi.diploma.percorsi} <span class="da-conf">{dati.nomi_livelli_diploma}</span></p>}
+  <p class="ce-pc"><b>L'esame</b>{l.tipo === 'g' ? testi.grado.esame : testi.diploma.esame}</p>
+  <p class="ce-pc ce-pn" aria-hidden="true"><b>Poi</b>
+  <span class="ce-st">
+  {prima && <label class="ce-pv" for={`ce-l${prima.n}`} title={`Torna a: ${prima.nome}`}><Icon nome="arrow-left" /></label>}
+  {dopo ? <label class="tl" for={`ce-l${dopo.n}`}>{dopo.nome}<Freccia /></label> : <span class="ce-fine">{testi.diploma.fine}</span>}
+  </span>
+  </p>
+  </div>
+  </div>
+  );
+})}
+<i class="ce-gap" aria-hidden="true"></i>
+<p class="ce-gl ce-gl-g" aria-hidden="true">Gradi</p>
+<p class="ce-gl ce-gl-d" aria-hidden="true">Diplomi
+<span class="ce-lg"><i class="ce-sw"></i>{percorsi[0]}</span>
+<span class="ce-lg"><i class="ce-sw ce-ht"></i>{percorsi[1]}</span>
+</p>
+<div class="ce-p ce-p0">
+<p class="ce-pt"><b>{testi.invito.titolo}</b><span>{testi.invito.testo}</span></p>
+<p class="ce-pc"><b>Gradi</b>{testi.grado.con_chi}</p>
+<p class="ce-pc"><b>Diplomi</b>{testi.diploma.percorsi}</p>
+<p class="ce-pc ce-pn" aria-hidden="true"><b>Parti da qui</b><span class="ce-st"><label class="tl" for="ce-l1">Grado 1<Freccia /></label></span></p>
+</div>
+</div>
+</div>
