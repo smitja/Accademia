@@ -14,6 +14,9 @@ sede:
   regione: Lazio
   lat: 41.46591
   lng: 12.90334
+  # Facoltativo: link alla scheda Google Maps della scuola ("Condividi" > "Copia link").
+  # Senza questo campo il pulsante "Apri in Google Maps" cerca l'indirizzo qui sopra.
+  # google_maps: "https://maps.app.goo.gl/..."
 seconda_sede: "[INDIRIZZO DELLA SECONDA SEDE]"
 # Giorni: 1 lunedì, 2 martedì ... 6 sabato, 7 domenica. I giorni non elencati sono di chiusura.
 orari:

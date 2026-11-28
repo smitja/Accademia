@@ -1,0 +1,101 @@
+---
+// Contatti: il telefono in grande, gli orari con il giorno di oggi, la sede con la mappa, il modulo.
+// La pagina È il contatto: niente chiusura scura, sotto resta solo il footer.
+import Base from '../layouts/Base.astro';
+import StatoSegreteria from '../components/StatoSegreteria.astro';
+import ModuloContatti from '../components/ModuloContatti.astro';
+import Icon from '../components/Icon.astro';
+import Freccia from '../components/Freccia.astro';
+import { contatti } from '../lib/dati';
+import { settimana } from '../lib/orari';
+import '../styles/pagine/contatti.css';
+
+const c = await contatti();
+const s = c.sede;
+const giorni = settimana(c.orari);
+
+// Mappa OpenStreetMap: un riquadro di circa 520 x 600 metri attorno alla sede.
+// Il centro è spostato un po' a sud, così il segnaposto resta nella parte alta dell'arco,
+// sopra la scheda con l'indirizzo.
+const METRI_PER_GRADO = 111_320;
+const gradiLat = (m: number) => m / METRI_PER_GRADO;
+const gradiLng = (m: number) => m / (METRI_PER_GRADO * Math.cos((s.lat * Math.PI) / 180));
+const centroLat = s.lat - gradiLat(130);
+const riquadro = [s.lng - gradiLng(260), centroLat - gradiLat(300), s.lng + gradiLng(260), centroLat + gradiLat(300)]
+  .map((n) => n.toFixed(5))
+  .join(',');
+const mappa = `https://www.openstreetmap.org/export/embed.html?bbox=${riquadro}&layer=mapnik&marker=${s.lat},${s.lng}`;
+const googleMaps =
+  s.google_maps ??
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.via}, ${s.cap} ${s.citta} ${s.provincia}`)}`;
+
+const descrizione = `Segreteria: ${c.telefono.visibile}, ${c.etichette.esteso.toLowerCase()}. Sede in ${c.indirizzo}. Orari, mappa e modulo per farti richiamare.`;
+---
+<Base
+  titolo={`Contatti, orari e sede | ${c.nome}, ${s.citta}`}
+  descrizione={descrizione}
+  pagina="contatti"
+  chiusura="nessuna"
+  scrivi="#formcontatti"
+>
+<section class="ct-top" aria-labelledby="ct-titolo">
+<span class="ring px" aria-hidden="true"></span>
+<div class="w ct-top-in">
+<p class="ey ld">Contatti · Segreteria</p>
+<h1 class="se h1 ld" id="ct-titolo">Parliamone a <span class="mk">voce.</span></h1>
+<p class="lead ld">La segreteria ti aiuta a scegliere il corso e ti spiega come iscriverti. Chiama, oppure passa in sede.</p>
+<a class="ct-tel ld d1" href={c.tel} aria-label={`Chiama la segreteria: ${c.telefono.visibile}`}>{c.telefono.visibile}</a>
+<div class="ct-meta ld d2">
+<StatoSegreteria />
+<button class="b b-o" type="button" data-copy={c.telefono.visibile}><Icon nome="copy" /><span aria-live="polite" data-copy-l>Copia il numero</span></button>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-label="Orari e sede">
+<div class="w ct-qd">
+<div class="ct-quando">
+<h2 class="se h2 rv" id="orari">Gli orari della <span class="mk">segreteria.</span></h2>
+<table class="ct-or rv">
+<caption class="vh">Orari di apertura della segreteria didattica</caption>
+<thead class="vh"><tr><th scope="col">Giorno</th><th scope="col">Orario</th></tr></thead>
+<tbody>
+{giorni.map((g) => (
+<tr data-giorno={g.numero} class:list={[!g.aperto && 'ct-ch']}><th scope="row">{g.nome}<span class="ct-og">oggi</span></th><td>{g.orario}</td></tr>
+))}
+</tbody>
+</table>
+</div>
+
+<div class="ct-sede" id="sede">
+<span class="ring px" aria-hidden="true"></span>
+<div class="ct-ind rv">
+<h2 class="se">Vieni a <span class="mk">trovarci.</span></h2>
+<address>{s.via}<br />{s.cap} {s.citta} ({s.provincia})</address>
+<a class="b b-o" href={googleMaps} rel="noopener">Apri in Google Maps<Freccia /></a>
+{c.seconda_sede && <p class="da-conf">Seconda sede: {c.seconda_sede}</p>}
+</div>
+<div class="ct-map rv">
+<div class="ct-map-r" aria-hidden="true"><span><Icon nome="map-pin" /></span><b>{s.via}</b></div>
+<iframe src={mappa} title={`Mappa della sede: ${c.indirizzo}`} loading="lazy" width="440" height="550"></iframe>
+<a class="ct-map-l" href={googleMaps} rel="noopener" aria-label={`Apri la mappa in Google Maps: ${c.indirizzo}`}></a>
+</div>
+<p class="cap ct-cr">Mappa <a class="und" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a></p>
+</div>
+</div>
+</section>
+
+<section class="sec ct-scr" aria-labelledby="ct-scrivi">
+<div class="w">
+<div class="ct-pan">
+<span class="ct-amp" aria-hidden="true">&amp;</span>
+<div class="ct-pan-t">
+<h2 class="se h2 rv" id="ct-scrivi">Scrivi quando <span class="mk">vuoi.</span></h2>
+<p class="lead">Lascia nome e telefono e dicci cosa ti interessa: ti richiama la segreteria.</p>
+<p class="ct-em"><span class="sub">Oppure per email</span><a class="tl" href={`mailto:${c.email}`}>{c.email}<Freccia /></a></p>
+</div>
+<ModuloContatti id="formcontatti" titolo="Ti richiamiamo noi." />
+</div>
+</div>
+</section>
+</Base>
