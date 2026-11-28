@@ -128,12 +128,14 @@ Aggiornare questa tabella a ogni fase.
 | Pagina | Percorso | Stato | Segnaposto aperti |
 |---|---|---|---|
 | Homepage | `/` | fatta, identica al riferimento | età minima bambini; profili docenti; informativa privacy; conferma "unica scuola in provincia"; eventi del 12/12/2026 e 3/1/2027 |
-| Catalogo corsi | `/corsi` | da fare | |
-| Scheda corso | `/corsi/[disciplina]` | da fare | |
-| Percorsi | `/percorsi` | da fare | |
-| Certificazioni | `/certificazioni` | da fare | |
-| La scuola | `/la-scuola` | da fare | |
-| Eventi | `/eventi` | da fare | |
-| Contatti | `/contatti` | da fare | |
+| Catalogo corsi | `/corsi` | prototipo presentabile | fasce d'età per disciplina |
+| Scheda corso | `/corsi/[disciplina]` (16) | prototipo presentabile | da rivedere a 768 px e senza JS |
+| Percorsi | `/percorsi` | prototipo presentabile | età, orari, prezzi, lezione di prova |
+| Certificazioni | `/certificazioni` | prototipo presentabile | nomi dei quattro livelli di diploma, date delle sessioni |
+| La scuola | `/la-scuola` | prototipo presentabile | seconda sede, foto di sede e aule, profili docenti |
+| Eventi | `/eventi` | prototipo presentabile | eventi dic 2026 e gen 2027; foto saggio 2022 con minori |
+| Contatti | `/contatti` | prototipo presentabile | seconda sede, informativa privacy |
+
+Prototipo presentabile = costruita, controlli automatici superati, vista a 1440 e 390 px. Manca ancora: revisione indipendente, verifica a 768 px, senza JS, con animazioni ridotte, da tastiera.
 
 Differenze volute tra homepage costruita e file approvato (nessuna visibile): i link di navigazione portano alle pagine vere; le card dei corsi portano alle schede; l'indirizzo nel footer è un link a `/contatti`; le immagini sono `<picture>` AVIF/WebP; il modulo ha un invio reale configurabile; aggiunti link "salta al contenuto" e dati strutturati.
