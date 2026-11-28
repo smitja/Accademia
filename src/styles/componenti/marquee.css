@@ -1,0 +1,5 @@
+/* marquee */
+.mq{overflow:hidden;padding:17px 0;background:var(--ink);color:var(--iv)}
+.mq-t{display:flex;width:max-content}
+.mq-t span{padding-right:.5em;font:italic 500 clamp(21px,2.1cqw,29px)/1.2 var(--se);letter-spacing:-.01em;white-space:nowrap}
+.mq-t b{padding:0 .5em;font-weight:500;color:var(--y)}

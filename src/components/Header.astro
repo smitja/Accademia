@@ -1,0 +1,28 @@
+---
+// Header sticky: marchio, navigazione, stato della segreteria, "Chiama", menu mobile.
+import Logo from './Logo.astro';
+import PulsanteChiama from './PulsanteChiama.astro';
+import { contatti, NAVIGAZIONE } from '../lib/dati';
+
+const c = await contatti();
+const qui = Astro.url.pathname.replace(/\/$/, '') || '/';
+const attiva = (href: string) => (qui === href || qui.startsWith(href + '/') ? 'page' : undefined);
+---
+<header class="hd">
+<div class="w hd-in">
+<a class="logo" href="/" aria-label="Accademia Moderna Musica &amp; Musica, home"><Logo /></a>
+<nav class="nav" aria-label="Principale">
+{NAVIGAZIONE.map((v) => <a href={v.href} aria-current={attiva(v.href)}>{v.etichetta}</a>)}
+</nav>
+<div class="hd-r">
+<span class="st"><span class="dot" data-dot></span><span>Segreteria <span data-st="breve">{c.etichette.breve}</span></span></span>
+<PulsanteChiama magnetico />
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu>Menu</button>
+</div>
+</div>
+<nav class="mnav hid" id="menu-mobile" aria-label="Principale, mobile" data-mnav>
+{NAVIGAZIONE.map((v) => <a href={v.href} aria-current={attiva(v.href)}>{v.etichetta}</a>)}
+<small>{c.indirizzoBreve}. Segreteria <span data-st="breve">{c.etichette.breve}</span>.</small>
+</nav>
+<span class="prog" aria-hidden="true"></span>
+</header>

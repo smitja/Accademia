@@ -1,0 +1,8 @@
+nome: Pianoforte
+ordine: 1
+famiglia: tastiere
+sottotitolo: "Classico e moderno"
+icona: piano
+in_evidenza: true
+foto: { file: provvisorie/pianoforte.jpg, alt: "Mani sulla tastiera di un pianoforte", provvisoria: true }
+fonte: https://www.latinamusicaemusica.it/strumenti-musicali

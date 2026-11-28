@@ -1,0 +1,10 @@
+---
+// Fascia scorrevole con la "&" del marchio tra una voce e l'altra. Decorativa: nascosta ai lettori di schermo.
+interface Props { voci: string[] }
+const { voci } = Astro.props;
+---
+<div class="mq" aria-hidden="true">
+<div class="mq-t">
+{[0, 1].map(() => <span>{voci.map((v) => <>{v}<b>&amp;</b></>)}</span>)}
+</div>
+</div>

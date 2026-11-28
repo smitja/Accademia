@@ -1,0 +1,21 @@
+/* Ordine identico alla homepage approvata: non cambiarlo, la cascata dipende da questo. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './componenti/header.css';
+@import './componenti/hero.css';
+@import './componenti/marquee.css';
+@import './componenti/numeri.css';
+@import './componenti/percorsi.css';
+@import './componenti/corsi.css';
+@import './componenti/certificazioni.css';
+@import './componenti/eventi.css';
+@import './componenti/scuola.css';
+@import './componenti/contatti.css';
+@import './componenti/footer.css';
+@import './componenti/barra.css';
+@import './hover.css';
+@import './animazioni.css';
+@import './responsive.css';
+/* Estensioni del sistema per le pagine interne: sempre dopo il sorgente. */
+@import './estensioni.css';

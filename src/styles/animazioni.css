@@ -1,0 +1,46 @@
+@keyframes ring{20%{rotate:-14deg}50%{rotate:12deg}80%{rotate:-6deg}}
+@keyframes up{from{transform:translateY(112%)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+@keyframes mkd{from{transform:rotate(-1.3deg) scaleX(0)}}
+@keyframes pop{from{scale:.86;opacity:0}}
+@keyframes zoom{from{scale:1.16}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes grow{from{scale:1 0}}
+@keyframes prog{to{transform:scaleX(1)}}
+@keyframes drift{from{translate:0 50px}to{translate:0 -50px}}
+@keyframes rise{from{transform:translateY(100%)}}
+@keyframes chk{from{stroke-dashoffset:30}}
+@property --sw{syntax:'<angle>';inherits:false;initial-value:360deg}
+@keyframes sweep{from{--sw:0deg}to{--sw:360deg}}
+.sp{animation:spin .8s linear infinite}
+
+@media (prefers-reduced-motion:no-preference){
+.mm{scroll-behavior:smooth}
+.hl>span{animation:up 1s var(--e) both}
+.hl:nth-child(2)>span{animation-delay:.09s}
+.hl:nth-child(3)>span{animation-delay:.18s}
+.ld{animation:fade .9s var(--e) both}
+.ld.d1{animation-delay:.35s}.ld.d2{animation-delay:.48s}
+.hero .mk::after{animation:mkd .7s var(--e) .95s both}
+.hero-ph{animation:pop 1.3s var(--e) .1s both}
+.hero-ph img{animation:zoom 2s var(--e) .1s both}
+.hero .ring{-webkit-mask:conic-gradient(from -60deg,#000 var(--sw),transparent 0);mask:conic-gradient(from -60deg,#000 var(--sw),transparent 0);animation:sweep 1.6s var(--e) .5s both}
+.mq-t{animation:mq 38s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.dot.on{animation:pulse 2.2s infinite}
+.live .hd .ph{animation:ring .7s 3s 2}
+.b:hover .ph{animation:ring .6s}
+.pn.in>*{animation:fade .6s var(--e) both}
+.pn.in>*:nth-child(2){animation-delay:.06s}.pn.in>*:nth-child(3){animation-delay:.12s}.pn.in>*:nth-child(4){animation-delay:.18s}
+.er,.ok{animation:fade .5s var(--e) both}
+.ok-b .ic{animation:chk .6s var(--e) .25s both}
+.bar{animation:rise .7s var(--e) 1s both}
+@supports (animation-timeline:view()){
+.prog{animation:prog linear both;animation-timeline:scroll(nearest)}
+.rv{animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+.sec .mk::after,.bx .mk::after{animation:mkd linear both;animation-timeline:view();animation-range:entry 30% entry 95%}
+.gr{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.px{animation:drift linear both;animation-timeline:view()}
+}}

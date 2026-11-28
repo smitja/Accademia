@@ -1,0 +1,15 @@
+---
+import Logo from './Logo.astro';
+import { contatti } from '../lib/dati';
+
+const c = await contatti();
+---
+<footer class="w">
+<div class="ft2">
+<div><Logo /></div>
+<div><h3>Sede e orari</h3><a href="/contatti">{c.indirizzo}</a>{c.etichette.righe.map((r) => <><br />{r}</>)}</div>
+<div><h3>Segreteria</h3><a href={c.tel}>{c.telefono.visibile}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a></div>
+<nav aria-label="Esplora"><h3>Esplora</h3><a href="/corsi">Corsi</a><br /><a href="/certificazioni">Certificazioni</a><br /><a href="/eventi">Eventi</a>{c.social.youtube && <><br /><a href={c.social.youtube}>YouTube</a></>}</nav>
+</div>
+<div class="lg"><span>{c.nome}, P. IVA {c.partita_iva}</span><span style="display: flex; gap: 28px"><span>Informazioni legali</span><span>Privacy e cookie</span></span></div>
+</footer>

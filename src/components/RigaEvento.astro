@@ -1,0 +1,15 @@
+---
+// Riga di un appuntamento: data nel cerchio, titolo, ora e luogo.
+import Freccia from './Freccia.astro';
+import { leggiData } from '../lib/eventi';
+
+interface Props {
+  evento: { titolo: string; data: string; ora?: string; luogo?: string; link?: string };
+  href?: string;
+}
+const { evento: e, href = e.link } = Astro.props;
+const d = leggiData(e.data, e.ora);
+const dove = [e.ora && `Ore ${e.ora}`, e.luogo].filter(Boolean).join(', ');
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="ev" href={href}><time datetime={d.iso}>{d.giornoDueCifre && <b>{d.giornoDueCifre}</b>}{d.meseAnno}</time><span><strong>{e.titolo}</strong>{dove && <small>{dove}</small>}</span>{href && <Freccia />}</Tag>

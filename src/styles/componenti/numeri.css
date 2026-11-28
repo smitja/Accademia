@@ -1,0 +1,11 @@
+/* numeri */
+.nums{position:relative;overflow:hidden}
+.nums .ring.a{width:420px;left:-190px;top:-260px}
+.nums .ring.b{width:520px;right:-240px;bottom:-380px}
+.ng{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.n{padding:6px 20px;text-align:center;border-left:1px solid var(--ln)}
+.n:first-child{border-left:0}
+.bd{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--sky);transition:background .3s,transform .5s var(--e)}
+.bd .ic{scale:1.17}
+.n strong{display:block;white-space:nowrap;font:500 clamp(40px,4.2cqw,60px)/1 var(--se);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.n>span{display:block;max-width:15em;margin:14px auto 0;font-size:16px;line-height:1.4}

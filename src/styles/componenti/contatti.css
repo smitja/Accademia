@@ -1,0 +1,29 @@
+/* contatti */
+.dk{position:relative;overflow:hidden;background:var(--ink);color:var(--iv)}
+.dk .mu{color:#CED8DA}
+.dk .amp{position:absolute;left:-.08em;bottom:-.3em;font:italic 500 clamp(380px,48cqw,700px)/1 var(--se);color:#1B2A33;pointer-events:none;user-select:none}
+.dk h2{font-size:clamp(42px,5.4cqw,80px);margin-bottom:22px}
+.tel{position:relative;display:inline-block;margin-top:36px;padding-bottom:12px;font:500 clamp(48px,6cqw,88px)/1 var(--se);letter-spacing:-.03em;font-variant-numeric:lining-nums;white-space:nowrap}
+.tel::before,.tel::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:5px;border-radius:5px}
+.tel::before{background:#33454D}
+.tel::after{background:var(--y);transform:scaleX(.18);transform-origin:left;transition:transform .7s var(--e)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px;font-size:15px;color:#CED8DA}
+.meta .st{font-size:15px;color:#CED8DA}
+.info{display:grid;gap:8px;margin-top:22px;font-size:15px;color:#CED8DA}
+.info li{display:flex;align-items:center;gap:10px}
+.info .ic{scale:.8;color:var(--y)}
+.fm{position:relative;border-radius:32px;background:#1C2B34;padding:clamp(24px,3cqw,40px)}
+.fm form{display:grid;gap:20px}
+.fm-t{font:500 30px/1.15 var(--se);letter-spacing:-.02em}
+.fl{display:grid;gap:7px}
+.fl label{font-size:14px;font-weight:500}
+.fl input,.fl select,.fl textarea{width:100%;min-height:50px;padding:0 16px;border:1.5px solid #51636C;border-radius:14px;background:#142027;color:var(--iv);font:400 17px var(--sa);transition:border-color .25s,box-shadow .25s}
+.fl textarea{padding:12px 16px;line-height:1.5;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 4px rgba(249,213,28,.18)}
+.fl [aria-invalid=true]{border-color:#FF9E8A}
+.er{font-size:14px;color:#FFB4A2}
+.sp{width:16px;height:16px;border:2px solid var(--ink);border-right-color:transparent;border-radius:50%}
+.nt{font-size:13px;color:#CED8DA}
+.ok{display:grid;gap:14px;justify-items:start}
+.ok-b{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--y);color:var(--ink)}
+.ok-b .ic{scale:1.25;stroke-width:2.4;stroke-dasharray:30;stroke-dashoffset:0}

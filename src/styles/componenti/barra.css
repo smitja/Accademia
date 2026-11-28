@@ -1,0 +1,7 @@
+/* barra */
+.bar{display:none;position:sticky;bottom:0;z-index:40;border-top:1px solid var(--ink);background:var(--iv);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:62px;font-weight:600}
+.bar .c{flex:1;flex-direction:column;gap:2px;background:var(--y);font-size:17px}
+.bar .c>span{display:flex;align-items:center;gap:10px;line-height:1.2}
+.bar .c small{font-size:12px;font-weight:500;line-height:1.2;color:#33454D}
+.bar .s{padding:0 24px;font-size:16px}

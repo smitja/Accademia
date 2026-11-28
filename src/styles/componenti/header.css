@@ -1,0 +1,17 @@
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(247,246,242,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
+.logo img{height:58px;width:auto}
+.nav{display:flex;gap:26px;font-size:15.5px;font-weight:500;white-space:nowrap}
+.nav a{position:relative;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:3px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e)}
+.hd-r{display:flex;align-items:center;gap:18px}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);white-space:nowrap}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#8B999E}
+.dot.on{background:#2FA864}
+.hd .b{min-height:48px;padding:0 22px;font-size:15px}
+.hd .b .ic,.bar .ic{scale:.82}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--y);transform:scaleX(0);transform-origin:left}
+.mb{display:none;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;font:600 15px var(--sa);letter-spacing:.03em;cursor:pointer}
+.mnav{display:flex;flex-direction:column;padding:6px clamp(20px,5.5cqw,80px) 26px;border-top:1px solid var(--ln);font:500 34px/1.45 var(--se);letter-spacing:-.02em}
+.mnav small{margin-top:14px;font:400 14px/1.6 var(--sa);letter-spacing:0;color:var(--mu)}

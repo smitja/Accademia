@@ -1,0 +1,31 @@
+---
+// Immagine di contenuto: AVIF e WebP con ripiego nel formato originale.
+// file è relativo a src/assets/ (per esempio "provvisorie/pianoforte.jpg").
+import { Picture } from 'astro:assets';
+import { trovaFoto } from '../lib/foto';
+
+interface Props {
+  file: string;
+  alt: string;
+  larghezze?: number[];
+  sizes?: string;
+  prioritaria?: boolean;
+  class?: string;
+  [attr: string]: any;
+}
+const { file, alt, larghezze = [320, 480, 720, 960], sizes = '100vw', prioritaria = false, class: classe, ...resto } = Astro.props;
+const src = trovaFoto(file);
+const widths = [...new Set([...larghezze.filter((w) => w < src.width), src.width])];
+---
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={widths}
+  sizes={sizes}
+  class={classe}
+  loading={prioritaria ? 'eager' : 'lazy'}
+  fetchpriority={prioritaria ? 'high' : undefined}
+  decoding={prioritaria ? 'sync' : 'async'}
+  {...resto}
+/>

@@ -1,0 +1,39 @@
+/* Estensioni del sistema per le pagine interne.
+   Qui vanno solo regole che la homepage approvata non aveva bisogno di avere.
+   Non ridefinire le classi del sorgente: se serve una variante, crea una classe nuova. */
+
+/* <picture> non deve creare un box: il layout resta quello degli <img> del sorgente. */
+.mm picture{display:contents}
+
+/* Salta al contenuto: visibile solo con il focus da tastiera. */
+.salta{position:absolute;left:12px;top:-80px;z-index:60;padding:14px 20px;border-radius:99px;background:var(--ink);color:var(--iv);font:600 15px/1 var(--sa)}
+.salta:focus{top:12px}
+
+/* Solo per lettori di schermo. */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Link dentro il testo. */
+.und{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+@media (hover:hover){.und:hover{text-decoration-color:var(--y)}}
+
+/* Voce di menu della pagina in cui ci si trova. */
+.nav a[aria-current=page]::after{transform:scaleX(1)}
+.mnav a[aria-current=page]{font-style:italic}
+
+/* Chiusura scura compatta: telefono a sinistra del testo, senza modulo. */
+.fc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;align-items:end}
+.fc h2{font-size:clamp(38px,4.6cqw,66px)}
+.fc .lead{max-width:28em}
+.fc-a{justify-self:end}
+.fc .tel{margin-top:0;font-size:clamp(44px,5.2cqw,76px)}
+.fc-s{color:var(--iv);padding:0 18px;gap:10px}
+.fc-s .ic{scale:.8}
+
+/* Segnaposto da confermare con la scuola. */
+.da-conf{display:inline-block;padding:9px 14px;border:1.5px dashed var(--mu);border-radius:12px;font-size:13.5px;line-height:1.4;color:#33454D}
+.dk .da-conf{border-color:#7C8C93;color:#CED8DA}
+
+@container page (max-width:900px){
+.fc{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+.fc-a{justify-self:auto}
+}

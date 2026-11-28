@@ -1,0 +1,15 @@
+---
+// Card di una disciplina con foto: porta alla scheda /corsi/[disciplina].
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+import Foto from './Foto.astro';
+
+interface Props {
+  corso: { nome: string; href: string; sottotitolo: string; icona: string; foto?: { file: string; alt: string } };
+  sizes?: string;
+  class?: string;
+}
+const { corso, sizes = '(min-width: 900px) 200px, 45vw', class: classe = 'rv' } = Astro.props;
+if (!corso.foto) throw new Error(`CardCorso: "${corso.nome}" non ha una foto. Usa la riga senza foto.`);
+---
+<a class:list={['cd', classe]} href={corso.href}><span class="cd-i"><Foto file={corso.foto.file} alt={corso.foto.alt} larghezze={[240, 400, 640]} sizes={sizes} /></span><span class="cd-b"><span class="bd"><Icon nome={corso.icona} /></span><span class="cd-n">{corso.nome}<Freccia /></span><span class="cd-s">{corso.sottotitolo}</span></span></a>

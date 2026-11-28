@@ -1,0 +1,8 @@
+# La scuola: numeri, storia, sede, docenti, archivio fotografico.
+# I numeri compaiono in homepage e in /la-scuola.
+numeri:
+  - { valore: 1992, parte_da: 1960, prima: "Dal ", icona: calendar, testo: "Punto di riferimento per la formazione musicale a Latina" }
+  - { valore: 5000, dopo: "+", migliaia: true, icona: users, testo: "allievi formati" }
+  - { valore: 20, icona: graduation-cap, testo: "docenti professionisti" }
+  - { valore: 46, icona: trophy, testo: "vincitori di concorsi nazionali e internazionali" }
+fonte: https://www.latinamusicaemusica.it/

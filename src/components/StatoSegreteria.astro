@@ -1,0 +1,11 @@
+---
+// Pallino + stato della segreteria. Senza JS mostra l'orario statico.
+import { contatti } from '../lib/dati';
+
+interface Props { forma?: 'breve' | 'lungo' }
+const { forma = 'lungo' } = Astro.props;
+const c = await contatti();
+---
+{forma === 'lungo'
+  ? <span class="st"><span class="dot" data-dot></span><span data-st="lungo">Segreteria: {c.etichette.lungo}</span></span>
+  : <span class="st"><span class="dot" data-dot></span><span>Segreteria <span data-st="breve">{c.etichette.breve}</span></span></span>}

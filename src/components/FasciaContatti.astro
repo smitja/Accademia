@@ -1,0 +1,59 @@
+---
+// Chiusura scura di ogni pagina: telefono in grande, stato della segreteria e,
+// nella variante "modulo", il modulo contatti. Variante "compatta": solo telefono e link per scrivere.
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+import StatoSegreteria from './StatoSegreteria.astro';
+import ModuloContatti from './ModuloContatti.astro';
+import { contatti, linkContatto } from '../lib/dati';
+
+interface Props {
+  variante?: 'modulo' | 'compatta';
+  occhiello?: string;
+  interesse?: string;
+  testo?: string;
+}
+const {
+  variante = 'modulo',
+  occhiello = 'Orientamento e iscrizioni',
+  interesse,
+  testo = 'La segreteria ti aiuta a scegliere il corso e ti spiega come iscriverti.',
+} = Astro.props;
+const c = await contatti();
+---
+{variante === 'modulo' ? (
+<section class="w g sec" style="position: relative">
+<div style="grid-column: span 6">
+<p class="ey">{occhiello}</p>
+<h2 class="se rv"><slot>La tua prossima nota <span class="mk">inizia qui.</span></slot></h2>
+<p class="lead mu">{testo}</p>
+<a class="tel" href={c.tel} aria-label={`Chiama la segreteria: ${c.telefono.visibile}`}>{c.telefono.visibile}</a>
+<div class="meta">
+<StatoSegreteria />
+<button class="b b-g" type="button" data-copy={c.telefono.visibile}><Icon nome="copy" /><span aria-live="polite" data-copy-l>Copia il numero</span></button>
+</div>
+<ul class="info">
+<li><Icon nome="clock" />{c.etichette.esteso}</li>
+<li><Icon nome="map-pin" />{c.indirizzo}</li>
+</ul>
+</div>
+<div style="grid-column: 8 / span 5">
+<ModuloContatti interesse={interesse} />
+</div>
+</section>
+) : (
+<section class="w sec fc">
+<div class="fc-t">
+<p class="ey">{occhiello}</p>
+<h2 class="se rv"><slot>La tua prossima nota <span class="mk">inizia qui.</span></slot></h2>
+<p class="lead mu">{testo}</p>
+</div>
+<div class="fc-a">
+<a class="tel" href={c.tel} aria-label={`Chiama la segreteria: ${c.telefono.visibile}`}>{c.telefono.visibile}</a>
+<div class="meta">
+<StatoSegreteria />
+<a class="b b-g fc-s" href={linkContatto(interesse)}>Scrivi alla segreteria<Freccia /></a>
+</div>
+</div>
+</section>
+)}

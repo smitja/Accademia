@@ -1,0 +1,41 @@
+---
+// Modulo "Ti richiamiamo noi". interesse preseleziona l'argomento già in fase di build,
+// quindi funziona anche senza JS. L'invio dipende da PUBLIC_FORM_ENDPOINT (vedi src/lib/sito.ts).
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+import { contatti, interessi } from '../lib/dati';
+import { MODO_MODULO, FORM_ENDPOINT } from '../lib/sito';
+
+interface Props { interesse?: string; titolo?: string; id?: string }
+const { interesse, titolo = 'Preferisci scrivere? Ti richiamiamo noi.', id } = Astro.props;
+const c = await contatti();
+const voci = await interessi();
+const scelta = voci.find((v) => v.toLowerCase() === (interesse ?? '').toLowerCase());
+---
+<div class="fm" id={id}>
+{MODO_MODULO === 'inattivo' ? (
+  <div class="ok">
+    <p class="fm-t">Preferisci scrivere?</p>
+    <p class="mu">Il modulo non è ancora attivo. Chiama lo <a class="und" href={c.tel}>{c.telefono.visibile}</a> o scrivi a <a class="und" href={`mailto:${c.email}`}>{c.email}</a>.</p>
+  </div>
+) : (
+<form novalidate data-form data-modo={MODO_MODULO} action={FORM_ENDPOINT || undefined} method="post">
+<p class="fm-t">{titolo}</p>
+<div class="fl"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome"><span class="er hid" id="e-nome" role="alert" data-er="nome">Scrivi il tuo nome, così sappiamo chi richiamare.</span></div>
+<div class="fl"><label for="f-tel">Telefono</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-tel"><span class="er hid" id="e-tel" role="alert" data-er="tel">Serve un numero valido per richiamarti.</span></div>
+<div class="fl"><label for="f-int">Mi interessa</label><select id="f-int" name="int">{voci.map((v) => <option selected={v === scelta}>{v}</option>)}</select></div>
+<div class="fl"><label for="f-msg">Messaggio <span style="font-weight: 400; color: #CED8DA">(facoltativo)</span></label><textarea id="f-msg" name="msg" rows="2"></textarea></div>
+<input class="hid" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="b b-l" type="submit" style="justify-self: start" data-send><span data-send-l>Invia la richiesta</span><span class="sp hid" aria-hidden="true" data-sp></span><Freccia /></button>
+<p class="er hid" role="alert" data-ko>Invio non riuscito. Chiama lo {c.telefono.visibile} oppure riprova tra poco.</p>
+<p class="nt">[INFORMATIVA PRIVACY DEL MODULO: da collegare]</p>
+</form>
+<div class="ok hid" role="status" data-ok>
+<span class="ok-b"><Icon nome="check" /></span>
+<p class="fm-t" style="font-size: 36px">{MODO_MODULO === 'invio' ? 'Richiesta inviata' : 'Richiesta pronta'}, <span data-ok-n>grazie</span>.</p>
+<p class="mu" data-ok-t>La segreteria ti richiama negli orari di apertura.</p>
+{MODO_MODULO === 'anteprima' && <p class="nt">Anteprima di design: qui il modulo non invia nulla. Sul sito pubblicato la richiesta arriva alla segreteria.</p>}
+<button class="b b-g" type="button" data-again style="padding-left: 18px">Scrivi un'altra richiesta</button>
+</div>
+)}
+</div>

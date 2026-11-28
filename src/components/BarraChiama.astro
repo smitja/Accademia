@@ -1,0 +1,13 @@
+---
+// Barra fissa in basso su mobile: "Chiama" resta sempre raggiungibile.
+import Icon from './Icon.astro';
+import { contatti } from '../lib/dati';
+
+interface Props { scrivi?: string }
+const { scrivi = '/contatti#formcontatti' } = Astro.props;
+const c = await contatti();
+---
+<div class="bar">
+<a class="c" href={c.tel}><span><Icon nome="phone" class="ph" />Chiama {c.telefono.visibile}</span><small>Segreteria <span data-st="breve">{c.etichette.breve}</span></small></a>
+<a class="s" href={scrivi}>Scrivi</a>
+</div>

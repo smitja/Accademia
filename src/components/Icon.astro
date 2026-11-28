@@ -1,0 +1,26 @@
+---
+// Icona Lucide inline. Le icone della homepage approvata sono in src/lib/icone.ts,
+// tutte le altre vengono lette da lucide-static. Niente icone disegnate a mano.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { ICONE_HOMEPAGE } from '../lib/icone';
+
+interface Props { nome: string; class?: string }
+const { nome, class: classe } = Astro.props;
+
+let dentro = ICONE_HOMEPAGE[nome];
+if (!dentro) {
+  const require = createRequire(import.meta.url);
+  let file: string;
+  try {
+    file = require.resolve(`lucide-static/icons/${nome}.svg`);
+  } catch {
+    throw new Error(`Icona Lucide inesistente: "${nome}"`);
+  }
+  dentro = readFileSync(file, 'utf8')
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .replace(/\s*\n\s*/g, '');
+}
+---
+<svg class:list={['ic', classe]} width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" set:html={dentro} />

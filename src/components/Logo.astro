@@ -1,0 +1,13 @@
+---
+// Marchio. Oggi è un PNG a bassa risoluzione: appena arriva il vettoriale basta salvarlo
+// come src/assets/brand/logo.svg e viene usato al suo posto, senza toccare altro.
+import logoPng from '../assets/brand/logo.png';
+
+interface Props { alt?: string }
+const { alt = 'Accademia Moderna Musica & Musica' } = Astro.props;
+const svg = import.meta.glob<string>('../assets/brand/logo.svg', { eager: true, query: '?url', import: 'default' });
+const vettoriale = Object.values(svg)[0];
+---
+{vettoriale
+  ? <img src={vettoriale} width={logoPng.width} height={logoPng.height} alt={alt} />
+  : <img src={logoPng.src} width={logoPng.width} height={logoPng.height} alt={alt} />}

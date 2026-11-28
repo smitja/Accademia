@@ -1,0 +1,13 @@
+---
+// I numeri della scuola (src/data/scuola.yaml). Il valore finale è nel markup: il conteggio è solo un'animazione.
+import Icon from './Icon.astro';
+import { scuola } from '../lib/dati';
+
+const { numeri } = await scuola();
+const fmt = (v: number, migliaia: boolean) => (migliaia ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(v));
+---
+<div class="ng">
+{numeri.map((n) => (
+<div class="n rv"><div class="bd"><Icon nome={n.icona} /></div><strong>{n.prima}<span data-n={n.valore} data-from={n.parte_da} data-sep={n.migliaia ? '1' : undefined}>{fmt(n.valore, n.migliaia)}</span>{n.dopo}</strong><span>{n.testo}</span></div>
+))}
+</div>

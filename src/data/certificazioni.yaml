@@ -1,0 +1,15 @@
+# Certificazioni: enti, livelli, esami e diplomi.
+# "scala" alimenta la scala degli esami in homepage, nelle schede dei corsi e in /certificazioni.
+scala:
+  sigla: LCM
+  ente: "University of West London"
+  invito:
+    titolo: "Dal primo all'ottavo livello"
+    testo: "Tocca un livello per leggerlo"
+  gradi: 8
+  lettura_grado: "Esame graduato LCM, sostenuto in sede"
+  diplomi:
+    etichetta: Diplomi
+    asse: "Performance, Teaching"
+    lettura: "Performance e Teaching, University of West London"
+fonte: https://www.latinamusicaemusica.it/certificazioni

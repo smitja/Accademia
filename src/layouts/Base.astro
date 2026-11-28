@@ -1,0 +1,90 @@
+---
+// Layout di ogni pagina: metadati, dati strutturati, header, contenuto, chiusura scura con footer,
+// barra "Chiama" su mobile. Tutto vive dentro .mm, che è il contenitore delle container query.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BarraChiama from '../components/BarraChiama.astro';
+import FasciaContatti from '../components/FasciaContatti.astro';
+import { contatti } from '../lib/dati';
+import { AMBIENTE } from '../lib/sito';
+import { scuolaJsonLd } from '../lib/strutturati';
+
+interface Props {
+  titolo: string;
+  descrizione: string;
+  // modulo: chiusura con modulo contatti. compatta: telefono e link. nessuna: solo footer.
+  chiusura?: 'modulo' | 'compatta' | 'nessuna';
+  interesse?: string;
+  occhielloChiusura?: string;
+  testoChiusura?: string;
+  // Dove porta "Scrivi" nella barra mobile. Se manca, si ricava dalla chiusura.
+  scrivi?: string;
+  pagina?: string;
+  immagine?: string;
+  jsonld?: object[];
+  noindex?: boolean;
+}
+const {
+  titolo, descrizione, chiusura = 'compatta', interesse, occhielloChiusura, testoChiusura,
+  scrivi, pagina, immagine, jsonld = [], noindex = false,
+} = Astro.props;
+
+const c = await contatti();
+const canonico = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href;
+const og = new URL(immagine ?? '/og.jpg', Astro.site).href;
+const nascosta = noindex || AMBIENTE === 'anteprima';
+const dati = [await scuolaJsonLd(Astro.site!), ...jsonld];
+const linkScrivi = scrivi ?? (chiusura === 'modulo' ? '#contatti' : undefined);
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo}</title>
+<meta name="description" content={descrizione}>
+<link rel="canonical" href={canonico}>
+{nascosta && <meta name="robots" content="noindex, nofollow">}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content={c.nome}>
+<meta property="og:title" content={titolo}>
+<meta property="og:description" content={descrizione}>
+<meta property="og:url" content={canonico}>
+<meta property="og:image" content={og}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="sitemap" href="/sitemap-index.xml">
+{dati.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body>
+<div class:list={['mm', pagina && `pg-${pagina}`]} data-mm data-orari={JSON.stringify(c.orari)}>
+<a class="salta" href="#top">Vai al contenuto</a>
+<Header />
+
+<main id="top">
+<slot />
+</main>
+
+<div class="dk" id="contatti" style="scroll-margin-top: 80px">
+<span class="amp" aria-hidden="true">&amp;</span>
+{chiusura !== 'nessuna' && (
+<FasciaContatti variante={chiusura} interesse={interesse} occhiello={occhielloChiusura} testo={testoChiusura}>
+  <slot name="titolo-chiusura">La tua prossima nota <span class="mk">inizia qui.</span></slot>
+</FasciaContatti>
+)}
+<Footer />
+</div>
+
+<BarraChiama scrivi={linkScrivi} />
+
+</div>
+<script>
+  import '../scripts/main.js';
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+---
+// Selettore dei percorsi (bambini, ragazzi, adulti, professionisti) con foto nel cerchio.
+// Senza JS resta visibile il primo percorso; la pagina /percorsi li mostra tutti.
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+import Foto from './Foto.astro';
+import PulsanteChiama from './PulsanteChiama.astro';
+import { percorsi } from '../lib/dati';
+
+const lista = await percorsi();
+---
+<div style="grid-column: span 7">
+<slot />
+<div class="tabs" role="group" aria-label="Per chi è il corso">
+<i aria-hidden="true"></i>
+{lista.map((p, i) => <button class="tab" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={i}>{p.etichetta}</button>)}
+</div>
+{lista.map((p, i) => (
+<div class:list={['pn', i === 0 ? 'in' : 'hid']} data-pn={i}>
+<h3>{p.titolo}</h3>
+<p>{p.testo}</p>
+<ul class="ck">{p.punti.map((x) => x.da_confermare
+  ? <li class="todo"><span class="kb"></span>{x.testo}</li>
+  : <li><span class="kb"><Icon nome="check" /></span>{x.testo}</li>)}</ul>
+<div class="cta"><PulsanteChiama /><a class="tl" href="#contatti" data-int={p.interesse}>Scrivi alla segreteria<Freccia /></a></div>
+</div>
+))}
+</div>
+<div class="rv" style="grid-column: 8 / span 5">
+<div class="pp">
+<div class="pp-c">
+{lista.map((p, i) => <Foto file={p.foto.file} alt={p.foto.alt} larghezze={[400, 640, 920]} sizes="(min-width: 900px) 460px, 86vw" class={i === 0 ? 'on' : undefined} data-pp={i} />)}
+</div>
+<span class="ring" aria-hidden="true"></span>
+</div>
+</div>

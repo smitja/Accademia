@@ -1,0 +1,8 @@
+nome: Batteria
+ordine: 4
+famiglia: percussioni
+sottotitolo: "Ritmo e performance"
+icona: drum
+in_evidenza: true
+foto: { file: provvisorie/batteria.jpg, alt: "Una bacchetta colpisce il piatto di una batteria", provvisoria: true }
+fonte: https://www.latinamusicaemusica.it/strumenti-musicali

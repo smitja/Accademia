@@ -1,0 +1,12 @@
+/* Token del sistema. Estratti dalla regola .mm della homepage approvata. */
+:root{
+  --ink:#142027;
+  --iv:#F7F6F2;
+  --sky:#D4EAF1;
+  --y:#F9D51C;
+  --mu:#4E6068;
+  --ln:#CBD1D1;
+  --se:'Newsreader',Georgia,serif;
+  --sa:'DM Sans',system-ui,sans-serif;
+  --e:cubic-bezier(.16,1,.3,1);
+}

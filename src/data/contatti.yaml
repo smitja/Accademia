@@ -1,0 +1,23 @@
+# Recapiti e orari della segreteria. Usati da header, barra "Chiama", footer, pagina contatti
+# e dal calcolo "segreteria aperta / chiusa". Basta cambiare qui.
+nome: "Accademia Moderna Musica & Musica"
+telefono:
+  visibile: "0773 487181"
+  link: "+390773487181"
+email: info@musicaemusica.net
+partita_iva: "03100610595"
+sede:
+  via: "Via Pio VI, 20"
+  cap: "04100"
+  citta: Latina
+  provincia: LT
+  regione: Lazio
+  lat: 41.46591
+  lng: 12.90334
+seconda_sede: "[INDIRIZZO DELLA SECONDA SEDE]"
+# Giorni: 1 lunedì, 2 martedì ... 6 sabato, 7 domenica. I giorni non elencati sono di chiusura.
+orari:
+  - { da: 1, a: 5, apre: "10:00", chiude: "19:00" }
+  - { da: 6, a: 6, apre: "9:00", chiude: "12:00" }
+social:
+  youtube: "https://www.youtube.com/@AccMusicaeMusica"

@@ -1,0 +1,33 @@
+---
+// Hero della homepage: titolo su tre righe, foto nel grande cerchio, anello giallo.
+import Foto from './Foto.astro';
+
+interface Props {
+  occhiello: string;
+  righe: string[];
+  // La parola sottolineata a pennarello: deve comparire nell'ultima riga.
+  marcata: string;
+  lead: string;
+  foto: { file: string; alt: string };
+}
+const { occhiello, righe, marcata, lead, foto } = Astro.props;
+---
+<section class="hero">
+<div class="hero-ph"><Foto file={foto.file} alt={foto.alt} larghezze={[480, 720, 960, 1200]} sizes="(min-width: 900px) 56vw, 108vw" prioritaria data-par /></div>
+<span class="ring" aria-hidden="true"></span>
+<div class="w hero-in">
+<div class="hero-tx">
+<p class="ey ld">{occhiello}</p>
+<h1 class="se">{righe.map((r) => {
+  const i = r.indexOf(marcata);
+  return i < 0
+    ? <span class="hl"><span>{r}</span></span>
+    : <span class="hl"><span>{r.slice(0, i)}<span class="mk">{marcata}</span>{r.slice(i + marcata.length)}</span></span>;
+})}</h1>
+<p class="lead ld d1">{lead}</p>
+<div class="cta ld d2">
+<slot />
+</div>
+</div>
+</div>
+</section>

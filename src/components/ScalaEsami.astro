@@ -1,0 +1,20 @@
+---
+// Scala degli esami: otto livelli che salgono e il gruppo dei diplomi.
+// Variante compatta (homepage, schede). Ogni barra porta la propria lettura nei data-attribute,
+// quindi è leggibile anche da tastiera; senza JS resta il titolo generale.
+import { certificazioni } from '../lib/dati';
+
+const { scala } = await certificazioni();
+const gradi = Array.from({ length: scala.gradi }, (_, i) => i + 1);
+// Altezze dal 25% all'88%, come nella homepage approvata.
+const altezza = (n: number) => 25 + ((88 - 25) / (scala.gradi - 1)) * (n - 1);
+---
+<div class="sc" data-scala>
+<div class="lk"><b>{scala.sigla}</b><i aria-hidden="true"></i><span set:html={scala.ente.replace(' of ', ' of<br>')} /></div>
+<div class="rd" aria-live="polite"><b data-rd="a">{scala.invito.titolo}</b><span data-rd="b">{scala.invito.testo}</span></div>
+<div class="bars">
+{gradi.map((n) => <button class="bar-g gr" type="button" style={`height: ${altezza(n)}%`} data-g={n} data-a={`Livello ${n} di ${scala.gradi}`} data-b={scala.lettura_grado} aria-label={`Livello ${n} di ${scala.gradi}`}></button>)}
+<button class="bar-d gr" type="button" data-g={scala.gradi + 1} data-a={scala.diplomi.etichetta} data-b={scala.diplomi.lettura}>{scala.diplomi.etichetta}</button>
+</div>
+<div class="ax" aria-hidden="true">{gradi.map((n) => <span>{n}</span>)}<span>{scala.diplomi.asse}</span></div>
+</div>

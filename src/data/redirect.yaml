@@ -1,0 +1,11 @@
+# Redirect 301 dai vecchi indirizzi. Da qui nascono vercel.json, _redirects e .htaccess
+# (npm run redirect). /certificazioni, /eventi e /contatti mantengono lo stesso indirizzo:
+# le loro vecchie ancore (#formcontatti, ancore numeriche di /eventi) sono conservate nelle pagine.
+- { id: /accademia-musica, a: /la-scuola }
+- { id: /gallery, a: "/la-scuola#archivio" }
+- { id: /corsi-musicali, a: "/corsi#come-funziona" }
+- { id: /strumenti-musicali, a: /corsi }
+- { id: /corsi-di-canto, a: /corsi/canto }
+- { id: /corsi-di-canto-riconosciuti-lmc, a: "/certificazioni#canto" }
+- { id: /riconoscimento-lcm-e-rgt, a: "/certificazioni#esami" }
+- { id: /corsi-adulti-e-bambini, a: /percorsi }

@@ -1,0 +1,122 @@
+---
+// Homepage. Ricostruita dalla homepage approvata (reference/): deve restare visivamente identica.
+// Verifica: npm run confronta
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Numeri from '../components/Numeri.astro';
+import SelettorePercorsi from '../components/SelettorePercorsi.astro';
+import CardCorso from '../components/CardCorso.astro';
+import ScalaEsami from '../components/ScalaEsami.astro';
+import RigaEvento from '../components/RigaEvento.astro';
+import Icon from '../components/Icon.astro';
+import Freccia from '../components/Freccia.astro';
+import Foto from '../components/Foto.astro';
+import { corsi, eventi } from '../lib/dati';
+import { eventoJsonLd } from '../lib/strutturati';
+
+const inEvidenza = (await corsi()).filter((c) => c.in_evidenza && c.foto).slice(0, 4);
+const { prossimi } = await eventi();
+const inArrivo = prossimi.slice(0, 2).map((e) => e.data);
+---
+<Base
+  titolo="Accademia Moderna Musica &amp; Musica, Latina | Corsi di musica e canto dal 1992"
+  descrizione="Corsi di strumento e canto a Latina dal 1992. Lezioni individuali, percorsi per ogni età e certificazioni London College of Music con esami in sede."
+  chiusura="modulo"
+  pagina="home"
+  jsonld={inArrivo.map((e) => eventoJsonLd(Astro.site!, e))}
+>
+<Hero
+  occhiello="Accademia musicale a Latina · dal 1992"
+  righe={['La musica è', 'il tuo prossimo', 'capitolo.']}
+  marcata="capitolo."
+  lead="Strumento e canto per ogni età. Unica scuola in provincia con gli esami London College of Music in sede."
+  foto={{ file: 'provvisorie/hero-lezione-pianoforte.jpg', alt: "Una lezione di pianoforte: l'insegnante indica lo spartito all'allieva" }}
+>
+<a class="b b-k" href="#percorsi">Trova il tuo percorso<Freccia /></a>
+<a class="b b-o" href="#corsi">Esplora i corsi</a>
+</Hero>
+
+<Marquee voci={['Pianoforte', 'Chitarra', 'Canto', 'Batteria', 'Violino', 'Basso', 'Propedeutica', 'Certificazioni']} />
+
+<section class="sec nums" aria-label="L'Accademia in numeri">
+<span class="ring a px" aria-hidden="true"></span><span class="ring b px" aria-hidden="true"></span>
+<div class="w"><Numeri /></div>
+</section>
+
+<section class="sec perc" id="percorsi" style="padding-top: 0">
+<span class="blob px" aria-hidden="true"></span>
+<div class="w g" style="position: relative; align-items: center">
+<SelettorePercorsi>
+<h2 class="se h2 rv">La musica, a <span class="mk">ogni età.</span></h2>
+<p class="lead rv" style="margin-top: 18px">Dicci per chi è il corso: ti mostriamo da dove si parte.</p>
+</SelettorePercorsi>
+</div>
+</section>
+
+<section class="sec" id="corsi" style="padding-top: 0">
+<div class="w cg">
+<div>
+<p class="ey">I nostri corsi</p>
+<h2 class="se h2 rv" style="font-size: clamp(38px, 4.1cqw, 58px)">Scegli il tuo <span class="mk">suono.</span></h2>
+<p class="lead rv" style="margin: 18px 0 30px">Lezioni individuali, dalle prime note alla specializzazione. Anche violino, basso e altri strumenti.</p>
+<a class="b b-k" href="/corsi">Tutti i corsi<Freccia /></a>
+</div>
+<div class="cards">
+{inEvidenza.map((c) => <CardCorso corso={c} />)}
+</div>
+</div>
+</section>
+
+<section class="sec cert" id="certificazioni" style="padding-top: 0">
+<span class="ring px" aria-hidden="true"></span>
+<div class="w g" style="position: relative; align-items: center">
+<div style="grid-column: span 6">
+<p class="ey">Certificazioni internazionali</p>
+<h2 class="se h2 rv">Certifica il tuo <span class="mk">talento.</span></h2>
+<p class="lead rv" style="margin-top: 18px">Unica scuola della provincia accreditata per le certificazioni della University of West London. Gli esami si sostengono qui, a Latina.</p>
+<div class="ft">
+<div class="rv"><span class="bd"><Icon nome="chart-no-axes-column-increasing" /></span><b>Percorsi graduati</b><span>Da principiante a livello avanzato.</span></div>
+<div class="rv"><span class="bd"><Icon nome="award" /></span><b>Diplomi riconosciuti</b><span>Performance e Teaching.</span></div>
+<div class="rv"><span class="bd"><Icon nome="globe" /></span><b>Valore europeo</b><span>Titoli nel quadro europeo delle qualifiche.</span></div>
+</div>
+<a class="b b-k" href="/certificazioni">Scopri le certificazioni<Freccia /></a>
+</div>
+<div class="rv" style="grid-column: 8 / span 5">
+<ScalaEsami />
+</div>
+</div>
+</section>
+
+<section class="sec" id="eventi" style="padding-top: 0">
+<div class="w">
+<h2 class="se h2 rv" style="margin-bottom: 36px">La musica si vive <span class="mk">insieme.</span></h2>
+<div class="g">
+<figure class="rv" style="grid-column: span 7"><div class="evp"><Foto file="archivio/orchestra-allievi.jpg" alt="Orchestra degli allievi sul palco, con gli archi in prima fila" larghezze={[480, 720]} sizes="(min-width: 900px) 700px, 92vw" /></div><figcaption class="cap">Orchestra degli allievi sul palco. Archivio dell'Accademia.</figcaption></figure>
+<div style="grid-column: 8 / span 5">
+<h3 class="sub">Prossimi appuntamenti</h3>
+{inArrivo.map((e) => <RigaEvento evento={e} />)}
+{inArrivo.length === 0 && <p class="mu">Nessun appuntamento in programma in questo momento.</p>}
+<a class="tl" href="/eventi" style="margin-top: 18px">Tutti gli eventi<Freccia /></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="scuola" style="padding-top: 0">
+<div class="w two">
+<div class="bx s rv">
+<span class="amp" aria-hidden="true">&amp;</span>
+<h2 class="se" style="position: relative">Impara da chi vive la musica.</h2>
+<p style="position: relative">Venti docenti, musicisti e insegnanti, in undici aule attrezzate. Con allievi ospiti di trasmissioni Rai e Mediaset.</p>
+<p class="ph-n" style="position: relative">[PROFILI E RITRATTI DEI DOCENTI: da ricevere dalla scuola]</p>
+</div>
+<div class="bx w2 rv">
+<p class="sub">Storie degli allievi</p>
+<h2 class="se">Elisa <span class="mk">Sellan.</span></h2>
+<p>Nel 2016, allieva dell'Accademia, ha collaborato stabilmente con il coro di Edoardo Vianello.</p>
+<a class="tl" href="/eventi#1855566642" style="margin-top: 14px">Leggi nell'archivio<Freccia /></a>
+</div>
+</div>
+</section>
+</Base>

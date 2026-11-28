@@ -1,0 +1,47 @@
+# I quattro ingressi: bambini, ragazzi, adulti, professionisti.
+# Compaiono nel selettore della homepage e nella pagina /percorsi.
+- id: bambini
+  ordine: 1
+  etichetta: Bambini
+  titolo: "Le prime note, giocando."
+  testo: "La propedeutica musicale avvicina i più piccoli alla musica con gioco, ascolto e ritmo, prima di scegliere uno strumento."
+  punti:
+    - testo: "Propedeutica musicale per bambini"
+    - testo: "Passaggio guidato allo strumento o al canto"
+    - testo: "[ETÀ MINIMA E ORARI: da confermare con la scuola]"
+      da_confermare: true
+  interesse: "Percorso bambini"
+  foto: { file: provvisorie/percorso-bambini.jpg, alt: "Un bambino prova una piccola chitarra classica insieme all'insegnante", provvisoria: true }
+- id: ragazzi
+  ordine: 2
+  etichetta: Ragazzi
+  titolo: "Tecnica, repertorio, palco."
+  testo: "Lezioni individuali di strumento o canto e, per chi vuole, gli esami graduati del London College of Music sostenuti in sede."
+  punti:
+    - testo: "Lezioni individuali"
+    - testo: "Esami graduati LCM in sede"
+    - testo: "Saggi e concerti durante l'anno"
+  interesse: "Percorso ragazzi"
+  foto: { file: provvisorie/batteria.jpg, alt: "Una bacchetta colpisce il piatto di una batteria", provvisoria: true }
+- id: adulti
+  ordine: 3
+  etichetta: Adulti
+  titolo: "Si comincia quando vuoi."
+  testo: "Da zero o dopo anni di pausa: lezioni individuali e iscrizioni aperte tutto l'anno."
+  punti:
+    - testo: "Per chi inizia e per chi riprende"
+    - testo: "Lezioni individuali"
+    - testo: "Iscrizioni sempre aperte"
+  interesse: "Percorso adulti"
+  foto: { file: provvisorie/pianoforte.jpg, alt: "Mani sulla tastiera di un pianoforte", provvisoria: true }
+- id: professionisti
+  ordine: 4
+  etichetta: Professionisti
+  titolo: "Dalla passione al diploma."
+  testo: "Preparazione ai diplomi Performance e Teaching della University of West London, riconosciuti nel quadro europeo delle qualifiche."
+  punti:
+    - testo: "Diplomi Performance e Teaching"
+    - testo: "Esami in sede a Latina"
+    - testo: "Sbocchi: musicista, insegnante, compositore"
+  interesse: "Percorsi professionali"
+  foto: { file: provvisorie/canto.jpg, alt: "Una cantante al microfono", provvisoria: true }

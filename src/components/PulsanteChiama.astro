@@ -1,0 +1,10 @@
+---
+// "Chiama 0773 487181": l'unico pulsante giallo del sito. Non usare .b-y altrove.
+import Icon from './Icon.astro';
+import { contatti } from '../lib/dati';
+
+interface Props { magnetico?: boolean }
+const { magnetico = false } = Astro.props;
+const c = await contatti();
+---
+<a class="b b-y" href={c.tel} data-mag={magnetico ? '' : undefined}><Icon nome="phone" class="ph" />Chiama {c.telefono.visibile}</a>

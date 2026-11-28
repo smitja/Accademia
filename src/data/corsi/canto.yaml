@@ -1,0 +1,8 @@
+nome: Canto
+ordine: 3
+famiglia: voce
+sottotitolo: "Voce e interpretazione"
+icona: mic-vocal
+in_evidenza: true
+foto: { file: provvisorie/canto.jpg, alt: "Una cantante al microfono", provvisoria: true }
+fonte: https://www.latinamusicaemusica.it/corsi-di-canto

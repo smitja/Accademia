@@ -1,0 +1,12 @@
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--sky)}
+.hero-in{position:relative;z-index:3;display:flex;align-items:center;min-height:clamp(560px,45cqw,660px);padding-block:clamp(44px,5cqw,72px)}
+.hero-tx{max-width:660px}
+.hero h1{font-size:clamp(44px,6.1cqw,88px);margin-bottom:.34em}
+.hl{display:block;overflow:hidden;padding-bottom:.17em;margin-bottom:-.17em;white-space:nowrap}
+.hl>span{display:block}
+.hero .lead{margin-bottom:34px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}
+.hero-ph{position:absolute;z-index:1;top:50%;right:max(-9cqw,-130px);width:min(52cqw,760px);aspect-ratio:1;translate:0 -47%;border-radius:50%;overflow:hidden;background:#BBD8E2}
+.hero-ph img{width:108%;max-width:none;height:108%;margin:-4%;object-fit:cover;object-position:32% 50%;transition:translate .7s var(--e)}
+.hero .ring{z-index:2;top:50%;right:max(-12cqw,-175px);width:min(57cqw,830px);translate:0 -53%}

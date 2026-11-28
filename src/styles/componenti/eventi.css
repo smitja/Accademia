@@ -1,0 +1,11 @@
+/* eventi */
+.evp{border-radius:26px;overflow:hidden;aspect-ratio:16/10}
+.evp img{width:100%;height:100%;object-fit:cover;object-position:center 24%;filter:saturate(.88)}
+.cap{margin-top:12px;font-size:13px;color:var(--mu)}
+.sub{margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.ev{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--ln);transition:padding .4s var(--e)}
+.ev:last-of-type{border-bottom:1px solid var(--ln)}
+.ev time{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--sky);text-align:center;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;transition:background .3s,rotate .5s var(--e)}
+.ev time b{display:block;font:500 30px/1 var(--se);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.ev strong{display:block;font:500 25px/1.15 var(--se);letter-spacing:-.02em}
+.ev small{display:block;margin-top:4px;font-size:14px;color:var(--mu)}

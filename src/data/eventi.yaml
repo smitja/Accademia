@@ -1,0 +1,19 @@
+# Eventi: prossimi appuntamenti e archivio. Il sito decide da solo dove mostrarli in base alla data.
+# Per aggiungere un evento copia un blocco, cambia id (unico, senza spazi), titolo e data.
+# data: "2026-12-12" se il giorno è noto, "2022-07" se è noto solo il mese, "2015" se solo l'anno.
+- id: concerto-allievi-2026-12-12
+  titolo: "Concerto degli allievi"
+  data: "2026-12-12"
+  ora: "17:30"
+  luogo: "Piazza del Popolo"
+  citta: Latina
+  link: "https://www.comune.latina.it/home/vivere/Natale-2026.html"
+  fonte: "homepage approvata (non presente sul sito attuale)"
+- id: dario-rogato-5tet-2027-01-03
+  titolo: "Dario Rogato 5tet"
+  data: "2027-01-03"
+  ora: "18:00"
+  luogo: "Piazza del Popolo"
+  citta: Latina
+  link: "https://www.comune.latina.it/home/vivere/Natale-2026.html"
+  fonte: "homepage approvata (non presente sul sito attuale)"

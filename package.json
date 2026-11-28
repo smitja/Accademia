@@ -1,0 +1,40 @@
+{
+  "name": "accademia-musica-e-musica",
+  "version": "1.0.0",
+  "description": "Sito dell'Accademia Moderna Musica & Musica, Latina",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:anteprima": "PUBLIC_SITE_ENV=anteprima astro build",
+    "preview": "astro preview",
+    "estrai": "node scripts/estrai-homepage.mjs",
+    "redirect": "node scripts/genera-redirect.mjs",
+    "confronta": "node scripts/confronta-homepage.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "controlli": "node scripts/controlli.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smitja/Accademia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/smitja/Accademia/issues"
+  },
+  "homepage": "https://github.com/smitja/Accademia#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "js-yaml": "^5.5.0",
+    "lucide-static": "^1.83.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "private": true,
+  "type": "module"
+}

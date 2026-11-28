@@ -1,0 +1,10 @@
+/* corsi */
+.cg{display:grid;grid-template-columns:minmax(0,3.5fr) minmax(0,8.5fr);gap:40px 48px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cd{position:relative;display:block;border-radius:26px;overflow:hidden;background:var(--sky);transition:transform .5s var(--e),box-shadow .5s var(--e)}
+.cd-i{display:block;aspect-ratio:3/4;overflow:hidden}
+.cd-i img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
+.cd-b{position:relative;display:block;padding:38px 18px 20px}
+.cd .bd{position:absolute;left:18px;top:-32px;margin:0;background:#fff}
+.cd-n{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 clamp(21px,1.95cqw,28px)/1.1 var(--se);letter-spacing:-.02em}
+.cd-s{display:block;margin-top:4px;font-size:14px;color:#33454D}

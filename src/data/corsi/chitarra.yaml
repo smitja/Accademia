@@ -1,0 +1,8 @@
+nome: Chitarra
+ordine: 2
+famiglia: corde
+sottotitolo: "Acustica ed elettrica"
+icona: guitar
+in_evidenza: true
+foto: { file: provvisorie/chitarra.jpg, alt: "Mani su una chitarra acustica", provvisoria: true }
+fonte: https://www.latinamusicaemusica.it/strumenti-musicali
