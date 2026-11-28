@@ -1,0 +1,43 @@
+---
+// Locandina di un prossimo appuntamento (pagina /eventi): data nel cerchio, titolo grande, luogo, link.
+// data-ea-fine serve a src/scripts/eventi.js per togliere la locandina quando l'evento è passato.
+import Icon from './Icon.astro';
+import { leggiData } from '../lib/eventi';
+
+interface Props {
+  evento: {
+    id: string; titolo: string; data: string; ora?: string; quando?: string;
+    luogo?: string; citta?: string; descrizione?: string; link?: string; etichetta_link?: string;
+  };
+}
+const { evento: e } = Astro.props;
+const d = leggiData(e.data, e.ora);
+const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Nel cerchio: il giorno se è noto, altrimenti il mese, altrimenti l'anno.
+const [mese, anno] = d.meseAnno.split(' ');
+const grande = d.giornoDueCifre ?? (d.mese ? mese : String(d.anno));
+const piccolo = d.giornoDueCifre ? d.meseAnno : d.mese ? anno : '';
+
+const giorno = d.giorno
+  ? new Intl.DateTimeFormat('it-IT', { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(d.anno, d.mese! - 1, d.giorno)))
+  : null;
+const quando = e.quando ?? [giorno, d.estesa].filter(Boolean).join(' ');
+const letta = [quando, e.ora && `ore ${e.ora}`].filter(Boolean).join(', ');
+const dove = [e.luogo, e.citta].filter(Boolean).join(', ');
+
+const esterno = e.link ? /^https?:/.test(e.link) : false;
+const etichetta = e.etichetta_link ?? (esterno ? `Dettagli su ${new URL(e.link!).hostname.replace(/^www\./, '')}` : 'Scopri di più');
+---
+<li class="ea-loc" id={e.id} data-ea-fine={d.fine.toISOString()}>
+<p class="ea-loc-q">
+<time datetime={d.iso}><span class="ea-loc-c" aria-hidden="true"><b>{grande}</b>{piccolo}</span><span class="vh">{letta}</span></time>
+{(giorno || e.ora) && <span class="ea-loc-g" aria-hidden="true">{giorno && <span>{maiuscola(giorno)}</span>}{e.ora && <span>ore {e.ora}</span>}</span>}
+</p>
+<h3 class="se ea-loc-t">{e.titolo}</h3>
+{dove && <p class="ea-loc-m"><Icon nome="map-pin" /><span>{dove}</span></p>}
+{e.descrizione && <p class="ea-loc-x">{e.descrizione}</p>}
+{e.link && (
+<a class="b b-o ea-loc-l" href={e.link} rel={esterno ? 'noopener' : undefined}>{etichetta}<span class="vh">: {e.titolo}{esterno && ' (sito esterno)'}</span><Icon nome={esterno ? 'arrow-up-right' : 'arrow-right'} class="ar" /></a>
+)}
+</li>

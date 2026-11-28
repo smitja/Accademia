@@ -1,0 +1,187 @@
+---
+// La scuola: storia dal 1992, numeri, sede, docenti, archivio fotografico.
+// Unisce le vecchie /accademia-musica e /gallery. Contenuti in src/data/scuola.yaml.
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Icon from '../components/Icon.astro';
+import Freccia from '../components/Freccia.astro';
+import PulsanteChiama from '../components/PulsanteChiama.astro';
+import ScuolaFoto from '../components/ScuolaFoto.astro';
+import { scuola, contatti } from '../lib/dati';
+import '../styles/pagine/la-scuola.css';
+
+const s = await scuola();
+const c = await contatti();
+
+// "{2}" in un testo di scuola.yaml diventa il secondo valore di "numeri": i numeri si scrivono una volta sola.
+const cifra = (n: (typeof s.numeri)[number]) =>
+  n.migliaia ? String(n.valore).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(n.valore);
+const conNumeri = (testo = '') =>
+  testo.split(/(\{\d+\})/).filter(Boolean).map((pezzo) => {
+    const m = pezzo.match(/^\{(\d+)\}$/);
+    if (!m) return { testo: pezzo };
+    const n = s.numeri[Number(m[1]) - 1];
+    if (!n) throw new Error(`src/data/scuola.yaml: {${m[1]}} non corrisponde a nessuna voce di "numeri"`);
+    return { numero: cifra(n) };
+  });
+const frase = conNumeri(s.frase_numeri);
+const docenti = s.numeri.find((n) => n.icona === 'graduation-cap');
+
+const inEvidenza = s.archivio.filter((f) => f.in_evidenza);
+const altre = s.archivio.filter((f) => !f.in_evidenza);
+// Posti del mosaico grande, nell'ordine di scuola.yaml (misure in la-scuola.css).
+// sizes: larghezza mostrata; nessun posto supera i 980 px reali delle foto.
+const POSTI = [
+  { classe: 'ls-p1', sizes: '(min-width: 900px) 740px, 92vw' },
+  { classe: 'ls-p2', sizes: '(min-width: 900px) 360px, 46vw' },
+  { classe: 'ls-p3', sizes: '(min-width: 900px) 455px, 92vw' },
+  { classe: 'ls-p4', sizes: '(min-width: 900px) 265px, 46vw' },
+  { classe: 'ls-p5', sizes: '(min-width: 900px) 360px, 46vw' },
+  { classe: 'ls-p6', sizes: '(min-width: 900px) 265px, 46vw' },
+  { classe: 'ls-p7', sizes: '(min-width: 900px) 550px, 92vw' },
+  { classe: 'ls-p8', sizes: '(min-width: 900px) 265px, 46vw' },
+];
+const mosaico = inEvidenza.slice(0, POSTI.length);
+const piccole = [...inEvidenza.slice(POSTI.length), ...altre];
+---
+<Base
+  titolo="La scuola: storia, sede e docenti | Accademia Moderna Musica &amp; Musica, Latina"
+  descrizione="A Latina dal 1992: la storia dell'Accademia Moderna Musica &amp; Musica, i numeri, la sede di via Pio VI, i docenti e le foto di saggi e concerti."
+  pagina="scuola"
+  chiusura="compatta"
+  occhielloChiusura="La scuola, dal vivo"
+  testoChiusura="Chiama o passa in segreteria: ti raccontiamo i corsi e come iscriverti."
+>
+
+<section class="ls-top" aria-labelledby="ls-titolo">
+<div class="w ls-top-in">
+<div class="ls-top-tx">
+<p class="ey ld">La scuola</p>
+<h1 class="se h1 ld" id="ls-titolo">Dal 1992 insegniamo musica a <span class="mk">Latina.</span></h1>
+<p class="lead ld d1">Strumento e canto con lezioni individuali, esami internazionali in sede. Qui trovi la nostra storia, la sede, i docenti e le foto dal palco.</p>
+<nav class="ls-ix ld d2" aria-label="In questa pagina">
+<a href="#storia">Storia</a><b aria-hidden="true">&amp;</b><a href="#sede">Sede</a><b aria-hidden="true">&amp;</b><a href="#docenti">Docenti</a><b aria-hidden="true">&amp;</b><a href="#archivio">Archivio</a>
+</nav>
+</div>
+<div class="ls-top-ph ld d1">
+<span class="ring" aria-hidden="true"></span>
+<figure class="ls-top-a"><Foto file="archivio/archivio-126.jpg" alt="Una violinista in abito nero suona in piedi sul palco, davanti a un leggio" larghezze={[480, 640]} sizes="(min-width: 900px) 430px, 72vw" prioritaria /></figure>
+<figure class="ls-top-c"><Foto file="archivio/archivio-125.jpg" alt="Un ragazzo di spalle suona il pianoforte a coda sul palco del saggio, con un adulto seduto accanto" larghezze={[240, 360, 480]} sizes="(min-width: 900px) 200px, 38vw" prioritaria /></figure>
+</div>
+</div>
+</section>
+
+<section class="sec ls-nu" aria-label="L'Accademia in numeri">
+<span class="ls-amp" aria-hidden="true">&amp;</span>
+<div class="w">
+<p class="se ls-fr rv">{frase.map((p) => (p.numero ? <b>{p.numero}</b> : p.testo))}</p>
+</div>
+</section>
+
+<section class="sec" id="storia" aria-labelledby="ls-storia">
+<div class="w ls-st">
+<div class="ls-st-h">
+<h2 class="se h2 rv" id="ls-storia">La storia, <span class="mk">tappa per tappa.</span></h2>
+<p class="lead rv">Dalla fondazione ai saggi di fine anno: le date che contano, una dopo l'altra.</p>
+<a class="tl" href="/eventi#archivio">Tutti gli eventi, anno per anno<Freccia /></a>
+</div>
+<ol class="ls-tl">
+{s.storia.map((t) => (
+<li class:list={['rv', { 'ls-key': t.rilievo }]}>
+<span class="ls-tl-y"><time datetime={t.anno}>{t.anno}</time></span>
+<div class="ls-tl-b">
+<h3 class="se">{t.titolo}</h3>
+{t.testo && <p>{t.testo}</p>}
+{t.link && <a class="tl" href={t.link.href}>{t.link.etichetta}<span class="vh">: {t.titolo}, {t.anno}</span><Freccia /></a>}
+</div>
+</li>
+))}
+</ol>
+</div>
+</section>
+
+<section class="sec ls-rcs" style="padding-top: 0" aria-labelledby="ls-oltre">
+<div class="w">
+<h2 class="se h2 rv" id="ls-oltre">Oltre le <span class="mk">lezioni.</span></h2>
+<p class="lead rv ls-rc-l">Concorsi vinti, allievi in televisione, scambi con altre scuole, pubblicazioni didattiche.</p>
+<div class="ls-rc">
+{s.riconoscimenti.map((r) => (
+<article class:list={['ls-rc-i', `ls-rc-${r.stile}`, 'rv']}>
+{r.icona && <span class="bd" aria-hidden="true"><Icon nome={r.icona} /></span>}
+{r.etichetta && <p class="sub">{r.etichetta}</p>}
+<h3 class="se">{r.titolo}</h3>
+{r.luoghi.length > 0 && <ul class="ls-lu">{r.luoghi.map((l) => <li>{l}</li>)}</ul>}
+{r.testo && <p>{r.testo}</p>}
+{r.nota && <p class="ls-rc-n">{r.nota}</p>}
+</article>
+))}
+</div>
+</div>
+</section>
+
+<section class="sec ls-se" id="sede" aria-labelledby="ls-sede">
+<div class="w ls-se-in">
+<div class="ls-se-tx">
+<p class="ey">La sede</p>
+<h2 class="se h2 rv" id="ls-sede">{c.sede.via}, <span class="mk">{c.sede.citta}.</span></h2>
+{s.sede.testo && <p class="lead rv">{s.sede.testo}</p>}
+<dl class="ls-dl">
+<div><dt><Icon nome="map-pin" />Sede principale</dt><dd>{c.indirizzo}</dd></div>
+{c.seconda_sede && <div><dt><Icon nome="map-pin" />Seconda sede</dt><dd><span class="da-conf">{c.seconda_sede}</span></dd></div>}
+<div><dt><Icon nome="clock" />Segreteria</dt><dd>{c.etichette.esteso}</dd></div>
+</dl>
+<div class="cta">
+<PulsanteChiama />
+<a class="tl" href="/contatti">Come raggiungerci<Freccia /></a>
+</div>
+</div>
+<div class="ls-se-gr rv">
+<span class="ring" aria-hidden="true"></span>
+<ul class="ls-cf">
+{s.sede.cifre.map((x) => <li><b class="se">{x.valore}</b><span>{x.etichetta}</span></li>)}
+</ul>
+{s.sede.segnaposto_foto && <p class="ph-n">{s.sede.segnaposto_foto}</p>}
+</div>
+</div>
+</section>
+
+<section class="sec" id="docenti" style="padding-top: 0" aria-labelledby="ls-docenti">
+<div class="w">
+<div class="ls-dc">
+<div class="ls-dc-tx">
+<h2 class="se h2 rv" id="ls-docenti">Musicisti e <span class="mk">insegnanti.</span></h2>
+{s.docenti.testo && <p class="lead rv">{conNumeri(s.docenti.testo).map((p) => p.numero ?? p.testo)}</p>}
+<div class="cta"><a class="b b-k" href="/corsi">Scopri i corsi<Freccia /></a></div>
+</div>
+<div class="ls-dc-pr rv">
+{docenti && <p class="ls-dc-n" aria-hidden="true"><b class="se">{cifra(docenti)}</b><span>{docenti.testo}</span></p>}
+<ul class="ls-dc-sl" aria-hidden="true"><li><i></i><s></s><s></s></li><li><i></i><s></s><s></s></li><li><i></i><s></s><s></s></li></ul>
+{s.docenti.segnaposto && <p class="ph-n">{s.docenti.segnaposto}</p>}
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="archivio" style="padding-top: 0" aria-labelledby="ls-archivio">
+<div class="w">
+<h2 class="se h2 rv" id="ls-archivio">Dal palco, <span class="mk">negli anni.</span></h2>
+<p class="lead rv ls-ar-l">Saggi, concerti, coro e orchestra, dall'archivio della scuola. Molte foto sono del 25° Saggio di fine anno, al Teatro Ponchielli di Latina, nel luglio 2016.</p>
+<div class="ls-mo">
+{mosaico.map((f, i) => <ScuolaFoto foto={f} class={POSTI[i].classe} sizes={POSTI[i].sizes} />)}
+</div>
+{piccole.length > 0 && (
+<div class="ls-al">
+{piccole.map((f) => <ScuolaFoto foto={{ ...f, forma: 'card' }} class="ls-pic" sizes="(min-width: 900px) 360px, 46vw" larghezze={[320, 480, 720]} />)}
+<div class="ls-al-t rv">
+<span class="ring" aria-hidden="true"></span>
+<h3 class="se">La musica continua.</h3>
+<a class="tl" href="/eventi">Concerti e saggi<Freccia /></a>
+{c.social.youtube && <a class="tl" href={c.social.youtube}>I video su YouTube<Freccia /></a>}
+</div>
+</div>
+)}
+</div>
+</section>
+
+<Fragment slot="titolo-chiusura">Vieni a sentire come <span class="mk">suona.</span></Fragment>
+</Base>

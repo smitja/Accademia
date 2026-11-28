@@ -17,3 +17,403 @@
   citta: Latina
   link: "https://www.comune.latina.it/home/vivere/Natale-2026.html"
   fonte: "homepage approvata (non presente sul sito attuale)"
+
+# ARCHIVIO (dal sito attuale, pagina /eventi). Dal più recente al più vecchio.
+# Campi facoltativi oltre a quelli sopra:
+#   quando       come scrivere la data se non è un giorno solo ("16 e 17 settembre 2016")
+#   descrizione  una o due frasi
+#   youtube      solo l'id del video: la pagina mette il link "Guarda il video", non incorpora YouTube
+#   foto         file (in src/assets/), alt, tipo: foto | locandina | stampa, posizione (taglio, come object-position)
+#   link, etichetta_link   pagina di approfondimento
+#   ancore       id numerici della stessa voce nel vecchio sito: i vecchi link /eventi#<numero> restano validi. Non toglierli.
+- id: giornata-contro-violenza-donne-2023-11-25
+  titolo: "Giornata mondiale contro la violenza sulle donne"
+  data: "2023-11-25"
+  luogo: "Piazza del Popolo"
+  citta: Latina
+  descrizione: "L'Accademia collabora alla manifestazione organizzata dal Comune di Latina contro la violenza sulle donne."
+  foto:
+    file: archivio/eventi-1.jpg
+    alt: "Piazza di sera vista dall'alto: persone in cerchio attorno a un telo bianco, con fili e oggetti rossi a terra"
+    posizione: "center 100%"
+  ancore: [1070924728, 1914357680]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concorso-musica-per-tutti-2022-09
+  titolo: "4° Concorso “Musica per Tutti”"
+  data: "2022-09"
+  descrizione: "Quarta edizione del concorso per studenti da 9 a 11 anni, con borse di studio per 5.000 euro."
+  foto:
+    file: archivio/eventi-4-concorso.jpeg
+    alt: "Locandina del 4° Concorso Musica per tutti: per studenti da 9 a 11 anni, borse di studio per 5.000 euro, iscrizione gratuita"
+    tipo: locandina
+  ancore: [1619861708, 1869414673]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: saggio-fine-anno-2022-07
+  titolo: "31° Saggio di fine anno"
+  data: "2022-07"
+  luogo: "Auditorium “Sante Palumbo”, Circolo Cittadino di Piazza del Popolo"
+  citta: Latina
+  descrizione: "Gli allievi sul palco per il trentunesimo saggio di fine anno."
+  foto:
+    file: archivio/eventi-saggio-luglio-2022.jpg
+    alt: "Un gruppo di allievi suona su una pedana: due cantanti, chitarra, basso e batteria, accanto a un pianoforte a coda e al manifesto del 31° Saggio di fine anno"
+  ancore: [1680841892, 1658874795]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concorso-musica-per-tutti-2021-09
+  titolo: "3° Concorso “Musica per Tutti”"
+  data: "2021-09"
+  descrizione: "Terza edizione del concorso per studenti da 9 a 11 anni, con borse di studio per 2.500 euro."
+  foto:
+    file: archivio/eventi-3-concorso.jpeg
+    alt: "Locandina del 3° Concorso Musica per tutti: per studenti da 9 a 11 anni, borse di studio per 2.500 euro, iscrizione gratuita"
+    tipo: locandina
+  ancore: [1675165121, 1725012033]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: evento-informativo-pandemia-2021-02
+  titolo: "Evento informativo sulla pandemia"
+  data: "2021-02"
+  luogo: "Piazza del Popolo"
+  citta: Latina
+  descrizione: "L'Accademia è tra gli organizzatori e sponsor ufficiale di un evento informativo sulla pandemia, con medici e personalità scientifiche da tutta Italia."
+  ancore: [1593674138, 1141434138]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: saggi-fine-anno-teatro-ponchielli-2019-07
+  titolo: "Quattro giorni di saggi al Teatro Ponchielli"
+  data: "2019-07"
+  luogo: "Teatro Ponchielli"
+  citta: Latina
+  descrizione: "Quattro giorni di saggi di fine anno, con oltre 200 esibizioni."
+  foto:
+    file: archivio/eventi-image0-cc72c1bd.png
+    alt: "Pagina di giornale con il titolo “Quattro serate di Musica & Musica” e una foto di coro e orchestra sul palco"
+    tipo: stampa
+  ancore: [1816068974, 1428679404]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: area-sanremo-tour-2016-09-16
+  titolo: "Area Sanremo Tour, in esclusiva per il Lazio"
+  data: "2016-09-16"
+  quando: "16 e 17 settembre 2016"
+  citta: Latina
+  descrizione: "Il tour di Area Sanremo fa tappa a Latina, in esclusiva per il Lazio: stage e audizioni per cantanti e gruppi con professionisti dello spettacolo. L'organizzazione è affidata all'Accademia."
+  foto:
+    file: archivio/eventi-091.jpg
+    alt: "Quattro persone in posa dietro un tavolo da conferenza, davanti al pannello con il logo Area Sanremo"
+    posizione: "center 30%"
+  ancore: [1793200145, 1725217527]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: israel-varela-masterclass-2016-01-24
+  titolo: "Israel Varela: World Rhythms Masterclass"
+  data: "2016-01-24"
+  luogo: "Circolo Cittadino"
+  citta: Latina
+  descrizione: "Masterclass “World Rhythms” con Israel Varela."
+  ancore: [1417401337, 1238029663]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: elisa-sellan-coro-vianello-2016
+  titolo: "Elisa Sellan nel coro di Edoardo Vianello"
+  data: "2016"
+  descrizione: "L'allieva Elisa Sellan collabora in forma stabile con il coro di Edoardo Vianello."
+  youtube: PenrP0ujyDk
+  ancore: [1855566642, 1368766852]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: akamu-masterclass-2015-10
+  titolo: "Akamu Masterclass"
+  data: "2015-10-02"
+  quando: "2-4 ottobre 2015"
+  citta: Morciano di Romagna
+  descrizione: "L'Accademia collabora all'organizzazione della masterclass con Francesco Facchinetti, Morgan, Alfredo Rapetti Mogol, Giuseppe Anastasi, Massimo Cotto, Nazzareno Nazziconi, Lighea e Roberto Vecchi."
+  ancore: [1653054825, 1910784279]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-di-natale-2015
+  titolo: "Concerto di Natale"
+  data: "2015"
+  luogo: "Circolo Cittadino"
+  citta: Latina
+  descrizione: "Concerto di Natale del Coro-Orchestra."
+  ancore: [1808007207, 1291224744]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: elisa-sellan-luigi-fontana-2015
+  titolo: "Elisa Sellan al concerto di Luigi Fontana"
+  data: "2015"
+  luogo: "Teatro Lauro Rossi"
+  citta: Macerata
+  descrizione: "L'allieva Elisa Sellan partecipa al concerto di presentazione del nuovo CD di Luigi Fontana a Macerata, città natale di Jimmy Fontana."
+  ancore: [1385760559, 1006320719]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-beneficenza-tirreno-beach-2015
+  titolo: "Concerto di beneficenza al Tirreno Beach"
+  data: "2015"
+  luogo: "Tirreno Beach"
+  descrizione: "Concerto di beneficenza per l'associazione “Luketto Sempre Nel Cuore”."
+  ancore: [1561302359, 1427006032]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-di-natale-2014
+  titolo: "Concerto di Natale"
+  data: "2014"
+  luogo: "Circolo Cittadino"
+  citta: Latina
+  descrizione: "Concerto di Natale degli allievi del Coro-Orchestra."
+  ancore: [1065760224, 1396936740]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: esami-lcm-rgt-2014
+  titolo: "Esami LCM e RGT"
+  data: "2014"
+  descrizione: "Gli allievi sostengono gli esami RGT e del London College of Music: tutti promossi, con un'altissima percentuale di “distinction”."
+  ancore: [1168301677, 1977768523]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: venti-anni-accademia-2013
+  titolo: "Vent'anni da protagonisti"
+  data: "2013"
+  luogo: "Teatro Ponchielli"
+  citta: Latina
+  descrizione: "La scuola festeggia vent'anni di attività con un concerto del Coro-Orchestra dell'Accademia."
+  ancore: [1010140409, 1554486388]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: casting-io-canto-2013
+  titolo: "I casting di “Io Canto”"
+  data: "2013"
+  descrizione: "Musica & Musica riceve l'incarico di tenere per il Lazio i casting di “Io Canto”, trasmissione di Canale 5."
+  foto:
+    file: archivio/eventi-103.jpg
+    alt: "Locandina dei casting ufficiali per il Lazio di Io Canto, organizzati da Musica & Musica al Teatro Cafaro di Latina"
+    tipo: locandina
+  ancore: [1605479239, 1600789510]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: accreditamento-university-west-london-2013
+  titolo: "Accreditamento della University of West London"
+  data: "2013"
+  descrizione: "L'Accademia viene accreditata per preparare alle certificazioni internazionali rilasciate dalla University of West London, riconosciute nel quadro europeo delle qualifiche (EQF), con esami in sede."
+  link: "/certificazioni"
+  etichetta_link: "Le certificazioni di oggi"
+  ancore: [1771264473, 1121500072]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: musicaitalia-show-dance-2012
+  titolo: "MusicaItalia Show Dance"
+  data: "2012-01"
+  quando: "da gennaio a marzo 2012"
+  descrizione: "L'Accademia organizza per Canale Italia il format televisivo “MusicaItalia Show Dance”."
+  ancore: [1624236230, 1589422481]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: dario-rogato-rai-2-2012
+  titolo: "Dario Rogato su Rai 2"
+  data: "2012"
+  descrizione: "L'allievo Dario Rogato, 11 anni, partecipa a “I Fatti Vostri” su Rai 2, condotto da Giancarlo Magalli, ed esegue al pianoforte due brani di Michel Camilo: “From Within” e “Caribe”."
+  youtube: VyPQ7Yzxixo
+  ancore: [1484610293, 1702927046, 1530161476, 1944019217]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: dario-rogato-musicaitalia-show-dance-2012
+  titolo: "Dario Rogato a “MusicaItalia Show Dance”"
+  data: "2012"
+  descrizione: "L'allievo Dario Rogato, 11 anni, partecipa a “MusicaItalia Show Dance” su Canale Italia ed esegue al pianoforte brani di Michel Camilo."
+  youtube: IQMnyaTLF0E
+  ancore: [1139642892, 1152358671, 1624967114, 1397771433]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: dario-rogato-canale-italia-sweet-home-alabama-2012
+  titolo: "Dario Rogato su Canale Italia"
+  data: "2012"
+  descrizione: "Canale Italia trasmette il video dell'allievo Dario Rogato che, suonando più strumenti, esegue “Sweet Home Alabama” dei Lynyrd Skynyrd."
+  youtube: Dx-SK53omMI
+  ancore: [1931141075, 1814725933]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: lorenzo-finotti-rai-2-2012
+  titolo: "Lorenzo Finotti su Rai 2"
+  data: "2012"
+  descrizione: "L'allievo Lorenzo Finotti, 12 anni, partecipa a “I Fatti Vostri” su Rai 2, condotto da Giancarlo Magalli."
+  ancore: [1728157223, 1909550191]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: dario-rogato-piccole-stelle-cantano-2012
+  titolo: "Dario Rogato ospite di “Piccole Stelle Cantano”"
+  data: "2012"
+  luogo: "Teatro delle Fiamme Gialle"
+  citta: Sabaudia
+  descrizione: "Dario Rogato è ospite di “Piccole Stelle Cantano”."
+  foto:
+    file: archivio/eventi-105.jpg
+    alt: "Articolo di giornale intitolato «Piccole Stelle Cantano» a Sabaudia, con la foto di un pianoforte"
+    tipo: stampa
+  ancore: [1796868827, 1826804088]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: luketto-sempre-nel-cuore-2012
+  titolo: "Spettacolo per “Luketto sempre nel cuore”"
+  data: "2012"
+  luogo: "Teatro D'Annunzio"
+  citta: Latina
+  descrizione: "Spettacolo di beneficenza per l'associazione “Luketto sempre nel cuore”, con tanti talenti dell'Accademia sul palco."
+  ancore: [1737804639, 1497734900]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: sfida-la-voce-2011
+  titolo: "Sfida la Voce"
+  data: "2011-05"
+  quando: "maggio e giugno 2011"
+  descrizione: "L'Accademia organizza per Canale Italia il format televisivo “Sfida la Voce”, condotto da Angelo Martini, conduttore di “Numeri Uno” su Rai 2, e da Floriana Secondi, vincitrice del Grande Fratello su Canale 5."
+  youtube: rMG0ZBbENiQ
+  ancore: [1848960534, 1108888467]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: dario-rogato-umbria-jazz-2011
+  titolo: "Dario Rogato premiato a Umbria Jazz"
+  data: "2011"
+  descrizione: "L'allievo Dario Rogato viene premiato a Umbria Jazz dal pianista dominicano Michel Camilo."
+  ancore: [1660172312, 1281016746]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: giorgia-sigolotto-ho-imparato-una-canzone-2011
+  titolo: "Giorgia Sigolotto a “Ho imparato una canzone”"
+  data: "2011"
+  descrizione: "L'allieva Giorgia Sigolotto partecipa alla seconda edizione di “Ho imparato una canzone”, condotta da Matilde Brandi su Canale Italia."
+  youtube: k8ijWpsI-rI
+  ancore: [1718873350, 1955528673]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: giorgia-sigolotto-ti-lascio-una-canzone-2010
+  titolo: "Giorgia Sigolotto a “Ti lascio una canzone”"
+  data: "2010"
+  descrizione: "L'allieva Giorgia Sigolotto partecipa alla quarta edizione di “Ti lascio una canzone”, condotta da Antonella Clerici su Rai 1."
+  ancore: [1828392903, 1152057169, 1043211745, 1014231756]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: festival-voci-musica-spettacolo-2008
+  titolo: "Festival “Voci Musica & Spettacolo”, X edizione"
+  data: "2008"
+  luogo: "Piazza Santa Barbara"
+  citta: Sabaudia
+  descrizione: "L'Accademia indice e organizza la decima edizione del Festival di Latina, in collaborazione con il Comune, la Provincia di Latina e la Regione Lazio."
+  ancore: [1756498212, 1006548270]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: festival-voci-musica-spettacolo-2006
+  titolo: "Festival “Voci Musica & Spettacolo”, IX edizione"
+  data: "2006"
+  luogo: "Piazza Santa Barbara"
+  citta: Sabaudia
+  descrizione: "L'Accademia indice e organizza la nona edizione del Festival di Latina, in collaborazione con il Comune, la Provincia di Latina e la Regione Lazio."
+  ancore: [1461197155, 1026510055]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: festival-voci-musica-spettacolo-2005
+  titolo: "Festival “Voci Musica & Spettacolo”, VIII edizione"
+  data: "2005"
+  luogo: "Teatro Ridotto"
+  descrizione: "L'Accademia indice e organizza l'ottava edizione del Festival di Latina, in collaborazione con Comune, Provincia di Latina e Regione Lazio."
+  ancore: [1833678060, 1082261035, 1969476975, 1111183292]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: sezze-teatro-musica-2004
+  titolo: "Sezze Teatro Musica"
+  data: "2004"
+  luogo: "Teatro Costa"
+  citta: Sezze
+  descrizione: "Dodici concerti organizzati per il Comune di Sezze e la Provincia di Latina nell'ambito della manifestazione “Sezze Teatro Musica”. Incassi devoluti all'AVIS."
+  ancore: [1799851720, 1828380171]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: festival-voci-musica-spettacolo-2003
+  titolo: "Festival “Voci Musica & Spettacolo”, VII edizione"
+  data: "2003"
+  luogo: "Teatro Ridotto"
+  descrizione: "L'Accademia indice e organizza la settima edizione del Festival di Latina, in collaborazione con Comune, Provincia di Latina e Regione Lazio."
+  ancore: [1310557403, 1697656289]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concorso-tempo-di-musica-2003
+  titolo: "Concorso “Tempo di Musica”"
+  data: "2003"
+  descrizione: "Sedici borse di studio agli allievi delle scuole elementari del Comune di Latina, vincitori del concorso “Tempo di Musica” indetto dall'Accademia."
+  ancore: [1200818328, 1292845684, 1421572390, 1596865114]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: festival-voci-musica-spettacolo-2002
+  titolo: "Festival “Voci Musica & Spettacolo”, VI edizione"
+  data: "2002"
+  luogo: "Teatro Ridotto"
+  descrizione: "L'Accademia indice e organizza la sesta edizione del Festival di Latina, in collaborazione con Comune, Provincia di Latina e Regione Lazio."
+  ancore: [1223571266, 1889955605, 1192024521, 1975850335]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: esibizione-piazza-santa-barbara-2001
+  titolo: "Esibizione in Piazza Santa Barbara"
+  data: "2001"
+  luogo: "Piazza Santa Barbara"
+  citta: Sabaudia
+  descrizione: "Si esibiscono gli allievi di Musica & Musica vincitori di concorsi nazionali e internazionali."
+  ancore: [1314332283, 1511243749, 1698811081, 1571916073]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: progetto-musica-velletri-2001
+  titolo: "Progetto Musica"
+  data: "2001"
+  luogo: "Cattedrale di San Clemente"
+  citta: Velletri
+  descrizione: "Concerto degli allievi della scuola media “A. Volta” di Latina, nell'ambito del “Progetto Musica” tenuto dai docenti dell'Accademia nelle scuole della città."
+  ancore: [1217170232, 1563825210]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concorso-canoro-2000
+  titolo: "Concorso canoro 2000"
+  data: "2000"
+  descrizione: "L'Accademia organizza il “Concorso canoro 2000”: ospite d'onore Rita Forte, presidente di giuria Edda Dell'Orso, voce solista nelle colonne sonore di Ennio Morricone."
+  ancore: [1327585123, 1755942993]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: stefania-caporali-miry-canto-2000
+  titolo: "Stefania Caporali vince il Miry Canto 2000"
+  data: "2000"
+  citta: Terni
+  descrizione: "Stefania Caporali, allieva dell'Accademia, vince il Miry Canto 2000 di Terni."
+  ancore: [1019640408, 1258085926, 1020369119, 1753237073]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: cinzia-baldana-quartet-1999
+  titolo: "Cinzia Baldana Quartet al Teatro Comunale"
+  data: "1999"
+  luogo: "Teatro Comunale"
+  descrizione: "Concerto del Cinzia Baldana Quartet in occasione del “Natale di Latina”."
+  ancore: [1691095474, 1411874909, 1375725701, 1144466727]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-docenti-allievi-informagiovani-1999
+  titolo: "Concerto dei docenti e degli allievi"
+  data: "1999"
+  luogo: "Istituto “E. Mattei”"
+  descrizione: "Concerto per l'inaugurazione dello sportello “Informagiovani”."
+  ancore: [1091902740, 1774910483, 1515715035, 1668504408]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-irene-grandi-stadio-1998
+  titolo: "Concerto di Irene Grandi e degli Stadio"
+  data: "1998"
+  luogo: "Palazzetto dello Sport"
+  descrizione: "Collaborazione con il Comune di Latina in occasione del concerto di Irene Grandi e degli Stadio."
+  ancore: [1870833128, 1640707004, 1600424005, 1229543967]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: seminario-sello-orchestra-rai-sanremo-1997
+  titolo: "Seminario del Maestro S. Sello"
+  data: "1997"
+  descrizione: "Seminario del Maestro S. Sello, dell'orchestra Rai di Sanremo."
+  ancore: [1111449150, 1819574759, 1020387649, 1743752757]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: seminario-percussioni-1997
+  titolo: "Seminario di percussioni"
+  data: "1997"
+  descrizione: "Seminario tenuto dal Maestro Omar Collazo Justiz."
+  ancore: [1370625449, 1167520246, 1683115617, 1533721307]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: seminario-etnomusicologia-1997
+  titolo: "Seminario di etnomusicologia"
+  data: "1997"
+  descrizione: "Seminario tenuto da Marco Venturi e Diego Devincenzi, docenti del DAMS di Bologna."
+  ancore: [1660710364, 1847609238, 1685527378, 1402117619]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-telethon-1997
+  titolo: "Concerto per Telethon"
+  data: "1997"
+  luogo: "Centri di raccolta della BNL"
+  descrizione: "Concerto degli allievi per l'appuntamento annuale con Telethon."
+  ancore: [1083261523, 1160414490, 1315134499, 1001848881]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: concerto-pontinia-casarza-ligure-1997
+  titolo: "Concerto dei vincitori del Concorso di Casarza Ligure"
+  data: "1997"
+  luogo: "Piazza del Popolo"
+  citta: Pontinia
+  descrizione: "Concerto degli allievi primi classificati al Concorso Internazionale di Casarza Ligure."
+  ancore: [1576484713, 1823955565, 1807727056, 1587256657]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: inaugurazione-piazza-moro-1997
+  titolo: "Inaugurazione di Piazza Moro"
+  data: "1997"
+  luogo: "Piazza Moro"
+  descrizione: "Concerto dei docenti per l'inaugurazione della piazza."
+  ancore: [1997430321, 1103437813, 1863091945, 1577929982]
+  fonte: "https://www.latinamusicaemusica.it/eventi"
+- id: salotti-di-latina-1996
+  titolo: "Salotti di Latina"
+  data: "1996"
+  luogo: "Piazza del Popolo"
+  citta: Latina
+  descrizione: "Concerto dei docenti per l'inaugurazione di Piazza del Popolo, nell'ambito dei “Salotti di Latina”."
+  ancore: [1292645582, 1388090334]
+  fonte: "https://www.latinamusicaemusica.it/eventi"

@@ -1,0 +1,60 @@
+---
+// Voce dell'archivio eventi (pagina /eventi): titolo, data e luogo, descrizione e, se ci sono, foto o link al video.
+// Le ancore numeriche del vecchio sito diventano id veri dentro la voce: /eventi#1855566642 continua a funzionare senza JS.
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import Foto from './Foto.astro';
+import { leggiData } from '../lib/eventi';
+import { trovaFoto } from '../lib/foto';
+
+interface Props {
+  evento: {
+    id: string; titolo: string; data: string; quando?: string; luogo?: string; citta?: string;
+    descrizione?: string; link?: string; etichetta_link?: string; youtube?: string; ancore: string[];
+    foto?: { file: string; alt: string; posizione?: string; tipo: 'foto' | 'locandina' | 'stampa' };
+  };
+}
+const { evento: e } = Astro.props;
+const d = leggiData(e.data);
+const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Con il solo anno la data è già nel titolo dell'anno: resta per i lettori di schermo.
+const quando = e.quando ?? (d.precisione === 'anno' ? null : d.estesa);
+const dove = [e.luogo, e.citta].filter(Boolean).join(', ');
+const esterno = e.link ? /^https?:/.test(e.link) : false;
+
+const f = e.foto;
+const img = f && trovaFoto(f.file);
+// Le foto si tagliano in 16:9; locandine e ritagli di stampa restano interi.
+const formato = f && img ? (f.tipo === 'foto' ? '16 / 9' : `${img.width} / ${img.height}`) : undefined;
+const didascalia = f?.tipo === 'locandina' ? 'Locandina.' : f?.tipo === 'stampa' ? 'Ritaglio di stampa.' : null;
+// Un ritaglio abbastanza grande da leggersi si può aprire a tutta larghezza.
+const ingrandita = f && img && f.tipo !== 'foto' && img.width >= 1200
+  ? await getImage({ src: img, width: Math.min(img.width, 1600), format: 'webp' })
+  : null;
+---
+<li class:list={['ea-v rv', f && 'ea-v-f', f && `ea-v-f-${f.tipo}`, e.youtube && 'ea-v-y']} id={e.id}>
+{e.ancore.map((a) => <span class="ea-anc" id={a}></span>)}
+<div class="ea-v-t">
+<h5 class="se ea-v-n">{e.titolo}</h5>
+<p class:list={['ea-v-m', !quando && !dove && 'vh']}>
+<time datetime={d.iso} class:list={[!quando && 'vh']}><Icon nome="calendar" />{maiuscola(quando ?? d.estesa)}</time>
+{dove && <span><Icon nome="map-pin" />{dove}</span>}
+</p>
+{e.descrizione && <p class="ea-v-d">{e.descrizione}</p>}
+{(e.youtube || e.link) && (
+<p class="ea-v-a">
+{e.youtube && <a class="ea-vid" href={`https://www.youtube.com/watch?v=${e.youtube}`} rel="noopener"><span class="ea-vid-c"><Icon nome="play" /></span><span>Guarda il video<span class="vh">: {e.titolo}</span><small>su YouTube</small></span><Icon nome="arrow-up-right" class="ar" /></a>}
+{e.link && <a class="tl" href={e.link} rel={esterno ? 'noopener' : undefined}>{e.etichetta_link ?? 'Scopri di più'}<Icon nome={esterno ? 'arrow-up-right' : 'arrow-right'} class="ar" /></a>}
+</p>
+)}
+</div>
+{f && (
+<figure class:list={['ea-v-i', `ea-v-${f.tipo}`]}>
+{ingrandita
+  ? <a class="ea-v-z" href={ingrandita.src} style={`aspect-ratio: ${formato}`}><Foto file={f.file} alt={f.alt} larghezze={[360, 540, 720]} sizes="(min-width: 900px) 360px, (min-width: 640px) 44vw, 92vw" /><span class="ea-v-zl"><Icon nome="zoom-in" />Ingrandisci<span class="vh"> il ritaglio</span></span></a>
+  : <div class="ea-v-q" style={`aspect-ratio: ${formato}`}><Foto file={f.file} alt={f.alt} larghezze={[360, 540, 720]} sizes="(min-width: 900px) 360px, (min-width: 640px) 44vw, 92vw" style={f.posizione ? `object-position: ${f.posizione}` : undefined} /></div>}
+{didascalia && <figcaption class="cap">{didascalia}</figcaption>}
+</figure>
+)}
+</li>

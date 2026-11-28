@@ -1,0 +1,19 @@
+---
+// Una foto dell'archivio di /la-scuola: ritaglio a cerchio, ad arco o a card, didascalia vera,
+// link al file grande (niente JS: l'ingrandimento è il file stesso).
+import Foto from './Foto.astro';
+import { trovaFoto } from '../lib/foto';
+
+interface Props {
+  foto: { file: string; alt: string; forma: 'cerchio' | 'arco' | 'card'; didascalia?: string; posizione?: string };
+  sizes: string;
+  larghezze?: number[];
+  class?: string;
+}
+const { foto, sizes, larghezze = [320, 480, 720], class: classe } = Astro.props;
+const grande = trovaFoto(foto.file);
+---
+<figure class:list={['ls-f', `ls-${foto.forma}`, classe, 'rv']}>
+<a href={grande.src} style={foto.posizione ? `--pos: ${foto.posizione}` : undefined}><Foto file={foto.file} alt={foto.alt} larghezze={larghezze} sizes={sizes} /><span class="vh">Apri la foto a grandezza piena</span></a>
+{foto.didascalia && <figcaption class="cap">{foto.didascalia}</figcaption>}
+</figure>

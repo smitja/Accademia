@@ -1,0 +1,113 @@
+---
+// Pagina /eventi: prossimi appuntamenti come locandine, poi l'archivio per decennio e anno.
+// Le vecchie ancore numeriche (/eventi#1855566642) restano valide: EventiVoce le rende come id veri.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PulsanteChiama from '../components/PulsanteChiama.astro';
+import EventiLocandina from '../components/EventiLocandina.astro';
+import EventiVoce from '../components/EventiVoce.astro';
+import { eventi, contatti } from '../lib/dati';
+import { leggiData } from '../lib/eventi';
+import { eventoJsonLd } from '../lib/strutturati';
+import '../styles/pagine/eventi.css';
+
+const { prossimi, passati } = await eventi();
+const c = await contatti();
+
+// Archivio: decennio -> anno -> voci, dal più recente.
+type Voce = (typeof passati)[number];
+const decenni: { decennio: number; anni: { anno: number; voci: Voce[] }[] }[] = [];
+for (const e of passati) {
+  const anno = leggiData(e.data.data).anno;
+  const decennio = Math.floor(anno / 10) * 10;
+  let d = decenni.find((x) => x.decennio === decennio);
+  if (!d) decenni.push((d = { decennio, anni: [] }));
+  let a = d.anni.find((x) => x.anno === anno);
+  if (!a) d.anni.push((a = { anno, voci: [] }));
+  a.voci.push(e);
+}
+const tuttiAnni = decenni.flatMap((d) => d.anni.map((a) => a.anno));
+const primo = Math.min(...tuttiAnni);
+const ultimo = Math.max(...tuttiAnni);
+---
+<Base
+  titolo="Eventi e concerti a Latina | Accademia Moderna Musica &amp; Musica"
+  descrizione="I prossimi concerti dell'Accademia a Latina e l'archivio dal 1996: saggi, festival, concorsi, masterclass e allievi ospiti in televisione."
+  pagina="eventi"
+  chiusura="compatta"
+  occhielloChiusura="Iscrizioni e informazioni"
+  testoChiusura="La segreteria ti aiuta a scegliere il corso. Ogni anno gli allievi salgono sul palco del saggio di fine anno."
+  jsonld={prossimi.map((e) => eventoJsonLd(Astro.site!, e.data))}
+>
+<section class="sec ea-top">
+<span class="ring px" aria-hidden="true"></span>
+<div class="w ea-top-in">
+<p class="ey">Eventi · concerti e spettacoli</p>
+<h1 class="se h1">Ci vediamo <span class="mk">sul palco.</span></h1>
+<p class="lead">I prossimi appuntamenti dell'Accademia e l'archivio di quello che abbiamo portato in scena, a Latina e non solo.</p>
+<p class="ea-salti">
+<a class="tl" href="#prossimi">Prossimi appuntamenti<Icon nome="arrow-down" class="ar" /></a>
+<a class="tl" href="#archivio">Archivio dal {primo}<Icon nome="arrow-down" class="ar" /></a>
+</p>
+</div>
+</section>
+
+<section class="sec ea-pr" id="prossimi" aria-labelledby="ea-pr-t">
+<div class="w">
+<h2 class="se ea-h2" id="ea-pr-t">Prossimi appuntamenti</h2>
+{prossimi.length > 0 && (
+<ul class="ea-locs">
+{prossimi.map((e) => <EventiLocandina evento={e.data} />)}
+</ul>
+)}
+{prossimi.length === 0 && (
+<div class="ea-vuoto">
+<span class="bd" aria-hidden="true"><Icon nome="calendar" /></span>
+<h3 class="se">Nessuna data in calendario, per ora.</h3>
+<p>Stiamo preparando i prossimi concerti. Chiama la segreteria: ti diciamo quando si torna in scena.</p>
+<PulsanteChiama />
+</div>
+)}
+<p class="ea-pr-n">Per informazioni sugli eventi chiedi in segreteria: <a class="und nb" href={c.tel}>{c.telefono.visibile}</a>.</p>
+</div>
+</section>
+
+<section class="sec ea-ar" id="archivio" aria-labelledby="ea-ar-t">
+<div class="w">
+<div class="ea-ar-h">
+<div>
+<h2 class="se h2" id="ea-ar-t">L'archivio, <span class="mk">anno per anno.</span></h2>
+<p class="lead">Concerti in piazza, festival, concorsi, masterclass, allievi in televisione: {passati.length} momenti della scuola, dal {primo} al {ultimo}.</p>
+</div>
+<nav class="ea-ix" id="indice-anni" aria-label="Archivio per anno">
+<p class="sub">Vai all'anno</p>
+{decenni.map((d) => (
+<div class="ea-ix-r">
+<a class="ea-ix-d" href={`#anni-${d.decennio}`}>Anni {d.decennio}</a>
+<ul class="ea-ix-a">
+{d.anni.map((a) => <li><a href={`#anno-${a.anno}`}>{a.anno}</a></li>)}
+</ul>
+</div>
+))}
+</nav>
+</div>
+
+{decenni.map((d) => (
+<section class="ea-dec" id={`anni-${d.decennio}`} aria-labelledby={`ea-d-${d.decennio}`}>
+<h3 class="ea-dec-t" id={`ea-d-${d.decennio}`}>Anni {d.decennio}</h3>
+{d.anni.map((a) => (
+<div class="ea-anno" id={`anno-${a.anno}`}>
+<div class="ea-anno-h"><h4 class="se">{a.anno}</h4></div>
+<ul class="ea-voci">
+{a.voci.map((e) => <EventiVoce evento={e.data} />)}
+</ul>
+</div>
+))}
+</section>
+))}
+<p class="ea-fine"><a class="tl" href="#indice-anni">Torna all'indice degli anni<Icon nome="arrow-up" class="ar" /></a></p>
+</div>
+</section>
+
+<Fragment slot="titolo-chiusura">Il prossimo saggio <span class="mk">potrebbe essere tuo.</span></Fragment>
+</Base>

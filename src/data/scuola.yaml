@@ -6,3 +6,195 @@ numeri:
   - { valore: 20, icona: graduation-cap, testo: "docenti professionisti" }
   - { valore: 46, icona: trophy, testo: "vincitori di concorsi nazionali e internazionali" }
 fonte: https://www.latinamusicaemusica.it/
+
+# ---------------------------------------------------------------------------------------------
+# Da qui in giù: pagina /la-scuola.
+# ---------------------------------------------------------------------------------------------
+
+# La frase grande con i numeri. {1}, {2}, {3}, {4} sono i valori di "numeri" qui sopra, nell'ordine
+# in cui sono scritti lassù: il numero si cambia in un posto solo e si aggiorna anche in homepage.
+frase_numeri: "Dal {1} abbiamo formato oltre {2} allievi. {4} di loro hanno vinto concorsi nazionali e internazionali. Oggi insegnano qui {3} docenti."
+
+# Linea del tempo. Solo fatti scritti sul sito attuale, con l'anno scritto.
+# rilievo: true mette l'anno nel cerchio. link è facoltativo.
+storia:
+  - anno: "1992"
+    titolo: "Nasce l'Accademia"
+    testo: "Il professor Roberto Rogato fonda a Latina l'Accademia Moderna Musica & Musica."
+    rilievo: true
+    fonte: https://www.latinamusicaemusica.it/accademia-musica
+  - anno: "1997"
+    titolo: "Primi a Casarza Ligure"
+    testo: "Gli allievi primi classificati al Concorso Internazionale di Casarza Ligure suonano in Piazza del Popolo, a Pontinia."
+    link: { href: "/eventi#1576484713", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2002"
+    titolo: "Il riconoscimento di Comune e Provincia"
+    testo: "Il Comune e la Provincia di Latina riconoscono la scuola come «Istituto di particolare valore artistico e culturale» (Prot. N. 98 del 19/11/2002)."
+    rilievo: true
+    fonte: https://www.latinamusicaemusica.it/
+  - anno: "2003"
+    titolo: "Sedici borse di studio"
+    testo: "Vanno agli allievi delle scuole elementari di Latina che vincono «Tempo di Musica», il concorso indetto dall'Accademia."
+    link: { href: "/eventi#1200818328", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2008"
+    titolo: "La decima edizione del festival"
+    testo: "L'Accademia indice e organizza a Sabaudia la decima edizione del festival «Voci Musica & Spettacolo», con il Comune, la Provincia di Latina e la Regione Lazio."
+    link: { href: "/eventi#1756498212", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2012"
+    titolo: "Gli allievi in televisione"
+    testo: "Due allievi dell'Accademia, di 11 e 12 anni, sono ospiti de «I Fatti Vostri», su Rai Due."
+    link: { href: "/eventi#1484610293", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2013"
+    titolo: "L'accreditamento della University of West London"
+    testo: "L'Accademia viene accreditata per preparare alle certificazioni internazionali della University of West London, riconosciute nel quadro europeo delle qualifiche (EQF), con esami in sede. Nello stesso anno festeggia vent'anni di attività con un concerto del Coro-Orchestra al Teatro Ponchielli di Latina."
+    rilievo: true
+    link: { href: "/certificazioni", etichetta: "Scopri le certificazioni" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2016"
+    titolo: "Area Sanremo fa tappa a Latina"
+    testo: "Il 16 e 17 settembre, in esclusiva per il Lazio: stage e audizioni per cantanti e gruppi."
+    link: { href: "/eventi#1793200145", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2019"
+    titolo: "Oltre 200 esibizioni in quattro giorni"
+    testo: "I saggi di fine anno si tengono per quattro giorni al Teatro Ponchielli di Latina."
+    link: { href: "/eventi#1816068974", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+  - anno: "2022"
+    titolo: "Il 31° saggio di fine anno"
+    testo: "Si tiene all'Auditorium Sante Palumbo del Circolo Cittadino, in Piazza del Popolo a Latina. A settembre, quarta edizione del concorso «Musica per Tutti», con borse di studio per 5.000 euro."
+    link: { href: "/eventi#1680841892", etichetta: "Nell'archivio eventi" }
+    fonte: https://www.latinamusicaemusica.it/eventi
+
+# Riconoscimenti e collaborazioni. stile: scuro, celeste, bianco. L'ordine è quello della griglia:
+# la prima voce occupa la colonna grande a sinistra, la quarta la riga intera in basso.
+riconoscimenti:
+  - etichetta: "Concorsi"
+    titolo: "Prima classificata ai concorsi musicali di"
+    luoghi: ["Ascoli Piceno", "Potenza", "Roma", "Latina", "Gavignano", "Casarza Ligure"]
+    nota: "A Casarza Ligure, al concorso internazionale."
+    stile: scuro
+    fonte: https://www.latinamusicaemusica.it/accademia-musica
+  - etichetta: "Televisione"
+    titolo: "Ospiti di Rai e Mediaset"
+    testo: "Le due reti hanno ospitato più volte gli allievi dell'Accademia nelle loro trasmissioni."
+    icona: tv
+    stile: celeste
+    fonte: https://www.latinamusicaemusica.it/
+  - etichetta: "Scambi culturali"
+    titolo: "Con scuole di musica italiane e internazionali"
+    testo: "Strumentazione professionale e risultati degli allievi hanno reso l'Accademia partner di altre scuole di musica, in Italia e all'estero."
+    icona: globe
+    stile: bianco
+    fonte: https://www.latinamusicaemusica.it/accademia-musica
+  - etichetta: "Edizioni e produzioni"
+    titolo: "MusicaItalia e le pubblicazioni didattiche"
+    testo: "MusicaItalia, organizzazione di operatori dello spettacolo del centro Italia, affianca la scuola e apre agli allievi la sua struttura produttiva: un contatto con il mondo del lavoro già durante gli studi. L'Accademia pubblica anche metodi didattici, manuali, CD e CD-ROM."
+    icona: book-open
+    stile: celeste
+    fonte: https://www.latinamusicaemusica.it/accademia-musica
+
+# La sede. L'indirizzo e gli orari vengono da contatti.yaml.
+sede:
+  testo: "Le aule hanno strumentazione professionale: a lezione suoni con gli strumenti e le attrezzature della scuola."
+  cifre:
+    - { valore: "2", etichetta: "sedi" }
+    - { valore: "400", etichetta: "metri quadrati in tutto" }
+    - { valore: "11", etichetta: "aule attrezzate" }
+  segnaposto_foto: "[FOTO DELLA SEDE E DELLE AULE: da ricevere dalla scuola]"
+  fonte: https://www.latinamusicaemusica.it/
+
+# I docenti. Il sito attuale non ne nomina nessuno: finché non arrivano profili e ritratti resta il segnaposto.
+docenti:
+  testo: "{3} docenti, musicisti e insegnanti professionisti. Le lezioni sono individuali: lavori da solo con il tuo insegnante, dalle prime note alla specializzazione."
+  segnaposto: "[PROFILI E RITRATTI DEI DOCENTI: da ricevere dalla scuola]"
+  fonte: https://www.latinamusicaemusica.it/
+
+# Archivio fotografico. file è relativo a src/assets/. forma: cerchio, arco, card.
+# Le prime otto con in_evidenza: true occupano i posti del mosaico grande, in quest'ordine:
+# larga, cerchio, card, arco, card, cerchio, larga, arco. Le altre vanno nella griglia piccola.
+# Le foto panoramiche (più larghe che alte di 2 a 1) vanno solo al primo o al settimo posto,
+# gli unici abbastanza bassi da non ingrandirle oltre la loro misura reale (980 px).
+# posizione: il punto della foto da tenere nel ritaglio (orizzontale e verticale, in percentuale).
+# Gli alt descrivono quello che si vede davvero (quelli del vecchio sito erano spesso sbagliati).
+archivio:
+  - file: archivio/archivio-113.jpg
+    alt: "Il palco di un teatro visto dalla platea: il coro in piedi sul fondo, l'orchestra dei ragazzi seduta, il direttore al centro"
+    didascalia: "Coro e orchestra degli allievi in teatro."
+    forma: card
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-131.jpg
+    alt: "Un adulto e una ragazza seduti al pianoforte a coda, visti di spalle; sullo schermo la scritta 25° Saggio di Fine Anno"
+    didascalia: "In due al pianoforte a coda."
+    forma: cerchio
+    posizione: "6% 50%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-120.jpg
+    alt: "Il palco del saggio: un pianista di spalle al pianoforte a coda e una violinista in piedi; sullo schermo il marchio Musica & Musica e la scritta 25° Saggio di Fine Anno, Teatro Ponchielli, 5-6-7-8 luglio 2016"
+    didascalia: "25° Saggio di fine anno, Teatro Ponchielli, luglio 2016."
+    forma: card
+    posizione: "20% 30%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-123.jpg
+    alt: "Un ragazzo canta al microfono, di profilo, sotto una luce blu"
+    didascalia: "Voce, sotto le luci."
+    forma: arco
+    posizione: "84% 50%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-130.jpg
+    alt: "Un gruppo sul palco del saggio: una cantante in abito rosso, un bassista, un chitarrista e un batterista"
+    didascalia: "Musica d'insieme al saggio del 2016."
+    forma: card
+    posizione: "50% 40%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-129.jpg
+    alt: "La platea piena vista dal fondo della sala; sul palco illuminato, due cantanti"
+    didascalia: "Platea piena, due voci sul palco."
+    forma: cerchio
+    posizione: "48% 50%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-111.jpg
+    alt: "Foto in bianco e nero: il direttore di spalle, con il braccio alzato, davanti al coro e all'orchestra"
+    didascalia: "Il direttore davanti a coro e orchestra."
+    forma: card
+    posizione: "46% 50%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-127.jpg
+    alt: "Un ragazzo canta al microfono al centro del palco; dietro di lui, batteria e pianoforte"
+    didascalia: "Voce solista."
+    forma: arco
+    posizione: "50% 50%"
+    in_evidenza: true
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-138.jpg
+    alt: "Quattro musicisti seduti sul palco: una cantante, due chitarristi e un batterista"
+    didascalia: "Quartetto con voce e chitarre."
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-118.jpg
+    alt: "Prova sul palco: una ragazza e un ragazzo con le chitarre elettriche, una cantante al microfono, la batteria al centro"
+    didascalia: "Prove sul palco."
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-137.jpg
+    alt: "Un gruppo di ragazzi sul palco con due chitarre elettriche, basso e batteria"
+    didascalia: "Un gruppo al saggio del 2016."
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-116.jpg
+    alt: "Dieci persone sedute sul bordo di un palco, in posa per una foto di gruppo"
+    didascalia: "Foto di gruppo sul bordo del palco."
+    fonte: https://www.latinamusicaemusica.it/gallery
+  - file: archivio/archivio-117.jpg
+    alt: "Undici persone in posa sul palco a fine spettacolo, davanti a uno schermo"
+    didascalia: "I saluti a fine spettacolo."
+    posizione: "50% 30%"
+    fonte: https://www.latinamusicaemusica.it/gallery
