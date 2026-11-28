@@ -1,0 +1,10 @@
+/* Pagina 404 */
+.nf{overflow:hidden;background:var(--sky)}
+.nf-in{position:relative;max-width:1280px;min-height:clamp(380px,36cqw,520px);display:flex;flex-direction:column;justify-content:center}
+.nf h1{font-size:clamp(44px,6.1cqw,88px);margin-bottom:.34em}
+.nf .lead{margin-bottom:34px}
+.nf .ring{width:min(57cqw,830px);right:max(-12cqw,-175px);top:50%;translate:0 -50%}
+@container page (max-width:900px){
+.nf .ring{width:120%;right:-60%}
+.nf .cta .b{flex:1 1 100%}
+}

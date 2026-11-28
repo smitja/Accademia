@@ -16,7 +16,7 @@ const scelta = voci.find((v) => v.toLowerCase() === (interesse ?? '').toLowerCas
 {MODO_MODULO === 'inattivo' ? (
   <div class="ok">
     <p class="fm-t">Preferisci scrivere?</p>
-    <p class="mu">Il modulo non è ancora attivo. Chiama lo <a class="und" href={c.tel}>{c.telefono.visibile}</a> o scrivi a <a class="und" href={`mailto:${c.email}`}>{c.email}</a>.</p>
+    <p class="mu">Il modulo non è ancora attivo. Chiama lo <a class="und nb" href={c.tel}>{c.telefono.visibile}</a> o scrivi a <a class="und" href={`mailto:${c.email}`}>{c.email}</a>.</p>
   </div>
 ) : (
 <form novalidate data-form data-modo={MODO_MODULO} action={FORM_ENDPOINT || undefined} method="post">

@@ -1,0 +1,9 @@
+# Generato da npm run redirect. Non modificare a mano: cambia src/data/redirect.yaml.
+/accademia-musica  /la-scuola  301
+/gallery  /la-scuola#archivio  301
+/corsi-musicali  /corsi#come-funziona  301
+/strumenti-musicali  /corsi  301
+/corsi-di-canto  /corsi/canto  301
+/corsi-di-canto-riconosciuti-lmc  /certificazioni#canto  301
+/riconoscimento-lcm-e-rgt  /certificazioni#esami  301
+/corsi-adulti-e-bambini  /percorsi  301

@@ -1,0 +1,29 @@
+# Generato da npm run redirect. Non modificare a mano: cambia src/data/redirect.yaml.
+RewriteEngine On
+
+# Redirect 301 dai vecchi indirizzi (NE conserva il # delle ancore).
+RewriteRule ^accademia-musica/?$ /la-scuola [R=301,L,NE]
+RewriteRule ^gallery/?$ /la-scuola#archivio [R=301,L,NE]
+RewriteRule ^corsi-musicali/?$ /corsi#come-funziona [R=301,L,NE]
+RewriteRule ^strumenti-musicali/?$ /corsi [R=301,L,NE]
+RewriteRule ^corsi-di-canto/?$ /corsi/canto [R=301,L,NE]
+RewriteRule ^corsi-di-canto-riconosciuti-lmc/?$ /certificazioni#canto [R=301,L,NE]
+RewriteRule ^riconoscimento-lcm-e-rgt/?$ /certificazioni#esami [R=301,L,NE]
+RewriteRule ^corsi-adulti-e-bambini/?$ /percorsi [R=301,L,NE]
+
+# Indirizzi senza barra finale: /corsi serve corsi/index.html.
+DirectorySlash Off
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ $1/index.html [L]
+RewriteCond %{THE_REQUEST} \s/+(.+)/\s
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(avif|webp|jpg|png|woff2|css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

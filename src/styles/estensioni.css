@@ -37,3 +37,19 @@
 .fc{display:flex;flex-direction:column;align-items:stretch;gap:28px}
 .fc-a{justify-self:auto}
 }
+
+/* Non andare a capo (numeri di telefono, date). */
+.nb{white-space:nowrap}
+
+/* Titolo di pagina interna: stessa scala dell'H1 della homepage. */
+.h1{font-size:clamp(44px,6.1cqw,88px)}
+
+/* Briciole di pane. */
+.bc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px;font-size:14px;color:var(--mu)}
+.bc a{display:inline-flex;align-items:center;min-height:44px}
+.bc [aria-current]{color:var(--ink);font-weight:500}
+@media (hover:hover){.bc a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+
+@container page (max-width:900px){
+.h1{font-size:clamp(44px,13cqw,72px)}
+}

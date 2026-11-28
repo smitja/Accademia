@@ -1,0 +1,70 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build:anteprima",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/accademia-musica",
+      "destination": "/la-scuola",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery",
+      "destination": "/la-scuola#archivio",
+      "statusCode": 301
+    },
+    {
+      "source": "/corsi-musicali",
+      "destination": "/corsi#come-funziona",
+      "statusCode": 301
+    },
+    {
+      "source": "/strumenti-musicali",
+      "destination": "/corsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/corsi-di-canto",
+      "destination": "/corsi/canto",
+      "statusCode": 301
+    },
+    {
+      "source": "/corsi-di-canto-riconosciuti-lmc",
+      "destination": "/certificazioni#canto",
+      "statusCode": 301
+    },
+    {
+      "source": "/riconoscimento-lcm-e-rgt",
+      "destination": "/certificazioni#esami",
+      "statusCode": 301
+    },
+    {
+      "source": "/corsi-adulti-e-bambini",
+      "destination": "/percorsi",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

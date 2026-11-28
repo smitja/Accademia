@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Freccia from '../components/Freccia.astro';
+import PulsanteChiama from '../components/PulsanteChiama.astro';
+import '../styles/pagine/404.css';
+---
+<Base
+  titolo="Pagina non trovata | Accademia Moderna Musica &amp; Musica, Latina"
+  descrizione="La pagina che cerchi non esiste o ha cambiato indirizzo. Riparti dai corsi, dai percorsi o chiama la segreteria."
+  chiusura="nessuna"
+  pagina="404"
+  noindex
+>
+<section class="sec nf">
+<span class="ring" aria-hidden="true"></span>
+<div class="w nf-in">
+<p class="ey">Pagina non trovata</p>
+<h1 class="se">Qui la musica <span class="mk">non suona.</span></h1>
+<p class="lead">La pagina che cerchi non esiste o ha cambiato indirizzo. Riparti da qui, oppure chiama: ti aiutiamo noi.</p>
+<div class="cta">
+<a class="b b-k" href="/corsi">Tutti i corsi<Freccia /></a>
+<a class="b b-o" href="/">Torna alla home</a>
+<PulsanteChiama />
+</div>
+</div>
+</section>
+</Base>
