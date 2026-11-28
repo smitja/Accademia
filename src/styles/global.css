@@ -19,3 +19,4 @@
 @import './responsive.css';
 /* Estensioni del sistema per le pagine interne: sempre dopo il sorgente. */
 @import './estensioni.css';
+@import './temi.css';

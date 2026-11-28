@@ -1,0 +1,35 @@
+/* Varianti di colore per la presentazione al cliente.
+   1 (predefinita): la palette approvata, nessuna regola qui.
+   2 "Azzurro": l'azzurro identitario del sito attuale (#007DC6) su header e hero; il celeste diventa una tinta di quell'azzurro.
+      Sui fondi con testo si usa #006FB3, la stessa tinta un poco più profonda: avorio su #007DC6 dà 4,09:1, su #006FB3 4,95:1 (AA).
+   3 "Spartito": inchiostro e avorio restano, il celeste diventa un rosa sabbia caldo, da carta di spartito.
+   Si attivano con i tasti 1, 2, 3 (src/scripts/tema.js), solo nella build di anteprima.
+   La variante 1 non ha regole: la homepage resta identica al riferimento. */
+
+/* Passaggio morbido tra le varianti (solo durante il cambio, solo se il movimento è consentito). */
+@media (prefers-reduced-motion:no-preference){
+.cambio-tema .mm,.cambio-tema .mm *{transition:background-color .45s var(--e),color .45s var(--e),border-color .45s var(--e),box-shadow .45s var(--e)!important}
+}
+
+/* 2 · Azzurro ------------------------------------------------------------ */
+:root[data-tema="2"]{--sky:#D5E7F5;--az:#006FB3;--az-scuro:#005A92}
+[data-tema="2"] .hd{background:rgba(0,111,179,.97);border-bottom-color:var(--az-scuro);color:var(--iv)}
+[data-tema="2"] .hd .st,[data-tema="2"] .mnav small{color:var(--iv)}
+[data-tema="2"] .hd .dot:not(.on){background:#A9C6DA}
+[data-tema="2"] .mnav{border-top-color:rgba(247,246,242,.28)}
+[data-tema="2"] .hero{background:var(--az);color:var(--iv)}
+[data-tema="2"] .hero-ph{background:#0A5E95}
+[data-tema="2"] .hero .b-k{background:var(--iv);color:var(--ink)}
+[data-tema="2"] .hero .b-o{box-shadow:inset 0 0 0 1.5px var(--iv);color:var(--iv)}
+@media (hover:hover){
+[data-tema="2"] .hero .b-k:hover{background:#fff}
+[data-tema="2"] .hero .b-o:hover{background:var(--iv);color:var(--ink)}
+}
+
+/* 3 · Spartito ----------------------------------------------------------- */
+:root[data-tema="3"]{--sky:#F1DFD0;--iv:#FAF7F1;--ln:#DDD3CA}
+[data-tema="3"] body{background:#FAF7F1}
+[data-tema="3"] .hd{background:rgba(250,247,241,.93)}
+[data-tema="3"] .hero-ph,[data-tema="3"] .pe-pt-c{background:#E6CCB9}
+[data-tema="3"] .pe-bam .pe-inf{border-top-color:#DCC3B0}
+[data-tema="3"] .ce-tb tbody tr+tr,[data-tema="3"] .ce-tb tbody tr+tr>*{border-top-color:#ECE3DA}

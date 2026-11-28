@@ -7,6 +7,7 @@ import { copia } from './copia.js';
 import { scala } from './scala.js';
 import { contatori } from './contatori.js';
 import { puntatore } from './puntatore.js';
+import { tema } from './tema.js';
 
 function avvia(root) {
   if (!root || root.__mm) return;
@@ -18,7 +19,7 @@ function avvia(root) {
     calm: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     fine: window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches,
   };
-  [segreteria, menu, percorsi, modulo, copia, scala, contatori, puntatore].forEach((f) => {
+  [segreteria, menu, percorsi, modulo, copia, scala, contatori, puntatore, tema].forEach((f) => {
     try { f(ctx); } catch (e) { console.error(e); }
   });
 }

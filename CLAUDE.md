@@ -112,6 +112,14 @@ Altri colori presenti nel sorgente (non tokenizzati, usali così): `#fff` superf
 
 Dopo ogni modifica ai dati serve una nuova build (o una nuova pubblicazione sull'hosting).
 
+## Varianti di colore (solo anteprima)
+
+Per la presentazione al cliente, nella build di anteprima e in sviluppo i tasti **1, 2, 3** cambiano palette, senza nessun controllo a schermo (`src/scripts/tema.js`, `src/styles/temi.css`). La scelta resta tra una pagina e l'altra (localStorage); digitare nei campi del modulo non cambia tema. In produzione non è attivo.
+- **1** predefinita: palette approvata. `temi.css` non ha regole per lei, quindi la homepage resta identica al riferimento.
+- **2** Azzurro: l'azzurro dell'header del sito attuale (#007DC6) su header e hero, celeste sostituito da una tinta di quell'azzurro (#D5E7F5). Sui fondi con testo si usa #006FB3 (avorio 4,95:1); #007DC6 con avorio arriva a 4,09:1, sotto AA.
+- **3** Spartito: inchiostro invariato, celeste sostituito da un rosa sabbia (#F1DFD0), avorio più caldo (#FAF7F1).
+Se una pagina nuova scrive a mano una sfumatura di celeste, aggiungere in `temi.css` la regola per le varianti 2 e 3.
+
 ## Ambiente e messa online
 
 Variabili (vedi `.env.example`):
