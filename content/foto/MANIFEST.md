@@ -11,7 +11,7 @@ Inventario delle immagini del sito attuale https://www.latinamusicaemusica.it/ (
 
 ## Sintesi onesta
 
-- Le uniche foto reali della scuola sono le 30 di `archivio/` (quasi tutte del 25° Saggio di Fine Anno, Teatro Ponchielli, luglio 2016, più alcune precedenti) e alcune di `eventi/` (091, 097, 100, 107, saggio-luglio-2022, 1).
+- Le uniche foto reali della scuola sono le 30 di `archivio/` (in 9, cioè 120, 124, 128, 130, 131, 136, 137, 138 e 139, sullo schermo del palco si legge in tutto o in parte "25° Saggio di Fine Anno, Teatro Ponchielli, 5-6-7-8 Luglio 2016"; le altre non hanno data né didascalia) e alcune di `eventi/` (091, 097, 100, 107, saggio-luglio-2022, 1).
 - Tutte le 55 immagini di `sezioni/` hanno aspetto da banca immagini (luce da studio, soggetti generici, nessun logo o ambiente della scuola). Due casi incerti: `sezioni-078.jpg` (prova d'orchestra giovanile) e `sezioni-10.jpg` (troppo piccola per giudicare).
 - Non esiste nessuna foto delle aule, della sede, della segreteria, dei docenti in posa o di una lezione individuale reale.
 - Risoluzione massima disponibile delle foto reali: 980 px sul lato lungo (una sola è 768x1024). Per testate a tutta larghezza servono nuovi scatti o gli originali della scuola.

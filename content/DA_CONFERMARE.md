@@ -54,3 +54,23 @@ Regola per chi scrive le nuove pagine: dove serve uno di questi dati usare il se
 - [ ] **Logo** · segnaposto: `[LOGO VETTORIALE]` · cosa dice il sito: il logo è un PNG 300x118 (`foto/loghi/logo-002-accademia.png`) · cosa manca: file vettoriale, colori ufficiali, regole d'uso.
 - [ ] **Loghi di terzi e ritagli stampa** · segnaposto: `[AUTORIZZAZIONE ALL'USO]` · cosa dice il sito: la home mostra una striscia con i loghi LCM, RGT, AKAMU, AssoArtisti e Canale 5; /eventi usa ritagli di Editoriale Oggi, Latina Oggi, La Provincia e un fermo immagine TGR · cosa manca: conferma del diritto d'uso di ciascuno e dell'attualità dei rapporti (AKAMU, AssoArtisti, Canale 5).
 - [ ] **Didascalie segnaposto** · segnaposto: `[DIDASCALIA FOTO]` · cosa dice il sito: slider e gallerie contengono i testi del builder mai compilati ("Slide title", "Write your caption here", "Button", "Photo By: John Doe", "Titolo diapositiva", "Scrivi qui la tua didascalia", "Pulsante"); le 30 foto di /gallery non hanno didascalia né data · cosa manca: per ogni foto evento, anno e luogo.
+
+## Segnaposto presenti nel nuovo sito
+
+Testo esatto dei segnaposto che compaiono nelle pagine. `npm run controlli` verifica che ognuno sia elencato qui.
+Quando la scuola fornisce il dato: sostituire il segnaposto nel file indicato e togliere la riga.
+
+| Segnaposto | Dove | Tema sopra |
+|---|---|---|
+| `[ETÀ MINIMA E ORARI: da confermare con la scuola]` | `src/data/percorsi.yaml` (bambini), homepage e /percorsi | Età minima dei bambini |
+| `[PROFILI E RITRATTI DEI DOCENTI: da ricevere dalla scuola]` | homepage, /la-scuola | Profili e ritratti dei docenti |
+| `[INFORMATIVA PRIVACY DEL MODULO: da collegare]` | `src/components/ModuloContatti.astro` | Informativa privacy del modulo |
+| `[INDIRIZZO DELLA SECONDA SEDE]` | `src/data/contatti.yaml` | Indirizzo della seconda sede |
+
+## Punti aggiunti in fase di progetto
+
+- [ ] **Eventi del 12 dicembre 2026 e del 3 gennaio 2027** · presenti nella homepage approvata (Concerto degli allievi; Dario Rogato 5tet, Piazza del Popolo) ma non sul sito attuale · confermare date, orari, luogo e link al programma del Comune.
+- [ ] **Foto provvisorie generate** · hero, percorso bambini e le quattro card (pianoforte, chitarra, canto, batteria) in `src/assets/provvisorie/` · sostituire con foto reali della scuola o confermarne l'uso. Non esistono foto reali di aule, sede o lezioni.
+- [ ] **Marchio vettoriale** · oggi PNG 300x118 · salvare il vettoriale come `src/assets/brand/logo.svg`.
+- [ ] **Endpoint del modulo** · servizio che riceve le richieste (variabile `PUBLIC_FORM_ENDPOINT`) · senza endpoint in produzione il modulo non invia.
+- [ ] **Hosting definitivo e dominio canonico** · anteprima su Vercel; redirect pronti anche per Netlify/Cloudflare e Apache.
