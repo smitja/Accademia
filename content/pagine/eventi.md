@@ -127,7 +127,7 @@ Organizzazione affidata alla nostra Accademia.
 - altre_ancore: []
 - data_nel_testo: "2016"
 - luogo: "non indicato"
-- media: YouTube id `PenrP0ujyDk` (https://www.youtube.com/embed/PenrP0ujyDk)
+- media: YouTube id `PenrP0ujyDk` (https://www.youtube.com/embed/PenrP0ujyDk) · titolo (da oEmbed YouTube): "Elisa Sellan canta con Edoardo Vianello" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
 - nota: titolo originale: [H2] · riga 1821910241 · visibile su: tutti
 
 2016 l’allieva Elisa Sellan collabora, in forma stabile, nel coro di Edoardo Vianello.
@@ -271,7 +271,7 @@ Organizzazione affidata alla nostra Accademia.
 - altre_ancore: []
 - data_nel_testo: "2012"
 - luogo: "non indicato"
-- media: YouTube id `Dx-SK53omMI` (https://www.youtube.com/embed/Dx-SK53omMI)
+- media: YouTube id `Dx-SK53omMI` (https://www.youtube.com/embed/Dx-SK53omMI) · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
 - nota: titolo originale: [H2] · riga 1628552597 · visibile su: tutti
 
 2012: Viene trasmesso su Canale Italia il video dell’allievo Dario Rogato che, suonando più strumenti, esegue “Sweet Home Alabama” dei Lynyrd Skynyrd.
@@ -283,7 +283,7 @@ Organizzazione affidata alla nostra Accademia.
 - altre_ancore: [1530161476, 1944019217]
 - data_nel_testo: "2012"
 - luogo: "non indicato"
-- media: YouTube id `VyPQ7Yzxixo` (https://www.youtube.com/embed/VyPQ7Yzxixo)
+- media: YouTube id `VyPQ7Yzxixo` (https://www.youtube.com/embed/VyPQ7Yzxixo) · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
 - nota: titolo originale: [H1] · riga 1861649153 · visibile su: mobile+desktop · copie duplicate: riga 1466600973 (visibile su: tablet)
 
 2012: l’allievo Dario Rogato, 11 anni, partecipa alla trasmissione televisiva “I Fatti Vostri” su RAI Due condotta da Giancarlo Magalli, eseguendo al pianoforte due brani di Michel Camilo: From Whitin e Caribe.
@@ -307,7 +307,7 @@ Organizzazione affidata alla nostra Accademia.
 - altre_ancore: [1624967114, 1397771433]
 - data_nel_testo: "2012"
 - luogo: "non indicato"
-- media: YouTube id `IQMnyaTLF0E` (https://www.youtube.com/embed/IQMnyaTLF0E)
+- media: YouTube id `IQMnyaTLF0E` (https://www.youtube.com/embed/IQMnyaTLF0E) · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
 - nota: titolo originale: [H1] · riga 1287075781 · visibile su: mobile+desktop · copie duplicate: riga 1468623759 (visibile su: tablet)
 
 2012: l’allievo Dario Rogato, 11 anni, partecipa alla trasmissione televisiva “MusicaItalia Schow Dance” su Canale Italia, eseguendo al pianoforte brani di Michel Camilo.
@@ -343,7 +343,7 @@ Organizzazione affidata alla nostra Accademia.
 - altre_ancore: []
 - data_nel_testo: "2011; nei mesi di maggio e giugno"
 - luogo: "non indicato"
-- media: YouTube id `rMG0ZBbENiQ` (https://www.youtube.com/embed/rMG0ZBbENiQ)
+- media: YouTube id `rMG0ZBbENiQ` (https://www.youtube.com/embed/rMG0ZBbENiQ) · titolo (da oEmbed YouTube): "Spot Sfida La Voce By MusicaItalia" · canale: Edizioni MusicaItalia (https://www.youtube.com/@EdizioniMusicaItalia)
 - nota: titolo originale: [H2] · riga 1515383685 · visibile su: tutti
 
 2011: organizza per Canale Italia il programma “Sfida la Voce”, format televisivo andato in onda nei mesi di maggio e giugno, condotto da Angelo Martini, conduttore di “Numeri Uno” su Rai Due, e da Floriana Secondi, vincitrice del Grande Fratello su Canale 5.
@@ -367,7 +367,7 @@ Organizzazione affidata alla nostra Accademia.
 - altre_ancore: []
 - data_nel_testo: "2011"
 - luogo: "non indicato"
-- media: YouTube id `k8ijWpsI-rI` (https://www.youtube.com/embed/k8ijWpsI-rI)
+- media: YouTube id `k8ijWpsI-rI` (https://www.youtube.com/embed/k8ijWpsI-rI) · titolo (da oEmbed YouTube): "Giorgia Sigolotto su Canale Italia canta Fortissimo by Musica & Musica" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
 - nota: titolo originale: [H2] · riga 1092399879 · visibile su: tutti
 
 2011: l’allieva Giorgia Sigolotto partecipa alla seconda edizione di “Ho imparato una canzone” condotta da Matilde Brandi in onda su Canale Italia.
@@ -756,11 +756,11 @@ Span-ancora del builder (id numerici, nessun link del sito li usa come bersaglio
 
 ## Incorporati
 
-- Video YouTube · id `PenrP0ujyDk` · https://www.youtube.com/embed/PenrP0ujyDk?rel=0 · riga 1821910241 · visibile su: tutti
-- Video YouTube · id `Dx-SK53omMI` · https://www.youtube.com/embed/Dx-SK53omMI · riga 1628552597 · visibile su: tutti
-- Video YouTube · id `VyPQ7Yzxixo` · https://www.youtube.com/embed/VyPQ7Yzxixo · riga 1861649153 · visibile su: mobile+desktop
-- Video YouTube · id `VyPQ7Yzxixo` · https://www.youtube.com/embed/VyPQ7Yzxixo · riga 1466600973 · visibile su: tablet
-- Video YouTube · id `IQMnyaTLF0E` · https://www.youtube.com/embed/IQMnyaTLF0E · riga 1287075781 · visibile su: mobile+desktop
-- Video YouTube · id `IQMnyaTLF0E` · https://www.youtube.com/embed/IQMnyaTLF0E · riga 1468623759 · visibile su: tablet
-- Video YouTube · id `rMG0ZBbENiQ` · https://www.youtube.com/embed/rMG0ZBbENiQ · riga 1515383685 · visibile su: tutti
-- Video YouTube · id `k8ijWpsI-rI` · https://www.youtube.com/embed/k8ijWpsI-rI · riga 1092399879 · visibile su: tutti
+- Video YouTube · id `PenrP0ujyDk` · https://www.youtube.com/embed/PenrP0ujyDk?rel=0 · riga 1821910241 · visibile su: tutti · titolo (da oEmbed YouTube): "Elisa Sellan canta con Edoardo Vianello" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
+- Video YouTube · id `Dx-SK53omMI` · https://www.youtube.com/embed/Dx-SK53omMI · riga 1628552597 · visibile su: tutti · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
+- Video YouTube · id `VyPQ7Yzxixo` · https://www.youtube.com/embed/VyPQ7Yzxixo · riga 1861649153 · visibile su: mobile+desktop · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
+- Video YouTube · id `VyPQ7Yzxixo` · https://www.youtube.com/embed/VyPQ7Yzxixo · riga 1466600973 · visibile su: tablet · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
+- Video YouTube · id `IQMnyaTLF0E` · https://www.youtube.com/embed/IQMnyaTLF0E · riga 1287075781 · visibile su: mobile+desktop · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
+- Video YouTube · id `IQMnyaTLF0E` · https://www.youtube.com/embed/IQMnyaTLF0E · riga 1468623759 · visibile su: tablet · titolo non recuperabile (oEmbed YouTube risponde 403: incorporamento disattivato o video non pubblico, da verificare)
+- Video YouTube · id `rMG0ZBbENiQ` · https://www.youtube.com/embed/rMG0ZBbENiQ · riga 1515383685 · visibile su: tutti · titolo (da oEmbed YouTube): "Spot Sfida La Voce By MusicaItalia" · canale: Edizioni MusicaItalia (https://www.youtube.com/@EdizioniMusicaItalia)
+- Video YouTube · id `k8ijWpsI-rI` · https://www.youtube.com/embed/k8ijWpsI-rI · riga 1092399879 · visibile su: tutti · titolo (da oEmbed YouTube): "Giorgia Sigolotto su Canale Italia canta Fortissimo by Musica & Musica" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)

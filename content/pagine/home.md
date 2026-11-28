@@ -123,9 +123,9 @@ Span-ancora del builder (id numerici, nessun link del sito li usa come bersaglio
 
 ## Incorporati
 
-- Video YouTube · id `XF4uslsWVm8` · https://www.youtube.com/embed/XF4uslsWVm8?rel=0 · riga 1886457408 · visibile su: tablet
-- Video YouTube · id `yU7xSdYOb18` · https://www.youtube.com/embed/yU7xSdYOb18?rel=0 · riga 1682004253 · visibile su: tablet
-- Video YouTube · id `XF4uslsWVm8` · https://www.youtube.com/embed/XF4uslsWVm8?rel=0 · riga 1999817615 · visibile su: mobile
-- Video YouTube · id `yU7xSdYOb18` · https://www.youtube.com/embed/yU7xSdYOb18 · riga 1958449109 · visibile su: mobile
-- Video YouTube usato come sfondo di colonna · id `XF4uslsWVm8` · https://www.youtube.com/watch?v=XF4uslsWVm8 · riga 1800521943 · visibile su: desktop · miniatura: https://img.youtube.com/vi/XF4uslsWVm8/0.jpg
-- Video YouTube usato come sfondo di colonna · id `yU7xSdYOb18` · https://www.youtube.com/watch?v=yU7xSdYOb18 · riga 1618643053 · visibile su: desktop · miniatura: https://img.youtube.com/vi/yU7xSdYOb18/0.jpg
+- Video YouTube · id `XF4uslsWVm8` · https://www.youtube.com/embed/XF4uslsWVm8?rel=0 · riga 1886457408 · visibile su: tablet · titolo (da oEmbed YouTube): "Musica&Musica video presentazione Accademia 2016." · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
+- Video YouTube · id `yU7xSdYOb18` · https://www.youtube.com/embed/yU7xSdYOb18?rel=0 · riga 1682004253 · visibile su: tablet · titolo (da oEmbed YouTube): "Spot  Musica&Musica" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
+- Video YouTube · id `XF4uslsWVm8` · https://www.youtube.com/embed/XF4uslsWVm8?rel=0 · riga 1999817615 · visibile su: mobile · titolo (da oEmbed YouTube): "Musica&Musica video presentazione Accademia 2016." · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
+- Video YouTube · id `yU7xSdYOb18` · https://www.youtube.com/embed/yU7xSdYOb18 · riga 1958449109 · visibile su: mobile · titolo (da oEmbed YouTube): "Spot  Musica&Musica" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
+- Video YouTube usato come sfondo di colonna · id `XF4uslsWVm8` · https://www.youtube.com/watch?v=XF4uslsWVm8 · riga 1800521943 · visibile su: desktop · miniatura: https://img.youtube.com/vi/XF4uslsWVm8/0.jpg · titolo (da oEmbed YouTube): "Musica&Musica video presentazione Accademia 2016." · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)
+- Video YouTube usato come sfondo di colonna · id `yU7xSdYOb18` · https://www.youtube.com/watch?v=yU7xSdYOb18 · riga 1618643053 · visibile su: desktop · miniatura: https://img.youtube.com/vi/yU7xSdYOb18/0.jpg · titolo (da oEmbed YouTube): "Spot  Musica&Musica" · canale: AccMusicaeMusica (https://www.youtube.com/@AccMusicaeMusica)

@@ -93,7 +93,7 @@ In più il sito carica il banner cookie Cookiebot (`data-cbid="a854b7ba-7720-4bd
 ## Profili esterni e social
 
 - Nessun link a profili social (Facebook, Instagram, YouTube, TikTok, X, LinkedIn, WhatsApp) in nessuna delle 12 pagine, né in header né in footer: verificato cercando i domini nel sorgente HTML.
-- Gli unici riferimenti a YouTube sono i video incorporati (home ed eventi). Dai metadati oEmbed, 5 video su 8 appartengono al canale `https://www.youtube.com/@AccMusicaeMusica` e 1 al canale `https://www.youtube.com/@EdizioniMusicaItalia`; il sito non linka questi canali.
+- Gli unici riferimenti a YouTube sono i video incorporati (home ed eventi). Dai metadati oEmbed di YouTube, 4 degli 8 video distinti appartengono al canale `https://www.youtube.com/@AccMusicaeMusica` e 1 al canale `https://www.youtube.com/@EdizioniMusicaItalia`; per gli altri 3 oEmbed risponde 403 (titolo e canale non recuperabili). Il sito non linka questi canali.
 - Link esterni di servizio: italiaonline.it, paginegialle.it, paginebianche.it (solo home dei portali).
 
 ## Metadati tecnici comuni
