@@ -7,3 +7,4 @@ dist/
 !.env.example
 verifiche/screenshot/
 verifiche/confronto/
+.claude/worktrees/
