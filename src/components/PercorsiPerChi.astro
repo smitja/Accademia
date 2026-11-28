@@ -1,0 +1,10 @@
+---
+// Pagina /percorsi: "Per chi è" di una fascia, con i segnaposto ancora da confermare con la scuola.
+interface Props { testo?: string; daConfermare?: string[] }
+const { testo, daConfermare = [] } = Astro.props;
+---
+<div class="pe-pc">
+<h3 class="sub">Per chi è</h3>
+{testo && <p>{testo}</p>}
+{daConfermare.map((d) => <p class="da-conf">{d}</p>)}
+</div>

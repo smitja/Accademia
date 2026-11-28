@@ -1,0 +1,215 @@
+/* Pagina /percorsi. Prefisso delle classi: pe-.
+   Apertura con le quattro porte, poi una fascia per percorso:
+   .pe-bam celeste con i cerchi, .pe-rag bianca con il palco, .pe-adu avorio con l'arco,
+   .pe-pro pannello scuro con la scala degli esami. In fondo .pe-dopo. */
+
+/* ---------- Apertura: titolo e porte ---------- */
+.pe-ap{position:relative;overflow:clip;padding-block:clamp(36px,4.4cqw,60px) clamp(40px,4.6cqw,64px)}
+.pe-ap .h1{margin-bottom:.3em;text-wrap:balance}
+.pe-ap .lead{max-width:33em}
+.pe-porte{position:relative;z-index:0;margin-top:clamp(30px,3.4cqw,46px)}
+/* Il grande arco celeste: sale dietro le porte e continua nella fascia dei bambini. */
+.pe-porte::before{content:"";position:absolute;z-index:-1;left:50%;top:clamp(54px,8cqw,112px);width:max(230cqw,1500px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--sky)}
+.pe-porte ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3.6cqw,48px)}
+.pe-porte li:nth-child(even){margin-top:clamp(14px,2.8cqw,38px)}
+.pe-pt{display:block;text-align:center}
+.pe-pt-f{position:relative;display:block}
+.pe-pt-c{position:relative;display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#BBD8E2}
+.pe-pt-c img{width:100%;height:100%;object-fit:cover;transition:scale 1s var(--e)}
+.pe-pt .ring{inset:-4% 3% 4% -3%;transition:translate .6s var(--e),scale .6s var(--e)}
+.pe-porte li:nth-child(even) .ring{inset:4% -3% -4% 3%}
+.pe-pt-n{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(16px,1.9cqw,26px);font:500 clamp(25px,2.5cqw,34px)/1.1 var(--se);letter-spacing:-.02em}
+.pe-pt-n .ic{scale:.8;transition:translate .35s var(--e)}
+.pe-pt-t{display:block;margin-top:6px;font-size:15px;line-height:1.35;color:#33454D}
+
+/* ---------- Fasce: parti comuni ---------- */
+.pe-f{overflow:clip}
+.pe-st{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(36px,4.4cqw,60px)}
+.pe-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-items:center}
+.pe-h{font:inherit}
+.pe-h .ey{margin-bottom:18px}
+.pe-tit{display:block;text-wrap:balance}
+.pe-tx .lead{margin-top:20px}
+.pe-ap2{margin-top:12px;max-width:33em;color:var(--mu)}
+
+/* Per chi è, corsi adatti */
+.pe-inf{display:grid;gap:28px}
+.pe-inf-l{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;padding-top:clamp(28px,3.2cqw,40px);border-top:1px solid var(--ln)}
+.pe-pc p:not(.da-conf),.pe-co-n{max-width:27em;font-size:17.5px}
+.pe-pc .da-conf{margin-top:14px}
+.pe-co-n{margin-bottom:14px}
+.pe-cs{display:flex;flex-wrap:wrap;gap:10px}
+.pe-c{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 6px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--ln);font-size:15.5px;font-weight:600;white-space:nowrap;transition:box-shadow .25s,background .25s,color .25s}
+.pe-c-i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--sky);transition:background .3s,transform .5s var(--e)}
+.pe-c-i .ic{scale:.8}
+.pe-c-t{padding:0 16px 0 20px}
+.pe-c-t .ar{scale:.8;transition:transform .35s var(--e)}
+.pe-co-l{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:8px}
+
+/* I fatti ("cosa comprende") */
+.pe-ft{display:grid;gap:32px 24px}
+.pe-ft-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pe-ft-2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.pe-ft dt{font:500 clamp(22px,2cqw,27px)/1.15 var(--se);letter-spacing:-.02em}
+.pe-ft dd{max-width:23em;margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--mu)}
+.pe-ft dd .tl{display:flex;margin-top:4px;font-size:15px;color:var(--ink)}
+.pg-percorsi .pe-ft .bd{width:54px;height:54px;margin:0 0 16px}
+.pg-percorsi .pe-ft .bd .ic{scale:1}
+
+/* Il passo successivo: uguale in tutte le fasce */
+.pe-ps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;padding:clamp(22px,2.6cqw,32px) clamp(22px,3cqw,40px);border-radius:26px;background:#fff}
+.pe-ps-t{flex:1 1 20em}
+.pe-ps .sub{margin-bottom:8px}
+.pe-ps p{max-width:24em;font:italic 500 clamp(22px,2.1cqw,28px)/1.2 var(--se);letter-spacing:-.02em}
+.pe-ps .cta{flex:none}
+
+/* ---------- Bambini: celeste, i fatti in tre cerchi ---------- */
+.pe-bam{background:var(--sky);padding-top:clamp(28px,3.4cqw,48px)}
+.pe-bam .pe-tx{grid-column:1/span 5}
+.pe-bam .pe-ap2{color:#33454D}
+.pe-bam .pe-inf{margin-top:clamp(28px,3cqw,38px);padding-top:clamp(24px,2.6cqw,32px);border-top:1px solid #AFCBD4}
+.pe-bolle-w{position:relative;grid-column:7/span 6}
+.pe-bolle{position:relative;z-index:1;aspect-ratio:1/1.08}
+.pe-bolla{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;padding:0 9%;border-radius:50%;background:#fff;text-align:center}
+.pe-bolla:nth-child(1){left:0;top:0;width:56%}
+.pe-bolla:nth-child(2){right:0;top:28%;width:50%}
+.pe-bolla:nth-child(3){left:10%;bottom:0;width:47%}
+.pe-bolla-i{display:grid;place-items:center;margin-bottom:8px}
+.pe-bolla-i .ic{scale:1.25}
+.pe-bolla dt{font:500 clamp(20px,1.85cqw,25px)/1.12 var(--se);letter-spacing:-.02em;text-wrap:balance}
+.pe-bolla dd{margin-top:6px;font-size:14.5px;line-height:1.4;color:#33454D;text-wrap:balance}
+.pe-bolla:nth-child(1) dt{font-size:clamp(23px,2.2cqw,31px)}
+.pe-bolle-w .ring{z-index:0;right:-9%;top:-5%;width:58%}
+
+/* ---------- Ragazzi: bianco, la foto del palco ---------- */
+.pe-rag{background:#fff}
+.pe-rag-f{position:relative;grid-column:1/span 7}
+.pe-rag-f .evp{position:relative}
+.pe-rag-f .ring{left:-11%;top:-16%;width:46%}
+.pe-rag .pe-tx{grid-column:9/span 4}
+.pe-rag .pe-ps{background:var(--sky)}
+
+/* ---------- Adulti: avorio, l'arco ---------- */
+.pe-adu .pe-tx{grid-column:1/span 7}
+.pe-adu .pe-ft{margin-top:clamp(28px,3.2cqw,40px);padding-top:clamp(26px,3cqw,36px);border-top:1px solid var(--ln)}
+.pe-arco{position:relative;grid-column:9/span 4;width:min(100%,380px);justify-self:end}
+.pe-arco-f{position:relative;aspect-ratio:4/5.3;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--sky)}
+.pe-arco-f img{width:100%;height:100%;object-fit:cover}
+.pe-arco .ring{left:-12%;top:-7%;width:124%}
+.pe-min{position:absolute;left:-19%;bottom:9%;display:grid;place-content:center;width:158px;aspect-ratio:1;padding:0 16px;border-radius:50%;background:var(--sky);text-align:center}
+.pe-min b{font:500 34px/1 var(--se);letter-spacing:-.03em;font-variant-numeric:lining-nums;white-space:nowrap}
+.pe-min span{margin-top:6px;font-size:12px;font-weight:600;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:#33454D}
+.pe-adu .pe-ps{box-shadow:inset 0 0 0 1px var(--ln)}
+
+/* ---------- Professionisti: pannello scuro, la scala degli esami ---------- */
+.pe-pro{padding-top:0}
+.pe-pro-p{position:relative;overflow:hidden;border-radius:32px;background:var(--ink);color:var(--iv);padding:clamp(26px,4.8cqw,68px)}
+.pe-pro-p>*{position:relative}
+.pe-pro-p>.ring{position:absolute;width:560px;right:-250px;top:-330px}
+.pg-percorsi .pe-pro .mk::after{bottom:-.07em;height:.09em}
+.pe-pro .pe-tx{grid-column:1/span 6}
+.pe-pro .lead{color:var(--iv)}
+.pe-pro .pe-ap2,.pe-pro .pe-ft dd{color:#CED8DA}
+.pe-pro-s{grid-column:8/span 5}
+/* La scala è un pannello celeste: dentro il pannello scuro torna l'inchiostro. */
+.pg-percorsi .pe-pro .sc{color:var(--ink)}
+.pe-sb{margin-top:clamp(26px,3cqw,36px)}
+/* Un mestiere per elemento: va a capo solo tra un mestiere e l'altro, la "&" resta a fine riga. */
+.pe-sb ul{display:flex;flex-wrap:wrap;list-style:none;padding:0}
+.pe-sb li{font:italic 500 clamp(23px,2.3cqw,31px)/1.3 var(--se);letter-spacing:-.01em;white-space:nowrap}
+.pe-sb li:not(:last-child)::after{content:"&" / "";padding:0 .38em;color:var(--y)}
+.pg-percorsi .pe-pro .pe-ft .bd{background:#1C2B34}
+.pe-pro .pe-inf-l{border-top-color:#33454D}
+.pe-pro .pe-c{background:transparent;color:var(--iv);box-shadow:inset 0 0 0 1px #7C8C93}
+.pe-pro .pe-c-i{background:#1C2B34}
+.pe-pro .pe-ps{background:#1C2B34}
+
+/* ---------- Poi funziona così ---------- */
+.pe-dopo{padding-top:0}
+.pe-dopo .lead{margin-top:16px}
+.pe-seg{position:relative;display:grid;list-style:none;padding:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;margin-top:clamp(36px,4.2cqw,56px)}
+/* La linea che unisce i quattro passi passa dietro i cerchi. */
+.pe-seg::before{content:"";position:absolute;left:27px;right:0;top:31px;height:2px;border-radius:2px;background:var(--ink)}
+.pe-seg li{position:relative}
+.pg-percorsi .pe-seg .bd{margin:0 0 20px;box-shadow:0 0 0 10px var(--iv)}
+.pe-seg h3{font:500 clamp(22px,2cqw,27px)/1.15 var(--se);letter-spacing:-.02em}
+.pe-seg p{max-width:22em;margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--mu)}
+.pe-def{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(36px,4.2cqw,56px);padding-top:clamp(28px,3.2cqw,40px);border-top:1px solid var(--ln)}
+.pe-def dt{margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- Puntatore ---------- */
+@media (hover:hover){
+.pe-pt:hover img{scale:1.07}
+.pe-pt:hover .ring{translate:3% 4%;scale:1.07}
+.pe-porte li:nth-child(even) .pe-pt:hover .ring{translate:-3% -4%}
+.pe-pt:hover .pe-pt-n .ic{translate:0 5px}
+.pe-c:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pe-c:hover .pe-c-i{background:var(--y);color:var(--ink);transform:rotate(-10deg) scale(1.06)}
+.pe-c:hover .ar{transform:translateX(5px)}
+.pe-pro .pe-c:hover{box-shadow:inset 0 0 0 1.5px var(--iv)}
+.pe-ft>div:hover .bd,.pe-seg li:hover .bd{background:var(--y);color:var(--ink);transform:rotate(-10deg) scale(1.06)}
+}
+
+/* ---------- Movimento ---------- */
+@media (prefers-reduced-motion:no-preference){
+.pe-ap .mk::after{animation:mkd .7s var(--e) .7s both}
+.pe-porte li{animation:fade .9s var(--e) both}
+.pe-porte li:nth-child(1){animation-delay:.3s}
+.pe-porte li:nth-child(2){animation-delay:.38s}
+.pe-porte li:nth-child(3){animation-delay:.46s}
+.pe-porte li:nth-child(4){animation-delay:.54s}
+.pe-porte::before{animation:fade 1.1s var(--e) .15s both}
+}
+
+/* ---------- Passo intermedio: i tre cerchi dei bambini hanno bisogno di spazio ---------- */
+@container page (max-width:1120px){
+.pe-bam .pe-g{display:flex;flex-direction:column;align-items:stretch}
+.pe-bolle-w{width:min(100%,560px);margin-inline:auto}
+.pe-rag .pe-tx{grid-column:8/span 5}
+.pe-ft-4,.pe-seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pe-seg::before{display:none}
+.pg-percorsi .pe-seg .bd{box-shadow:none}
+}
+
+/* ---------- Mobile ---------- */
+@container page (max-width:900px){
+.pe-g{display:flex;flex-direction:column;align-items:stretch;row-gap:32px}
+.pe-inf-l{grid-template-columns:minmax(0,1fr)}
+.pe-ps{border-radius:22px}
+.pe-ps .cta{flex:1 1 100%}
+.pe-bam{padding-top:28px}
+.pe-rag-f .ring{display:none}
+.pe-arco{width:min(78%,340px);margin-inline:auto;justify-self:auto}
+.pe-min{left:-16%;width:132px}
+.pe-min b{font-size:28px}
+.pe-min span{font-size:11px}
+.pe-pro-p{border-radius:26px;margin-inline:-6px}
+.pe-pro-p>.ring{width:360px;right:-200px;top:-230px}
+.pe-pro-p{padding:30px 20px}
+.pe-pro-s{margin-inline:-6px}
+.pe-def{grid-template-columns:minmax(0,1fr)}
+/* I fatti diventano righe: cerchio con l'icona a sinistra, testo a destra. */
+.pe-ft-4{grid-template-columns:minmax(0,1fr);gap:22px}
+.pe-ft-4>div,.pe-seg li{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:16px;align-items:start}
+.pg-percorsi .pe-ft-4 .bd{grid-row:span 2;margin:0}
+.pe-seg{grid-template-columns:minmax(0,1fr);gap:24px}
+.pg-percorsi .pe-seg .bd{grid-row:span 2;width:54px;height:54px;margin:0}
+.pg-percorsi .pe-seg .bd .ic{scale:1}
+.pe-ft dd,.pe-seg p{margin-top:5px}
+}
+
+/* Sotto i 620 px: porte su due file, cerchi dei bambini in colonna. */
+@container page (max-width:620px){
+.pe-porte ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+.pe-porte li:nth-child(even){margin-top:22px}
+.pe-porte li:nth-child(n+3){margin-top:0}
+.pe-porte li:nth-child(4){margin-top:22px}
+.pe-pt-t{font-size:14px}
+.pe-bolle{aspect-ratio:auto;display:grid;gap:12px}
+.pe-bolla{position:static;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;justify-content:start;width:auto !important;aspect-ratio:auto;padding:18px 20px;border-radius:22px;text-align:left}
+.pe-bolla-i{grid-row:span 2;width:44px;height:44px;margin:0;border-radius:50%;background:var(--sky)}
+.pe-bolla-i .ic{scale:1}
+.pe-bolla dd{margin-top:3px}
+.pe-bolle-w .ring{display:none}
+.pe-ft-2{grid-template-columns:minmax(0,1fr);gap:22px}
+}

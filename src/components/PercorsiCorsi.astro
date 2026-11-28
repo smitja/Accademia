@@ -1,0 +1,36 @@
+---
+// Pagina /percorsi: i corsi collegati a un percorso, come pillole che portano alle schede,
+// più gli altri link della fascia. Nome e icona vengono da src/data/corsi/<slug>.yaml;
+// se la scheda non c'è ancora, il nome si ricava dallo slug.
+import Icon from './Icon.astro';
+import Freccia from './Freccia.astro';
+import { corsi } from '../lib/dati';
+
+interface Props {
+  titolo?: string;
+  nota?: string;
+  slug?: string[];
+  link?: { etichetta: string; href: string }[];
+  // Etichetta del percorso: distingue i link uguali tra una fascia e l'altra per chi usa un lettore di schermo.
+  percorso: string;
+}
+const { titolo = 'Corsi adatti', nota, slug = [], link = [], percorso } = Astro.props;
+
+const tutti = await corsi();
+const daSlug = (s: string) => (s.charAt(0).toUpperCase() + s.slice(1)).replace(/-/g, ' ');
+const voci = slug.map((s) => {
+  const c = tutti.find((x) => x.slug === s);
+  return { href: `/corsi/${s}`, nome: c?.nome ?? daSlug(s), icona: c?.icona ?? 'music' };
+});
+---
+<div class="pe-co">
+<h3 class="sub">{titolo}</h3>
+{nota && <p class="pe-co-n">{nota}</p>}
+{voci.length > 0 && (
+<ul class="pe-cs">
+{voci.map((v) => <li><a class="pe-c" href={v.href}><span class="pe-c-i"><Icon nome={v.icona} /></span>{v.nome}</a></li>)}
+<li><a class="pe-c pe-c-t" href="/corsi">Tutti i corsi<span class="vh">, dal percorso {percorso.toLowerCase()}</span><Freccia /></a></li>
+</ul>
+)}
+{link.length > 0 && <p class="pe-co-l">{link.map((l) => <a class="tl" href={l.href}>{l.etichetta}<Freccia /></a>)}</p>}
+</div>

@@ -1,0 +1,208 @@
+---
+// /percorsi: quattro ingressi distinti. In apertura le quattro "porte" (ancore), poi una fascia
+// per percorso, ognuna con il suo carattere: bambini (celeste, cerchi), ragazzi (bianco, palco),
+// adulti (avorio, arco), professionisti (pannello scuro, scala degli esami).
+// I contenuti dei percorsi stanno in src/data/percorsi.yaml. Senza JS la pagina è completa.
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Icon from '../components/Icon.astro';
+import Freccia from '../components/Freccia.astro';
+import ScalaEsami from '../components/ScalaEsami.astro';
+import PercorsiPasso from '../components/PercorsiPasso.astro';
+import PercorsiCorsi from '../components/PercorsiCorsi.astro';
+import PercorsiPerChi from '../components/PercorsiPerChi.astro';
+import { percorsi, contatti } from '../lib/dati';
+import '../styles/pagine/percorsi.css';
+
+const lista = await percorsi();
+const c = await contatti();
+const trova = (id: string) => {
+  const p = lista.find((x) => x.id === id);
+  if (!p) throw new Error(`src/data/percorsi.yaml: manca il percorso "${id}"`);
+  return {
+    ...p,
+    // Titolo diviso attorno alla parola da sottolineare.
+    parti: (() => {
+      const i = p.marcata ? p.titolo.indexOf(p.marcata) : -1;
+      return i < 0 ? [p.titolo, '', ''] : [p.titolo.slice(0, i), p.marcata!, p.titolo.slice(i + p.marcata!.length)];
+    })(),
+    // Segnaposto: quelli dei punti della homepage più quelli propri della pagina.
+    segnaposto: [...p.punti.filter((x) => x.da_confermare).map((x) => x.testo), ...p.da_confermare],
+  };
+};
+const bambini = trova('bambini');
+const ragazzi = trova('ragazzi');
+const adulti = trova('adulti');
+const pro = trova('professionisti');
+
+// "Poi funziona così": fatti del sito attuale.
+// Fonti: /strumenti-musicali (incontro e durata della lezione), /contatti (sede e orari), /accademia-musica (iscrizioni).
+const seguito = [
+  { icona: 'phone', titolo: 'Chiami, scrivi o passi in sede', testo: `Siamo in ${c.indirizzoBreve}. ${c.etichette.esteso}.` },
+  { icona: 'users', titolo: 'Ci incontriamo', testo: 'Il programma di studio si pianifica dopo un incontro con te.' },
+  { icona: 'timer', titolo: 'La lezione su misura', testo: "Individuale, da 30, 45 o 60 minuti. La durata si decide con l'insegnante, in base a età ed esigenze." },
+  { icona: 'calendar-check', titolo: 'Cominci quando vuoi', testo: "Le iscrizioni sono aperte tutto l'anno." },
+];
+// Fatti che sul sito attuale non ci sono: restano segnaposto finché la scuola non li conferma.
+const daDefinire = [
+  { domanda: 'Quanto costa', segnaposto: '[PREZZI E QUOTA DI ISCRIZIONE: da confermare con la scuola]' },
+  { domanda: 'Si può provare una lezione', segnaposto: '[LEZIONE DI PROVA: da confermare con la scuola]' },
+  { domanda: 'In che giorni e orari', segnaposto: '[ORARI DEI CORSI: da confermare con la scuola]' },
+];
+---
+<Base
+  titolo="Percorsi per bambini, ragazzi, adulti e professionisti | Accademia Moderna Musica &amp; Musica, Latina"
+  descrizione="Quattro ingressi alla musica a Latina: propedeutica per bambini, corsi per ragazzi e adulti, diplomi per chi vuole farne un lavoro. Trova il tuo percorso."
+  pagina="percorsi"
+  chiusura="compatta"
+  occhielloChiusura="Orientamento e iscrizioni"
+  testoChiusura="Chiama la segreteria: ti aiuta a capire qual è il percorso giusto e ti spiega come iscriverti."
+>
+
+<section class="pe-ap" aria-labelledby="pe-titolo">
+<div class="w">
+<p class="ey ld">Percorsi</p>
+<h1 class="se h1 ld" id="pe-titolo">Per chi è il <span class="mk">corso?</span></h1>
+<p class="lead ld d1">Quattro ingressi, una sola scuola. Scegli il tuo: trovi cosa comprende, i corsi adatti e il primo passo da fare.</p>
+<nav class="pe-porte" aria-label="I quattro percorsi">
+<ul>
+{lista.map((p) => (
+<li><a class="pe-pt" href={`#${p.id}`}>
+<span class="pe-pt-f" aria-hidden="true"><span class="pe-pt-c"><Foto file={p.foto.file} alt={p.foto.alt} larghezze={[200, 320, 520]} sizes="(min-width: 900px) 250px, (min-width: 620px) 22vw, 43vw" prioritaria style={p.foto.posizione ? `object-position: ${p.foto.posizione}` : undefined} /></span><span class="ring" aria-hidden="true"></span></span>
+<span class="pe-pt-n">{p.etichetta}<Icon nome="arrow-down" /></span>
+<span class="pe-pt-t">{p.titolo}</span>
+</a></li>
+))}
+</ul>
+</nav>
+</div>
+</section>
+
+<section class="sec pe-f pe-bam" id="bambini" aria-labelledby="pe-h-bambini">
+<div class="w pe-st">
+<div class="pe-g">
+<div class="pe-tx">
+<h2 class="pe-h" id="pe-h-bambini"><span class="ey">{bambini.etichetta}<span class="vh">:</span></span><span class="se h2 pe-tit rv">{bambini.parti[0]}<span class="mk">{bambini.parti[1]}</span>{bambini.parti[2]}</span></h2>
+<p class="lead">{bambini.testo}</p>
+{bambini.approfondimento.map((t) => <p class="pe-ap2">{t}</p>)}
+<div class="pe-inf">
+<PercorsiPerChi testo={bambini.per_chi} daConfermare={bambini.segnaposto} />
+<PercorsiCorsi titolo="E dopo" nota={bambini.nota_corsi} slug={bambini.corsi} link={bambini.collegamenti} percorso={bambini.etichetta} />
+</div>
+</div>
+<div class="pe-bolle-w rv">
+<h3 class="vh">Cosa comprende</h3>
+<dl class="pe-bolle">
+{bambini.comprende.map((f) => <div class="pe-bolla"><span class="pe-bolla-i">{f.icona && <Icon nome={f.icona} />}</span><dt>{f.titolo}</dt><dd>{f.testo}</dd></div>)}
+</dl>
+<span class="ring px" aria-hidden="true"></span>
+</div>
+</div>
+<PercorsiPasso testo={bambini.passo_successivo} interesse={bambini.interesse} etichetta={bambini.etichetta} />
+</div>
+</section>
+
+<section class="sec pe-f pe-rag" id="ragazzi" aria-labelledby="pe-h-ragazzi">
+<div class="w pe-st">
+<div class="pe-g">
+<figure class="pe-rag-f rv">
+<span class="ring" aria-hidden="true"></span>
+{ragazzi.foto_pagina && <div class="evp"><Foto file={ragazzi.foto_pagina.file} alt={ragazzi.foto_pagina.alt} larghezze={[480, 720]} sizes="(min-width: 900px) 640px, 92vw" style={ragazzi.foto_pagina.posizione ? `object-position: ${ragazzi.foto_pagina.posizione}` : undefined} /></div>}
+{ragazzi.foto_pagina?.didascalia && <figcaption class="cap">{ragazzi.foto_pagina.didascalia}</figcaption>}
+</figure>
+<div class="pe-tx">
+<h2 class="pe-h" id="pe-h-ragazzi"><span class="ey">{ragazzi.etichetta}<span class="vh">:</span></span><span class="se h2 pe-tit rv">{ragazzi.parti[0]}<span class="mk">{ragazzi.parti[1]}</span>{ragazzi.parti[2]}</span></h2>
+<p class="lead">{ragazzi.testo}</p>
+{ragazzi.approfondimento.map((t) => <p class="pe-ap2">{t}</p>)}
+</div>
+</div>
+<div>
+<h3 class="vh">Cosa comprende</h3>
+<dl class="pe-ft pe-ft-4">
+{ragazzi.comprende.map((f) => <div class="rv"><span class="bd">{f.icona && <Icon nome={f.icona} />}</span><dt>{f.titolo}</dt><dd>{f.testo}{f.link && <a class="tl" href={f.link.href}>{f.link.etichetta}<Freccia /></a>}</dd></div>)}
+</dl>
+</div>
+<div class="pe-inf pe-inf-l">
+<PercorsiPerChi testo={ragazzi.per_chi} daConfermare={ragazzi.segnaposto} />
+<PercorsiCorsi nota={ragazzi.nota_corsi} slug={ragazzi.corsi} link={ragazzi.collegamenti} percorso={ragazzi.etichetta} />
+</div>
+<PercorsiPasso testo={ragazzi.passo_successivo} interesse={ragazzi.interesse} etichetta={ragazzi.etichetta} />
+</div>
+</section>
+
+<section class="sec pe-f pe-adu" id="adulti" aria-labelledby="pe-h-adulti">
+<div class="w pe-st">
+<div class="pe-g">
+<div class="pe-tx">
+<h2 class="pe-h" id="pe-h-adulti"><span class="ey">{adulti.etichetta}<span class="vh">:</span></span><span class="se h2 pe-tit rv">{adulti.parti[0]}<span class="mk">{adulti.parti[1]}</span>{adulti.parti[2]}</span></h2>
+<p class="lead">{adulti.testo}</p>
+{adulti.approfondimento.map((t) => <p class="pe-ap2">{t}</p>)}
+<h3 class="vh">Cosa comprende</h3>
+<dl class="pe-ft pe-ft-2">
+{adulti.comprende.map((f) => <div class="rv"><dt>{f.titolo}</dt><dd>{f.testo}</dd></div>)}
+</dl>
+</div>
+<div class="pe-arco rv">
+<span class="ring px" aria-hidden="true"></span>
+<div class="pe-arco-f"><Foto file={adulti.foto.file} alt={adulti.foto.alt} larghezze={[400, 640]} sizes="(min-width: 900px) 400px, 80vw" style={adulti.foto.posizione ? `object-position: ${adulti.foto.posizione}` : undefined} /></div>
+<p class="pe-min" aria-hidden="true"><b>45 o 60</b><span>minuti, una volta a settimana</span></p>
+</div>
+</div>
+<div class="pe-inf pe-inf-l">
+<PercorsiPerChi testo={adulti.per_chi} daConfermare={adulti.segnaposto} />
+<PercorsiCorsi nota={adulti.nota_corsi} slug={adulti.corsi} link={adulti.collegamenti} percorso={adulti.etichetta} />
+</div>
+<PercorsiPasso testo={adulti.passo_successivo} interesse={adulti.interesse} etichetta={adulti.etichetta} />
+</div>
+</section>
+
+<section class="sec pe-f pe-pro" id="professionisti" aria-labelledby="pe-h-professionisti">
+<div class="w">
+<div class="pe-pro-p pe-st">
+<span class="ring px" aria-hidden="true"></span>
+<div class="pe-g">
+<div class="pe-tx">
+<h2 class="pe-h" id="pe-h-professionisti"><span class="ey">{pro.etichetta}<span class="vh">:</span></span><span class="se h2 pe-tit rv">{pro.parti[0]}<span class="mk">{pro.parti[1]}</span>{pro.parti[2]}</span></h2>
+<p class="lead">{pro.testo}</p>
+{pro.approfondimento.map((t) => <p class="pe-ap2">{t}</p>)}
+{pro.sbocchi.length > 0 && (
+<div class="pe-sb">
+<h3 class="sub">Dove porta</h3>
+<ul>{pro.sbocchi.map((s) => <li>{s}</li>)}</ul>
+</div>
+)}
+</div>
+<div class="pe-pro-s rv">
+<ScalaEsami />
+</div>
+</div>
+<div>
+<h3 class="vh">Cosa comprende</h3>
+<dl class="pe-ft pe-ft-4">
+{pro.comprende.map((f) => <div class="rv"><span class="bd">{f.icona && <Icon nome={f.icona} />}</span><dt>{f.titolo}</dt><dd>{f.testo}</dd></div>)}
+</dl>
+</div>
+<div class="pe-inf pe-inf-l">
+<PercorsiPerChi testo={pro.per_chi} daConfermare={pro.segnaposto} />
+<PercorsiCorsi nota={pro.nota_corsi} slug={pro.corsi} link={pro.collegamenti} percorso={pro.etichetta} />
+</div>
+<PercorsiPasso testo={pro.passo_successivo} interesse={pro.interesse} etichetta={pro.etichetta} />
+</div>
+</div>
+</section>
+
+<section class="sec pe-dopo" aria-labelledby="pe-h-dopo">
+<div class="w">
+<h2 class="se h2 rv" id="pe-h-dopo">Poi funziona <span class="mk">così.</span></h2>
+<p class="lead rv">Qualunque porta tu scelga, il seguito è lo stesso.</p>
+<ol class="pe-seg">
+{seguito.map((s) => <li class="rv"><span class="bd"><Icon nome={s.icona} /></span><h3>{s.titolo}</h3><p>{s.testo}</p></li>)}
+</ol>
+<dl class="pe-def">
+{daDefinire.map((d) => <div><dt>{d.domanda}</dt><dd><span class="da-conf">{d.segnaposto}</span></dd></div>)}
+</dl>
+</div>
+</section>
+
+<Fragment slot="titolo-chiusura">Non sai da dove <span class="mk">entrare?</span></Fragment>
+</Base>

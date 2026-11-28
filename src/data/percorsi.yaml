@@ -1,5 +1,21 @@
 # I quattro ingressi: bambini, ragazzi, adulti, professionisti.
 # Compaiono nel selettore della homepage e nella pagina /percorsi.
+#
+# Usati dalla homepage (testi approvati, non cambiarli senza rifare il confronto):
+#   id, ordine, etichetta, titolo, testo, punti, interesse, foto
+# Usati solo dalla pagina /percorsi:
+#   marcata           parola del titolo sottolineata a pennarello (deve comparire nel titolo)
+#   per_chi           a chi si rivolge il percorso
+#   approfondimento   uno o più paragrafi sotto il testo
+#   comprende         i fatti: titolo, testo, icona Lucide; "link" è facoltativo
+#   nota_corsi        una frase sopra i corsi collegati (facoltativa)
+#   corsi             schede collegate: il nome del file in src/data/corsi/ (pianoforte -> /corsi/pianoforte)
+#   collegamenti      link ad altre pagine del sito
+#   sbocchi           mestieri a cui porta il percorso
+#   da_confermare     segnaposto mostrati nella fascia, tra parentesi quadre e in maiuscolo
+#   foto_pagina       foto della fascia, se diversa da quella della "porta"; didascalia facoltativa
+#   passo_successivo  la frase accanto a "Chiama" e "Scrivi alla segreteria"
+#   fonte             pagine del sito attuale da cui vengono i fatti
 - id: bambini
   ordine: 1
   etichetta: Bambini
@@ -12,6 +28,25 @@
       da_confermare: true
   interesse: "Percorso bambini"
   foto: { file: provvisorie/percorso-bambini.jpg, alt: "Un bambino prova una piccola chitarra classica insieme all'insegnante", provvisoria: true }
+  marcata: "giocando."
+  per_chi: "Per i più piccoli che incontrano la musica per la prima volta, prima di scegliere uno strumento."
+  approfondimento:
+    - "Il corso propedeutico è pensato apposta per i bambini. In un ambiente pieno di stimoli musicali cantano, suonano e imparano ad andare a tempo."
+  comprende:
+    - titolo: "Si impara giocando"
+      testo: "Un percorso psicopedagogico fondato sul gioco e sul divertimento."
+      icona: blocks
+    - titolo: "Cantare, suonare, andare a tempo"
+      testo: "Le prime capacità musicali, seguendo la naturale inclinazione dei bambini."
+      icona: music
+    - titolo: "Ascolto e concentrazione"
+      testo: "Crescono con la musica. Utili anche nello studio delle altre materie."
+      icona: ear
+  nota_corsi: "Si parte dalla propedeutica. Poi il passaggio allo strumento o al canto è guidato."
+  collegamenti:
+    - { etichetta: "Guarda strumenti e canto", href: /corsi }
+  passo_successivo: "Chiama o scrivi: la segreteria ti spiega come funziona la propedeutica e come iscrivere il tuo bambino."
+  fonte: https://www.latinamusicaemusica.it/corsi-adulti-e-bambini
 - id: ragazzi
   ordine: 2
   etichetta: Ragazzi
@@ -23,6 +58,39 @@
     - testo: "Saggi e concerti durante l'anno"
   interesse: "Percorso ragazzi"
   foto: { file: provvisorie/batteria.jpg, alt: "Una bacchetta colpisce il piatto di una batteria", provvisoria: true }
+  marcata: "palco."
+  per_chi: "Per ragazze e ragazzi che vogliono imparare uno strumento o il canto, da zero o da dove sono arrivati."
+  approfondimento:
+    - "I corsi di strumento hanno quattro livelli: propedeutico, base, intermedio, avanzato. Si entra da quello giusto per te."
+  comprende:
+    - titolo: "Tecnica"
+      testo: "Una lezione individuale a settimana con il tuo insegnante: tecnica, armonia, lettura."
+      icona: metronome
+    - titolo: "Repertorio"
+      testo: "Dal corso base provi generi diversi, poi scegli con l'insegnante quale approfondire."
+      icona: list-music
+    - titolo: "Palco"
+      testo: "Saggi e concerti durante l'anno. Nel corso avanzato si aggiunge la musica d'insieme."
+      icona: spotlight
+    - titolo: "Esami, se vuoi"
+      testo: "Otto gradi progressivi del London College of Music, sostenuti in sede. Per chitarra e basso anche gli esami RGT."
+      icona: chart-no-axes-column-increasing
+      link: { etichetta: "Come funzionano gli esami", href: "/certificazioni#lcm" }
+  corsi: [chitarra, basso, batteria, canto, pianoforte]
+  collegamenti:
+    - { etichetta: "I quattro livelli dei corsi", href: "/corsi#come-funziona" }
+  da_confermare:
+    - "[FASCIA D'ETÀ DEL PERCORSO RAGAZZI: da confermare con la scuola]"
+  foto_pagina:
+    file: archivio/archivio-137.jpg
+    alt: "Quattro ragazzi suonano sul palco del saggio: due chitarre elettriche, un basso e la batteria, con il marchio dell'Accademia sullo schermo"
+    didascalia: "Saggio di fine anno, Teatro Ponchielli, luglio 2016. Archivio dell'Accademia."
+    posizione: "50% 38%"
+  passo_successivo: "Chiama o scrivi: la segreteria ti aiuta a scegliere il corso e ti spiega come iscriverti."
+  fonte:
+    - https://www.latinamusicaemusica.it/corsi-musicali
+    - https://www.latinamusicaemusica.it/accademia-musica
+    - https://www.latinamusicaemusica.it/gallery
 - id: adulti
   ordine: 3
   etichetta: Adulti
@@ -34,6 +102,31 @@
     - testo: "Iscrizioni sempre aperte"
   interesse: "Percorso adulti"
   foto: { file: provvisorie/pianoforte.jpg, alt: "Mani sulla tastiera di un pianoforte", provvisoria: true }
+  marcata: "quando vuoi."
+  per_chi: "Per chi parte da zero e per chi riprende dopo anni di pausa. Anche se il tempo per studiare è poco."
+  approfondimento:
+    - "Lavoro, famiglia, poco tempo: i corsi per adulti sono pensati per chi ha una passione e un'agenda piena."
+  comprende:
+    - titolo: "Una lezione a settimana"
+      testo: "Individuale, da 45 o 60 minuti: si concilia con gli impegni di lavoro e di famiglia."
+      icona: calendar-check
+    - titolo: "Anche con poco tempo"
+      testo: "Il metodo della scuola è pensato per chi ha poco tempo per studiare e fare esercizi."
+      icona: hourglass
+    - titolo: "Classico o moderno"
+      testo: "Corsi a indirizzo classico e moderno: scegli il tuo."
+      icona: music
+    - titolo: "Iscrizioni sempre aperte"
+      testo: "Cominci in qualsiasi momento dell'anno."
+      icona: door-open
+  corsi: [pianoforte, chitarra, canto, violino, sax]
+  collegamenti:
+    - { etichetta: "Esami di canto senza limiti d'età", href: "/certificazioni#canto" }
+  passo_successivo: "Chiama o scrivi quando vuoi: le iscrizioni sono aperte tutto l'anno."
+  fonte:
+    - https://www.latinamusicaemusica.it/corsi-adulti-e-bambini
+    - https://www.latinamusicaemusica.it/accademia-musica
+    - https://www.latinamusicaemusica.it/corsi-di-canto-riconosciuti-lmc
 - id: professionisti
   ordine: 4
   etichetta: Professionisti
@@ -45,3 +138,30 @@
     - testo: "Sbocchi: musicista, insegnante, compositore"
   interesse: "Percorsi professionali"
   foto: { file: provvisorie/canto.jpg, alt: "Una cantante al microfono", provvisoria: true }
+  marcata: "diploma."
+  per_chi: "Per chi vuole fare della musica un lavoro."
+  approfondimento:
+    - "Dopo gli otto gradi vengono quattro livelli di diploma, su due percorsi: Performance o Teaching, cioè insegnamento."
+  comprende:
+    - titolo: "Esami in sede"
+      testo: "In via Pio VI 20, a Latina. Li amministra il London College of Music Examinations."
+      icona: map-pin
+    - titolo: "Titoli universitari"
+      testo: "Diplomi e attestati sono rilasciati e convalidati dalla University of West London."
+      icona: award
+    - titolo: "Valore europeo"
+      testo: "Sono inseriti nel quadro europeo delle qualifiche (EQF)."
+      icona: globe
+    - titolo: "Studio su misura"
+      testo: "Nei due livelli più avanzati scegli l'insegnante e concordi un programma personalizzato."
+      icona: sliders-horizontal
+  sbocchi: [Musicista, Compositore, Insegnante, "Tecnico del suono", Orchestrale]
+  corsi: [canto, chitarra, basso, pianoforte]
+  collegamenti:
+    - { etichetta: "Diplomi Performance e Teaching", href: "/certificazioni#diplomi" }
+  passo_successivo: "Chiama o scrivi: la segreteria ti spiega come funzionano esami e diplomi."
+  fonte:
+    - https://www.latinamusicaemusica.it/certificazioni
+    - https://www.latinamusicaemusica.it/accademia-musica
+    - https://www.latinamusicaemusica.it/corsi-musicali
+    - https://www.latinamusicaemusica.it/

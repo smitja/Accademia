@@ -1,0 +1,17 @@
+---
+// Pagina /percorsi: "Il passo successivo" di una fascia. Sempre uguale nelle quattro fasce:
+// la frase, "Chiama" e il link al modulo con il percorso già scelto.
+import PulsanteChiama from './PulsanteChiama.astro';
+import Freccia from './Freccia.astro';
+import { linkContatto } from '../lib/dati';
+
+interface Props { testo?: string; interesse: string; etichetta: string }
+const { testo, interesse, etichetta } = Astro.props;
+---
+<div class="pe-ps rv">
+<div class="pe-ps-t">
+<h3 class="sub">Il passo successivo</h3>
+{testo && <p>{testo}</p>}
+</div>
+<div class="cta"><PulsanteChiama /><a class="tl" href={linkContatto(interesse)}>Scrivi alla segreteria<span class="vh">, percorso {etichetta.toLowerCase()}</span><Freccia /></a></div>
+</div>
